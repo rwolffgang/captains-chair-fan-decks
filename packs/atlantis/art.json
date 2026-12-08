@@ -167,5 +167,6 @@
 			"position": "50% 30%",
 			"subject": "Dr. Radek Zelenka, a Czech engineer in his forties: round wire-rimmed glasses, unruly brown hair, stubble, a grey-blue expedition jacket with a Czech flag patch, a tablet in his hands, an anxious, clever expression, glowing Ancient consoles behind him"
 		}
-	}
+	},
+	"boards": { "position": "50% 0%" }
 }
