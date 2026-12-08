@@ -203,7 +203,7 @@ function hero(
 <div class="vig"></div>
 <div style="position:absolute;left:110px;top:150px;width:720px;z-index:200">
   <div class="eyebrow" style="font-size:24px">Fan-made crew deck · ${esc(sc.eyebrow)}</div>
-  <div class="title" style="font-size:190px;margin-top:22px">${esc(sc.title)}</div>
+  <div class="title" style="font-size:${titleSize(sc.title, 190)}px;margin-top:22px;white-space:nowrap">${esc(sc.title)}</div>
   <div style="font-family:Antonio;font-size:40px;letter-spacing:.06em;text-transform:uppercase;margin-top:18px;color:#eee">${esc(sc.subtitle)}</div>
   <div class="rule" style="width:520px;margin:34px 0 30px"></div>
   <p style="font-size:33px;line-height:1.28;color:rgba(255,255,255,.88);font-weight:500;max-width:640px">${sc.pitch}</p>
@@ -217,6 +217,12 @@ ${fan(sc, face, 1340, 590, 290, 14, 96, 18)}
 .ms li span{color:var(--a);font-size:22px;opacity:.9}
 .ms::before{content:'Missions';font-family:Antonio;font-size:18px;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:4px}`
 	return page(1920, 1080, fonts, sc, bg, body, extra)
+}
+
+/** The hero's title column is 720 px wide: titles longer than eight
+ * characters shrink so they stay on one line. */
+function titleSize(title: string, base: number): number {
+	return title.length <= 8 ? base : Math.round((base * 8) / title.length)
 }
 
 function crew(

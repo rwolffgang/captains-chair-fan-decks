@@ -12,7 +12,8 @@
 		"showcase": "tsx tools/showcase.ts",
 		"publish": "node tools/publish.mjs",
 		"typecheck": "tsc --noEmit",
-		"serve": "python3 -m http.server 8092"
+		"serve": "python3 -m http.server 8092",
+		"fit-faces": "tsx tools/fit-faces.ts"
 	},
 	"devDependencies": {
 		"@types/node": "^22.10.0",

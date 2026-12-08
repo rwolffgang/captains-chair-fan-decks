@@ -1,7 +1,7 @@
 {
 	"repo": "rwolffgang/captains-chair-fan-decks",
 	"baseUrl": "https://rwolffgang.github.io/captains-chair-fan-decks/",
-	"updatedAt": "2026-12-08T22:10:45.503Z",
+	"updatedAt": "2026-12-08T22:26:28.873Z",
 	"packs": [
 		{
 			"pack": "atlantis",
@@ -43,6 +43,45 @@
 			]
 		},
 		{
+			"pack": "babylon5",
+			"deck": "SHE",
+			"title": "Babylon 5 (fan-made crew deck)",
+			"universe": "Babylon 5",
+			"crew": "Babylon 5",
+			"captain": {
+				"id": "babylon5-john-sheridan",
+				"name": "John Sheridan",
+				"slug": "sheridan"
+			},
+			"subtitle": "Captain John Sheridan",
+			"pitch": "The station is neutral ground, and its captain wins by building an alliance. Gather the races into the Army of Light — and keep the Shadows' bargains from coming due.",
+			"accent": "#7fb4ff",
+			"accent2": "#c9a24a",
+			"cards": 25,
+			"missions": 3,
+			"json": "babylon5.json",
+			"img": "img/babylon5/",
+			"boards": {
+				"basic": "img/guides/sheridan/sheridan-board-basic.jpg",
+				"advanced": "img/guides/sheridan/sheridan-board-advanced.jpg"
+			},
+			"showcase": {
+				"hero": "img/misc/babylon5-hero.jpg",
+				"crew": "img/misc/babylon5-crew.jpg",
+				"social": "img/misc/babylon5-social.jpg",
+				"background": "img/misc/babylon5-background.jpg"
+			},
+			"fan": [
+				"babylon5-babylon-5",
+				"babylon5-delenn",
+				"babylon5-londo-mollari",
+				"babylon5-john-sheridan",
+				"babylon5-gkar",
+				"babylon5-susan-ivanova",
+				"babylon5-white-star"
+			]
+		},
+		{
 			"pack": "firefly",
 			"deck": "MAL",
 			"title": "Firefly (fan-made crew deck)",
@@ -79,6 +118,45 @@
 				"firefly-kaylee-frye",
 				"firefly-hoban-washburne",
 				"firefly-jayne-cobb"
+			]
+		},
+		{
+			"pack": "galactica",
+			"deck": "ADA",
+			"title": "Battlestar Galactica (fan-made crew deck)",
+			"universe": "Battlestar Galactica",
+			"crew": "Galactica",
+			"captain": {
+				"id": "galactica-adama",
+				"name": "William Adama",
+				"slug": "adama"
+			},
+			"subtitle": "Commander William Adama",
+			"pitch": "The last battlestar shepherds the ragtag fleet. Every new ship draws the Cylons after it — fight them off, jump away, and keep the people aboard alive.",
+			"accent": "#ff9a3c",
+			"accent2": "#c8432b",
+			"cards": 25,
+			"missions": 3,
+			"json": "galactica.json",
+			"img": "img/galactica/",
+			"boards": {
+				"basic": "img/guides/adama/adama-board-basic.jpg",
+				"advanced": "img/guides/adama/adama-board-advanced.jpg"
+			},
+			"showcase": {
+				"hero": "img/misc/galactica-hero.jpg",
+				"crew": "img/misc/galactica-crew.jpg",
+				"social": "img/misc/galactica-social.jpg",
+				"background": "img/misc/galactica-background.jpg"
+			},
+			"fan": [
+				"galactica-galactica",
+				"galactica-roslin",
+				"galactica-starbuck",
+				"galactica-adama",
+				"galactica-apollo",
+				"galactica-athena",
+				"galactica-viper"
 			]
 		}
 	]

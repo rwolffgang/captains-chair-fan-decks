@@ -208,9 +208,27 @@ Art direction learned the hard way:
   plates), the top-right quarter (trait badges) and the bottom 40 % (rules
   text). The kit adds this for PERSON, CAPTAIN and ALLY cards. Don't write
   "standing" in a subject: it invites full-body shots.
+- **Face size and height are measurable; check them.** On the Firefly
+  paintings, which set the standard, the face box (brow to chin) has its centre
+  at about 41 % of the height and is about 23 % of the height tall. Babylon 5's
+  first paintings came back with faces too large and too low, so the rules text
+  cut across them. After painting, run `npm run fit-faces -- <pack> --check`
+  (macOS Vision, via `tools/faces.swift`). Without `--check` it scales each
+  outlier about its face and moves it to the Firefly height, with mirrored
+  edges; then re-render.
 - **Likeness stills:** solo shots only. A face that's small, turned away or
   looking down comes back the same way. Pick a front-facing still and add
-  `notes` ("faces the viewer, face large and well lit").
+  `notes` ("faces the viewer, well lit and in sharp focus"). Don't ask for the
+  face "large": that wording gave Babylon 5 its close-ups.
+- **Moderation:** masked or suited figures can be refused (Kosh's encounter
+  suit, twice). Paint those by hand in ChatGPT, or pick another subject for the
+  card. Until a card is painted, leave its `source` out of `art.json`: the face
+  then renders with an ART placeholder, and `npm run publish` never publishes a
+  face rendered from a still.
+- **Usage limit:** a ChatGPT Plus account stopped after about 20 paintings and
+  reset some 3.5 hours later. Paint the characters first.
+- **Stale headless Chrome** holding `work/<pack>/chrome-profile` makes the
+  renderer fail with status 2 or hang: `pkill -9 -f "<pack>/chrome-profile"`.
 - **Lighting:** hats and dark scenes shadow the eyes. Ask for an even key
   light in `notes`.
 - **Real-world stand-ins** (NASA craft for fictional ships) get copied
@@ -250,8 +268,11 @@ value or `{ "basic", "advanced" }`) and `accent`. For printing:
 `build/<pack>/print/board-<side>.pdf` at 11 in wide (fits US Letter;
 `--width=10.6in` for A4). Print at 100 %.
 
-Review all of it: a long title crowds the hero's fan (shorten `title`), and a
-long pitch wraps into the chips.
+Review all of it. Titles over eight characters shrink to stay on one line, so
+a short `title` still reads best; a long pitch wraps into the chips. The
+background variant you didn't pick still ends up on a board, so check both
+boards, or delete the rejected variants so both sides use `background.jpg`
+(Babylon 5's variants had X-wing-like fighters).
 
 ## 8. Publish
 

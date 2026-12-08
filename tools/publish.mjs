@@ -58,6 +58,14 @@ for (const name of readdirSync(join(root, 'packs')).sort()) {
 		continue
 	}
 	const faces = read(facesMap)
+	// Only painted art is published: a face rendered from a downloaded still
+	// (no override yet) stays out, so no series still ever reaches the site.
+	const overrideDir = join(root, 'packs', name, 'override')
+	const overrides = existsSync(overrideDir) ? readdirSync(overrideDir) : []
+	const painted = (card) =>
+		overrides.some((f) => new RegExp(`^${card.art}\\.(jpe?g|png|webp)$`, 'i').test(f)) ||
+		existsSync(join(overrideDir, 'faces', `${card.card_number.replace('/', '-')}.jpg`))
+	const unpainted = []
 	const art = existsSync(join(root, 'packs', name, 'art.json')) ? read(join(root, 'packs', name, 'art.json')) : {}
 	const show = art.showcase ?? {}
 
@@ -69,7 +77,9 @@ for (const name of readdirSync(join(root, 'packs')).sort()) {
 		const { art: _art, ...record } = card
 		const face = faces[card.card_number]
 		const filename = `${card.id}.jpg`
-		if (face && existsSync(join(root, 'build', face))) {
+		const hasStill = card.art && art.art?.[card.art]?.source !== undefined
+		if (face && !painted(card) && hasStill) unpainted.push(card.art)
+		if (face && existsSync(join(root, 'build', face)) && !(hasStill && !painted(card))) {
 			const src = join(root, 'build', face)
 			mkdirSync(join(root, 'img', name), { recursive: true })
 			copyFileSync(src, join(root, 'img', name, filename))
@@ -104,7 +114,11 @@ for (const name of readdirSync(join(root, 'packs')).sort()) {
 		jpeg(src, join(root, rel))
 		showcase[kind] = rel
 	}
-	const background = join(root, 'packs', name, 'showcase', 'background.jpg')
+	const bgDir = join(root, 'packs', name, 'showcase')
+	const bgFiles = existsSync(bgDir) ? readdirSync(bgDir).sort() : []
+	const bgFile =
+		bgFiles.find((f) => /^background\.(jpe?g|png)$/.test(f)) ?? bgFiles.find((f) => /^background-\d+\.(jpe?g|png)$/.test(f))
+	const background = bgFile ? join(bgDir, bgFile) : join(bgDir, 'background.jpg')
 	if (existsSync(background)) {
 		const rel = `img/misc/${name}-background.jpg`
 		jpeg(background, join(root, rel), 2000)
@@ -132,6 +146,7 @@ for (const name of readdirSync(join(root, 'packs')).sort()) {
 		showcase,
 		fan,
 	})
+	if (unpainted.length) console.log(`  ! ${name}: not published, art not painted yet (still only): ${unpainted.join(', ')}`)
 	console.log(`✓ ${name}: ${records.length - missing - records.filter((r) => r.suit === 'Mission').length} faces, ${missing} missing, ${Object.keys(boards).length} boards, ${Object.keys(showcase).length} showcase images`)
 }
 

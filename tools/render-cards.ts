@@ -70,7 +70,9 @@ interface PackCard {
 	art?: string
 }
 interface ArtSpec {
-	source: string
+	/** where the photo comes from; none: the card is painted from its
+	 *  `subject` alone (`likeness: false`) and renders without art until then */
+	source?: string
 	search?: string
 	position?: string
 	size?: string
@@ -369,7 +371,7 @@ async function main(): Promise<void> {
 			if (own !== null) {
 				art = pathToFileURL(own).href
 				artFull = true
-			} else if (spec !== undefined) {
+			} else if (spec?.source !== undefined) {
 				const got = await fetchArt(
 					card.art,
 					spec.source,

@@ -1,0 +1,737 @@
+{
+	"pack": "galactica",
+	"deck": "ADA",
+	"title": "Battlestar Galactica (fan-made crew deck)",
+	"cards": [
+		{
+			"id": "galactica-adama",
+			"name": "William Adama",
+			"suit": "Captain",
+			"source": "Adama",
+			"game_box": "Battlestar Galactica (fan-made)",
+			"card_number": "1ADA01/25",
+			"glory": null,
+			"position_indicator": "Captain",
+			"species_traits": ["Human"],
+			"regular_traits": ["Security"],
+			"other_traits": [],
+			"icons": [
+				{
+					"type": "Focus",
+					"specialty": "Military"
+				}
+			],
+			"text": {
+				"cost": "",
+				"hand": "",
+				"table": "Reaction: After you return an [[incident]], gain 1 [[military]]. You may warp one of your [[ship]].",
+				"goal": "Endgame: Score [[1vp]] for each of your [[ship]] with a card beamed to it.",
+				"reward": ""
+			},
+			"away_team": "5",
+			"flavor": "He gave the order to run, and then he gave them a reason to keep running.",
+			"art": "adama"
+		},
+		{
+			"id": "galactica-galactica",
+			"name": "Galactica",
+			"suit": "Ship",
+			"source": "Adama",
+			"game_box": "Battlestar Galactica (fan-made)",
+			"card_number": "1ADA02/25",
+			"glory": null,
+			"position_indicator": "Deployed",
+			"species_traits": [],
+			"regular_traits": [],
+			"other_traits": [],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Any"
+				}
+			],
+			"text": {
+				"cost": "",
+				"hand": "[[action]] Play: Deploy this ship. Then warp it OR beam a card here.",
+				"table": "Activation: Spend 1 [[dilithium]] to warp this ship. Activation: Discard a card to beam a card here. Activation: Promote a [[person]] from your hand to Duty Officer.",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Old, unnetworked and due for retirement. That is why she is still here.",
+			"art": "galactica"
+		},
+		{
+			"id": "galactica-roslin",
+			"name": "Laura Roslin",
+			"suit": "Person",
+			"source": "Adama",
+			"game_box": "Battlestar Galactica (fan-made)",
+			"card_number": "1ADA03/25",
+			"glory": 2,
+			"position_indicator": "Development",
+			"species_traits": ["Human"],
+			"regular_traits": ["Ambassador", "Telepath"],
+			"other_traits": [],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Influence"
+				},
+				{
+					"type": "Focus",
+					"specialty": "Influence"
+				}
+			],
+			"text": {
+				"cost": "[[dilithium]] x2, [[latinum]] x1",
+				"hand": "[[action]] Play: Gain 2 [[influence]]. You may return an [[incident]] from your hand or Discard pile.",
+				"table": "Reaction: After gaining a [[ship]], gain 1 [[influence]].",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Forty-third in line, sworn in on a passenger liner, and never once looked back.",
+			"art": "roslin"
+		},
+		{
+			"id": "galactica-baltar",
+			"name": "Gaius Baltar",
+			"suit": "Person",
+			"source": "Adama",
+			"game_box": "Battlestar Galactica (fan-made)",
+			"card_number": "1ADA04/25",
+			"glory": 2,
+			"position_indicator": "Development",
+			"species_traits": ["Human"],
+			"regular_traits": ["Scientist", "Shady"],
+			"other_traits": [],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Research"
+				},
+				{
+					"type": "Skill",
+					"specialty": "Research"
+				},
+				{
+					"type": "Focus",
+					"specialty": "Research"
+				}
+			],
+			"text": {
+				"cost": "[[dilithium]] x3",
+				"hand": "[[action]] Play: Gain 2 [[research]]. Draw 2 cards. Take an [[incident]].",
+				"table": "Activation: Take an [[incident]] to gain 2 [[research]].",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "A genius, a coward and a survivor, usually in that order.",
+			"art": "baltar"
+		},
+		{
+			"id": "galactica-six",
+			"name": "Caprica Six",
+			"suit": "Ally",
+			"source": "Adama",
+			"game_box": "Battlestar Galactica (fan-made)",
+			"card_number": "1ADA05/25",
+			"glory": 3,
+			"position_indicator": "Development",
+			"species_traits": ["Synthetic"],
+			"regular_traits": ["Spy"],
+			"other_traits": ["Attack"],
+			"icons": [],
+			"text": {
+				"cost": "[[dilithium]] x2, [[incident]] x1",
+				"hand": "[[action]] Play: Steal 2 [[latinum]]. Your opponent takes an [[incident]]. Log this card.",
+				"table": "",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "She asked about the defence network, and he told her everything.",
+			"art": "six"
+		},
+		{
+			"id": "galactica-pegasus",
+			"name": "Pegasus",
+			"suit": "Ship",
+			"source": "Adama",
+			"game_box": "Battlestar Galactica (fan-made)",
+			"card_number": "1ADA06/25",
+			"glory": 3,
+			"position_indicator": "Development",
+			"species_traits": [],
+			"regular_traits": [],
+			"other_traits": ["Attack"],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Military"
+				},
+				{
+					"type": "Skill",
+					"specialty": "Military"
+				}
+			],
+			"text": {
+				"cost": "[[dilithium]] x5",
+				"hand": "[[action]] Play: Deploy this ship. Gain 2 [[military]]. Remove an opponent [[away team]] from a [[location]].",
+				"table": "Activation: Spend 1 [[dilithium]] to warp this ship. Activation: Discard a card to beam a card here.",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "A second battlestar, and a very different idea of how to fight a war.",
+			"art": "pegasus"
+		},
+		{
+			"id": "galactica-new-caprica",
+			"name": "New Caprica",
+			"suit": "Location",
+			"source": "Adama",
+			"game_box": "Battlestar Galactica (fan-made)",
+			"card_number": "1ADA07/25",
+			"glory": 2,
+			"position_indicator": "Development",
+			"species_traits": [],
+			"regular_traits": [],
+			"other_traits": [],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Influence"
+				}
+			],
+			"text": {
+				"cost": "[[dilithium]] x3",
+				"hand": "[[action]] Play: Take control of this location. Control: Gain 2 [[glory]] and 2 [[latinum]], then take an [[incident]].",
+				"table": "Activation: If you have an [[away team]] here, draw a card. If you have 3+ total [[away team]] on 1 or more controlled [[location]], draw a card.",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "A cold, muddy world under a nebula, and for one year it was home.",
+			"art": "new-caprica"
+		},
+		{
+			"id": "galactica-kobol",
+			"name": "Kobol",
+			"suit": "Location",
+			"source": "Adama",
+			"game_box": "Battlestar Galactica (fan-made)",
+			"card_number": "1ADA08/25",
+			"glory": 2,
+			"position_indicator": "Development",
+			"species_traits": [],
+			"regular_traits": ["Ancient"],
+			"other_traits": [],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Research"
+				},
+				{
+					"type": "Skill",
+					"specialty": "Research"
+				}
+			],
+			"text": {
+				"cost": "[[dilithium]] x3, [[latinum]] x1",
+				"hand": "[[action]] Play: Take control of this location. Control: Gain 2 [[research]].",
+				"table": "Activation: Draw a card.",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "The world the scriptures promised, and the ruins they did not mention.",
+			"art": "kobol"
+		},
+		{
+			"id": "galactica-arrow",
+			"name": "Arrow of Apollo",
+			"suit": "Cargo",
+			"source": "Adama",
+			"game_box": "Battlestar Galactica (fan-made)",
+			"card_number": "1ADA09/25",
+			"glory": 2,
+			"position_indicator": "Development",
+			"species_traits": [],
+			"regular_traits": ["Ancient"],
+			"other_traits": [],
+			"icons": [
+				{
+					"type": "Focus",
+					"specialty": "Research"
+				}
+			],
+			"text": {
+				"cost": "[[dilithium]] x2, [[latinum]] x1",
+				"hand": "[[action]] Play: Gain 2 [[research]]. You may enlist Kobol.",
+				"table": "",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Stolen from a museum on a dying world, and still pointing the way.",
+			"art": "arrow"
+		},
+		{
+			"id": "galactica-basestar",
+			"name": "Rebel Basestar",
+			"suit": "Ship",
+			"source": "Adama",
+			"game_box": "Battlestar Galactica (fan-made)",
+			"card_number": "1ADA10/25",
+			"glory": 2,
+			"position_indicator": "Development",
+			"species_traits": ["Synthetic"],
+			"regular_traits": [],
+			"other_traits": [],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Military"
+				}
+			],
+			"text": {
+				"cost": "[[dilithium]] x4",
+				"hand": "[[action]] Play: Deploy this ship. Gain 2 [[dilithium]]. You may return an [[incident]] from your hand or Discard pile.",
+				"table": "Activation: Spend 1 [[dilithium]] to warp this ship. Activation: Discard a card to beam a card here.",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "An enemy flagship flying under a truce no one quite trusts.",
+			"art": "basestar"
+		},
+		{
+			"id": "galactica-starbuck",
+			"name": "Kara Thrace",
+			"suit": "Person",
+			"source": "Adama",
+			"game_box": "Battlestar Galactica (fan-made)",
+			"card_number": "1ADA11/25",
+			"glory": null,
+			"position_indicator": "Reserve",
+			"species_traits": ["Human"],
+			"regular_traits": ["Pilot"],
+			"other_traits": ["Attack"],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Military"
+				}
+			],
+			"text": {
+				"cost": "",
+				"hand": "[[action]] Play: Discard a card to remove an opponent [[away team]] from a [[location]]. If you do, gain 1 [[military]] and 1 [[glory]].",
+				"table": "Activation: Spend 1 [[dilithium]] to send an [[away team]] to a [[location]] where you have a [[ship]].",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Best pilot in the fleet, and she will tell you so herself.",
+			"art": "starbuck"
+		},
+		{
+			"id": "galactica-tigh",
+			"name": "Saul Tigh",
+			"suit": "Person",
+			"source": "Adama",
+			"game_box": "Battlestar Galactica (fan-made)",
+			"card_number": "1ADA12/25",
+			"glory": null,
+			"position_indicator": "Reserve",
+			"species_traits": ["Human"],
+			"regular_traits": ["Security"],
+			"other_traits": [],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Military"
+				}
+			],
+			"text": {
+				"cost": "",
+				"hand": "[[action]] Play: Gain 1 [[military]]. You may return an [[incident]] from your hand or Discard pile.",
+				"table": "Activation: Discard a card to gain 1 [[military]].",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Hard on the crew, harder on himself, loyal to one man.",
+			"art": "tigh"
+		},
+		{
+			"id": "galactica-raptor",
+			"name": "Raptor",
+			"suit": "Ship",
+			"source": "Adama",
+			"game_box": "Battlestar Galactica (fan-made)",
+			"card_number": "1ADA13/25",
+			"glory": null,
+			"position_indicator": "Reserve",
+			"species_traits": [],
+			"regular_traits": [],
+			"other_traits": [],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Research"
+				}
+			],
+			"text": {
+				"cost": "",
+				"hand": "[[action]] Play: Deploy this ship. You may warp it.",
+				"table": "Activation: Spend 1 [[dilithium]] to warp this ship. Activation: Discard a card to send an [[away team]] to this ship's [[location]].",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Two seats, an FTL drive and a long list of jobs no Viper can do.",
+			"art": "raptor"
+		},
+		{
+			"id": "galactica-colonial-one",
+			"name": "Colonial One",
+			"suit": "Ship",
+			"source": "Adama",
+			"game_box": "Battlestar Galactica (fan-made)",
+			"card_number": "1ADA14/25",
+			"glory": null,
+			"position_indicator": "Reserve",
+			"species_traits": [],
+			"regular_traits": [],
+			"other_traits": [],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Influence"
+				}
+			],
+			"text": {
+				"cost": "",
+				"hand": "[[action]] Play: Deploy this ship. You may beam a [[person]] from your hand here.",
+				"table": "Activation: If a [[person]] is beamed here, gain 1 [[influence]]. Activation: Spend 1 [[dilithium]] to warp this ship. Activation: Discard a card to beam a card here.",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "A commercial liner that became the seat of government by accident.",
+			"art": "colonial-one"
+		},
+		{
+			"id": "galactica-pursuit",
+			"name": "Cylon Pursuit",
+			"suit": "Incident",
+			"source": "Adama",
+			"game_box": "Battlestar Galactica (fan-made)",
+			"card_number": "1ADA15/25",
+			"glory": -2,
+			"position_indicator": "Reserve",
+			"species_traits": [],
+			"regular_traits": [],
+			"other_traits": [],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "[[action]] Play: Spend 2 [[dilithium]] to return this card; then you may warp one of your [[ship]]. OR Dismiss a [[ship]] to return this card.",
+				"table": "",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Thirty-three minutes, every time. Nobody has slept in days.",
+			"art": "pursuit"
+		},
+		{
+			"id": "galactica-tylium",
+			"name": "Tylium Refinery",
+			"suit": "Directive",
+			"source": "Adama",
+			"game_box": "Battlestar Galactica (fan-made)",
+			"card_number": "1ADA16/25",
+			"glory": null,
+			"position_indicator": "Available",
+			"species_traits": [],
+			"regular_traits": [],
+			"other_traits": [],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "[[action]] Play: Gain 1 [[dilithium]], and 2 [[dilithium]] for each controlled [[location]] you have in play. [[action]] Play: Gain on one Specialty track ([[research]]/[[influence]]/[[military]]) for each matching Skill icon you have in play (excluding beamed cards).",
+				"table": "",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Without fuel there is no jump, and without the jump there is no fleet.",
+			"art": "tylium"
+		},
+		{
+			"id": "galactica-so-say",
+			"name": "So Say We All",
+			"suit": "Directive",
+			"source": "Adama",
+			"game_box": "Battlestar Galactica (fan-made)",
+			"card_number": "1ADA17/25",
+			"glory": null,
+			"position_indicator": "Available",
+			"species_traits": [],
+			"regular_traits": [],
+			"other_traits": [],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "[[action]] Play: Put a card on the top of your deck to gain a [[person]]. [[action]] Play: Take an [[incident]] to gain an [[ally]].",
+				"table": "",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Said once on the hangar deck, and then by everyone.",
+			"art": "so-say"
+		},
+		{
+			"id": "galactica-rebuild",
+			"name": "Rebuild the Fleet",
+			"suit": "Directive",
+			"source": "Adama",
+			"game_box": "Battlestar Galactica (fan-made)",
+			"card_number": "1ADA18/25",
+			"glory": null,
+			"position_indicator": "Available",
+			"species_traits": [],
+			"regular_traits": [],
+			"other_traits": [],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "[[action]] Play: Take an [[incident]] to gain a [[ship]]. [[action]] Play: Discard 2 cards to gain a [[cargo]]. Play: Gain 2 [[dilithium]].",
+				"table": "",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Every new hull in the fleet is one more target on the dradis.",
+			"art": "rebuild"
+		},
+		{
+			"id": "galactica-raiders",
+			"name": "Cylon Raiders",
+			"suit": "Incident",
+			"source": "Adama",
+			"game_box": "Battlestar Galactica (fan-made)",
+			"card_number": "1ADA19/25",
+			"glory": -2,
+			"position_indicator": "Available",
+			"species_traits": [],
+			"regular_traits": [],
+			"other_traits": [],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "[[action]] Play: Dismiss a card beamed to a [[ship]] OR put a card on the top of your deck to return this card.",
+				"table": "",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Launch the alert Vipers. They are already inside the fleet.",
+			"art": "raiders"
+		},
+		{
+			"id": "galactica-ragnar",
+			"name": "Ragnar Anchorage",
+			"suit": "Location",
+			"source": "Adama",
+			"game_box": "Battlestar Galactica (fan-made)",
+			"card_number": "1ADA20/25",
+			"glory": null,
+			"position_indicator": "Available",
+			"species_traits": [],
+			"regular_traits": [],
+			"other_traits": [],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Military"
+				}
+			],
+			"text": {
+				"cost": "",
+				"hand": "[[action]] Play: Take control of this location. Control: Gain 1 [[dilithium]] and 1 [[military]].",
+				"table": "Activation: If you have an [[away team]] here, draw a card. If you have 3+ total [[away team]] on 1 or more controlled [[location]], draw a card.",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "An old munitions depot inside a storm that blinds Cylon and human alike.",
+			"art": "ragnar"
+		},
+		{
+			"id": "galactica-viper",
+			"name": "Viper Mark II",
+			"suit": "Ship",
+			"source": "Adama",
+			"game_box": "Battlestar Galactica (fan-made)",
+			"card_number": "1ADA21/25",
+			"glory": null,
+			"position_indicator": "Available",
+			"species_traits": [],
+			"regular_traits": [],
+			"other_traits": [],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Military"
+				}
+			],
+			"text": {
+				"cost": "",
+				"hand": "[[action]] Play: Deploy this ship. You may warp it.",
+				"table": "Activation: Spend 1 [[dilithium]] to warp this ship. Activation: Beam a [[pilot]] from your hand here.",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Museum pieces with no networked computers. Exactly what the fleet needs.",
+			"art": "viper"
+		},
+		{
+			"id": "galactica-apollo",
+			"name": "Lee Adama",
+			"suit": "Person",
+			"source": "Adama",
+			"game_box": "Battlestar Galactica (fan-made)",
+			"card_number": "1ADA22/25",
+			"glory": null,
+			"position_indicator": "Available",
+			"species_traits": ["Human"],
+			"regular_traits": ["Pilot", "Ambassador"],
+			"other_traits": [],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Military"
+				}
+			],
+			"text": {
+				"cost": "",
+				"hand": "[[action]] Play: Send an [[away team]] to a [[location]] where you have a [[ship]]. Gain 1 [[military]] OR 1 [[influence]].",
+				"table": "Reaction: After one of your [[ship]] warps, gain 1 [[military]].",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "He flies like his father commands: straight at the problem.",
+			"art": "apollo"
+		},
+		{
+			"id": "galactica-athena",
+			"name": "Sharon Agathon",
+			"suit": "Person",
+			"source": "Adama",
+			"game_box": "Battlestar Galactica (fan-made)",
+			"card_number": "1ADA23/25",
+			"glory": null,
+			"position_indicator": "Available",
+			"species_traits": ["Synthetic"],
+			"regular_traits": ["Pilot", "Spy"],
+			"other_traits": [],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Research"
+				}
+			],
+			"text": {
+				"cost": "",
+				"hand": "[[action]] Play: Gain 1 [[research]]. You may return an [[incident]] from your hand or Discard pile.",
+				"table": "Activation: Spend 1 [[dilithium]] to warp one of your [[ship]].",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "A Cylon in a flight suit, and one of the most trusted officers aboard.",
+			"art": "athena"
+		},
+		{
+			"id": "galactica-tyrol",
+			"name": "Galen Tyrol",
+			"suit": "Person",
+			"source": "Adama",
+			"game_box": "Battlestar Galactica (fan-made)",
+			"card_number": "1ADA24/25",
+			"glory": null,
+			"position_indicator": "Available",
+			"species_traits": ["Human"],
+			"regular_traits": ["Engineer"],
+			"other_traits": [],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Research"
+				}
+			],
+			"text": {
+				"cost": "",
+				"hand": "[[action]] Play: Gain 1 [[research]]. You may refresh one of your [[ship]].",
+				"table": "Activation: Discard a card to gain 2 [[dilithium]].",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "The deck gang keeps them flying with spit, wire and a lot of shouting.",
+			"art": "tyrol"
+		},
+		{
+			"id": "galactica-gaeta",
+			"name": "Felix Gaeta",
+			"suit": "Person",
+			"source": "Adama",
+			"game_box": "Battlestar Galactica (fan-made)",
+			"card_number": "1ADA25/25",
+			"glory": null,
+			"position_indicator": "Available",
+			"species_traits": ["Human"],
+			"regular_traits": ["Ops"],
+			"other_traits": [],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Influence"
+				}
+			],
+			"text": {
+				"cost": "",
+				"hand": "[[action]] Play: Draw a card. Warp up to 2 of your [[ship]].",
+				"table": "Activation: Put a card on the top of your deck to gain 1 [[dilithium]].",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Every jump coordinate in the fleet passes across his console first.",
+			"art": "gaeta"
+		},
+		{
+			"id": "galactica-mission-1",
+			"name": "Flight Deck",
+			"suit": "Mission",
+			"source": "Adama",
+			"game_box": "Battlestar Galactica (fan-made)",
+			"card_number": "1ADA/M1",
+			"vp": 4,
+			"text": {
+				"goal": "Goal: 2 [[pilot]] and an [[engineer]] beamed to the same [[ship]], and [[mil4]].",
+				"reward": "Reward: Gain 2 [[dilithium]]. Draw 2 cards."
+			}
+		},
+		{
+			"id": "galactica-mission-2",
+			"name": "The Ragtag Fleet",
+			"suit": "Mission",
+			"source": "Adama",
+			"game_box": "Battlestar Galactica (fan-made)",
+			"card_number": "1ADA/M2",
+			"vp": 3,
+			"text": {
+				"goal": "Goal: 3+ [[ship]] in play, and [[inf6]].",
+				"reward": "Reward: Gain 2 [[glory]]. You may return an [[incident]] from your hand or Discard pile."
+			}
+		},
+		{
+			"id": "galactica-mission-3",
+			"name": "Exodus",
+			"suit": "Mission",
+			"source": "Adama",
+			"game_box": "Battlestar Galactica (fan-made)",
+			"card_number": "1ADA/M3",
+			"vp": 3,
+			"text": {
+				"goal": "Goal: 2+ controlled [[location]], and [[mil8]].",
+				"reward": "Reward: Gain 1 [[glory]]. Send 2 [[away team]] to a [[location]]. Gain an [[action]]."
+			}
+		}
+	]
+}

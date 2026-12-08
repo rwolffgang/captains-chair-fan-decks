@@ -9,6 +9,8 @@ graphics, the crew boards, a showcase site and the scripts that make them.
 | ---- | ------------------------------------ | ---------------------- | ----- |
 | MAL  | Serenity (_Firefly_)                 | Malcolm Reynolds       | 25    |
 | SHP  | Atlantis (_Stargate Atlantis_)       | Lt. Col. John Sheppard | 25    |
+| SHE  | Babylon 5 (_Babylon 5_)              | Captain John Sheridan  | 25    |
+| ADA  | Galactica (_Battlestar Galactica_)   | Commander William Adama | 25   |
 
 ## A note on balance
 
@@ -96,7 +98,7 @@ Ready Room, the separate browser version of the game these decks were made for;
 
 An unofficial, non-commercial fan project. It is not affiliated with or
 endorsed by WizKids, Paramount/CBS, or the rights holders of _Firefly_,
-_Stargate_ or any other series a crew comes from; their names and characters
+_Stargate_, _Babylon 5_, _Battlestar Galactica_ or any other series a crew comes from; their names and characters
 belong to them. The game icons on the cards come from the published game
 (© WizKids) via the STCC database. The card art was generated with ChatGPT; the
 card text, flavor and deck designs are our own.

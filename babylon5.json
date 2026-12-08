@@ -1,0 +1,778 @@
+[
+	{
+		"id": "babylon5-john-sheridan",
+		"name": "John Sheridan",
+		"suit": "Captain",
+		"source": "Sheridan",
+		"game_box": "Babylon 5 (fan-made)",
+		"card_number": "1SHE01/25",
+		"glory": null,
+		"position_indicator": "Captain",
+		"species_traits": [
+			"Human"
+		],
+		"regular_traits": [
+			"Pilot"
+		],
+		"other_traits": [],
+		"icons": [
+			{
+				"type": "Focus",
+				"specialty": "Military"
+			}
+		],
+		"text": {
+			"cost": "",
+			"hand": "",
+			"table": "Reaction: After you gain an [[ally]], gain 1 [[glory]].",
+			"goal": "Endgame: Score [[1vp]] for each [[ally]] you own.",
+			"reward": ""
+		},
+		"away_team": "5",
+		"flavor": "He came to run a station. He ended up building an alliance.",
+		"filename": "babylon5-john-sheridan.jpg"
+	},
+	{
+		"id": "babylon5-babylon-5",
+		"name": "Babylon 5",
+		"suit": "Ship",
+		"source": "Sheridan",
+		"game_box": "Babylon 5 (fan-made)",
+		"card_number": "1SHE02/25",
+		"glory": null,
+		"position_indicator": "Deployed",
+		"species_traits": [],
+		"regular_traits": [
+			"Starbase"
+		],
+		"other_traits": [],
+		"icons": [
+			{
+				"type": "Skill",
+				"specialty": "Any"
+			}
+		],
+		"text": {
+			"cost": "",
+			"hand": "[[action]] Play: Deploy this ship.",
+			"table": "Activation: Discard a card to beam a card here. Activation: Promote a [[person]] from your hand to Duty Officer. Reaction: When you would be attacked, you may discard an [[ally]] to ignore the negative effect.",
+			"goal": "",
+			"reward": ""
+		},
+		"flavor": "Five miles of spinning metal, and every government in known space has a seat aboard.",
+		"filename": "babylon5-babylon-5.jpg"
+	},
+	{
+		"id": "babylon5-delenn",
+		"name": "Delenn",
+		"suit": "Person",
+		"source": "Sheridan",
+		"game_box": "Babylon 5 (fan-made)",
+		"card_number": "1SHE03/25",
+		"glory": 2,
+		"position_indicator": "Development",
+		"species_traits": [
+			"Alien"
+		],
+		"regular_traits": [
+			"Ambassador",
+			"Communication"
+		],
+		"other_traits": [],
+		"icons": [
+			{
+				"type": "Skill",
+				"specialty": "Influence"
+			},
+			{
+				"type": "Focus",
+				"specialty": "Influence"
+			}
+		],
+		"text": {
+			"cost": "[[dilithium]] x2, [[latinum]] x1",
+			"hand": "[[action]] Play: Gain 1 [[influence]] and gain an [[ally]].",
+			"table": "Reaction: After gaining an [[ally]], gain 1 [[influence]]. Passive: You may have an additional [[person]] on duty.",
+			"goal": "",
+			"reward": ""
+		},
+		"flavor": "She left the Grey Council to stand beside the younger races.",
+		"filename": "babylon5-delenn.jpg"
+	},
+	{
+		"id": "babylon5-kosh",
+		"name": "Kosh",
+		"suit": "Ally",
+		"source": "Sheridan",
+		"game_box": "Babylon 5 (fan-made)",
+		"card_number": "1SHE04/25",
+		"glory": 3,
+		"position_indicator": "Development",
+		"species_traits": [
+			"Alien"
+		],
+		"regular_traits": [
+			"Telepath"
+		],
+		"other_traits": [],
+		"icons": [],
+		"text": {
+			"cost": "[[dilithium]] x2, [[latinum]] x2",
+			"hand": "[[action]] Play: Gain 1 [[influence]] and 1 [[research]]. Draw a card. Log this card.",
+			"table": "",
+			"goal": "",
+			"reward": ""
+		},
+		"flavor": "Few have seen what is inside the encounter suit. Fewer understand his answers.",
+		"filename": "babylon5-kosh.jpg"
+	},
+	{
+		"id": "babylon5-lyta-alexander",
+		"name": "Lyta Alexander",
+		"suit": "Person",
+		"source": "Sheridan",
+		"game_box": "Babylon 5 (fan-made)",
+		"card_number": "1SHE05/25",
+		"glory": 3,
+		"position_indicator": "Development",
+		"species_traits": [
+			"Human"
+		],
+		"regular_traits": [
+			"Telepath",
+			"Augment"
+		],
+		"other_traits": [
+			"Attack"
+		],
+		"icons": [
+			{
+				"type": "Skill",
+				"specialty": "Research"
+			},
+			{
+				"type": "Skill",
+				"specialty": "Military"
+			}
+		],
+		"text": {
+			"cost": "[[dilithium]] x3, and take an [[incident]].",
+			"hand": "[[action]] Play: Draw 2 cards and discard one of them. Gain 1 [[research]].",
+			"table": "Attack Activation: Discard a card to remove an opponent [[away team]] from a [[location]]. If you do, gain 1 [[military]] and 1 [[glory]].",
+			"goal": "",
+			"reward": ""
+		},
+		"flavor": "The Vorlons changed her. The Shadows learned to fear her.",
+		"filename": "babylon5-lyta-alexander.jpg"
+	},
+	{
+		"id": "babylon5-morden",
+		"name": "Morden",
+		"suit": "Ally",
+		"source": "Sheridan",
+		"game_box": "Babylon 5 (fan-made)",
+		"card_number": "1SHE06/25",
+		"glory": 3,
+		"position_indicator": "Development",
+		"species_traits": [
+			"Human"
+		],
+		"regular_traits": [
+			"Shady",
+			"Spy"
+		],
+		"other_traits": [
+			"Attack"
+		],
+		"icons": [],
+		"text": {
+			"cost": "[[dilithium]] x2, and take an [[incident]].",
+			"hand": "[[action]] Attack Play: Return an [[incident]] from your hand or Discard pile. Your opponent takes an [[incident]]. Log this card.",
+			"table": "",
+			"goal": "",
+			"reward": ""
+		},
+		"flavor": "He asks everyone the same question, and he always listens to the answer.",
+		"filename": "babylon5-morden.jpg"
+	},
+	{
+		"id": "babylon5-white-star",
+		"name": "White Star",
+		"suit": "Ship",
+		"source": "Sheridan",
+		"game_box": "Babylon 5 (fan-made)",
+		"card_number": "1SHE07/25",
+		"glory": 3,
+		"position_indicator": "Development",
+		"species_traits": [],
+		"regular_traits": [],
+		"other_traits": [
+			"Attack"
+		],
+		"icons": [
+			{
+				"type": "Skill",
+				"specialty": "Military"
+			}
+		],
+		"text": {
+			"cost": "[[dilithium]] x4, [[latinum]] x1",
+			"hand": "[[action]] Attack Play: Deploy this ship and warp it. If your opponent has a [[ship]] there, they discard 2 cards.",
+			"table": "Activation: Spend 1 [[dilithium]] to warp this ship. Activation: Discard a card to beam a card here.",
+			"goal": "",
+			"reward": ""
+		},
+		"flavor": "Minbari hull, Vorlon heart, and a crew of Rangers.",
+		"filename": "babylon5-white-star.jpg"
+	},
+	{
+		"id": "babylon5-alfred-bester",
+		"name": "Alfred Bester",
+		"suit": "Person",
+		"source": "Sheridan",
+		"game_box": "Babylon 5 (fan-made)",
+		"card_number": "1SHE08/25",
+		"glory": null,
+		"position_indicator": "Development",
+		"species_traits": [
+			"Human"
+		],
+		"regular_traits": [
+			"Telepath",
+			"Shady",
+			"Spy"
+		],
+		"other_traits": [
+			"Attack"
+		],
+		"icons": [],
+		"text": {
+			"cost": "[[dilithium]] x2",
+			"hand": "[[action]] Attack Play: Steal 2 [[latinum]], then discard a card.",
+			"table": "Activation: Discard a card to steal 1 [[dilithium]].",
+			"goal": "",
+			"reward": ""
+		},
+		"flavor": "The Corps is mother. The Corps is father. The Corps always collects.",
+		"filename": "babylon5-alfred-bester.jpg"
+	},
+	{
+		"id": "babylon5-the-great-machine",
+		"name": "The Great Machine",
+		"suit": "Location",
+		"source": "Sheridan",
+		"game_box": "Babylon 5 (fan-made)",
+		"card_number": "1SHE09/25",
+		"glory": 1,
+		"position_indicator": "Development",
+		"species_traits": [],
+		"regular_traits": [
+			"Ancient"
+		],
+		"other_traits": [],
+		"icons": [
+			{
+				"type": "Skill",
+				"specialty": "Research"
+			},
+			{
+				"type": "Skill",
+				"specialty": "Research"
+			}
+		],
+		"text": {
+			"cost": "[[dilithium]] x3, [[latinum]] x1",
+			"hand": "[[action]] Play: Take control of this location. Control: Gain 2 [[research]].",
+			"table": "Activation: Draw a card.",
+			"goal": "Endgame: Score [[1vp]] for each [[telepath]] you own.",
+			"reward": ""
+		},
+		"flavor": "A machine the size of a planet, waiting a thousand years for the right hands.",
+		"filename": "babylon5-the-great-machine.jpg"
+	},
+	{
+		"id": "babylon5-minbar",
+		"name": "Minbar",
+		"suit": "Location",
+		"source": "Sheridan",
+		"game_box": "Babylon 5 (fan-made)",
+		"card_number": "1SHE10/25",
+		"glory": 2,
+		"position_indicator": "Development",
+		"species_traits": [],
+		"regular_traits": [],
+		"other_traits": [],
+		"icons": [
+			{
+				"type": "Skill",
+				"specialty": "Influence"
+			}
+		],
+		"text": {
+			"cost": "[[dilithium]] x2, [[latinum]] x1",
+			"hand": "[[action]] Play: Take control of this location. Control: Gain 1 [[influence]].",
+			"table": "Activation: If you have an [[away team]] here, draw a card. If you have 3+ total [[away team]] on 1 or more controlled [[location]], draw a card.",
+			"goal": "",
+			"reward": ""
+		},
+		"flavor": "Crystal cities, and a council that meets in shadow.",
+		"filename": "babylon5-minbar.jpg"
+	},
+	{
+		"id": "babylon5-michael-garibaldi",
+		"name": "Michael Garibaldi",
+		"suit": "Person",
+		"source": "Sheridan",
+		"game_box": "Babylon 5 (fan-made)",
+		"card_number": "1SHE11/25",
+		"glory": null,
+		"position_indicator": "Reserve",
+		"species_traits": [
+			"Human"
+		],
+		"regular_traits": [
+			"Security"
+		],
+		"other_traits": [
+			"Attack"
+		],
+		"icons": [
+			{
+				"type": "Skill",
+				"specialty": "Military"
+			}
+		],
+		"text": {
+			"cost": "",
+			"hand": "[[action]] Attack Play: Discard a card to remove an opponent [[away team]] from a [[location]]. If you do, gain 1 [[military]] and 1 [[glory]].",
+			"table": "Activation: Spend 1 [[dilithium]] to send an [[away team]] to a [[location]] where you have a [[ship]].",
+			"goal": "",
+			"reward": ""
+		},
+		"flavor": "Chief of security. Trusts nobody, which is usually the right call.",
+		"filename": "babylon5-michael-garibaldi.jpg"
+	},
+	{
+		"id": "babylon5-gkar",
+		"name": "G'Kar",
+		"suit": "Person",
+		"source": "Sheridan",
+		"game_box": "Babylon 5 (fan-made)",
+		"card_number": "1SHE12/25",
+		"glory": 1,
+		"position_indicator": "Reserve",
+		"species_traits": [
+			"Alien"
+		],
+		"regular_traits": [
+			"Ambassador"
+		],
+		"other_traits": [],
+		"icons": [],
+		"text": {
+			"cost": "",
+			"hand": "[[action]] Play: Return an [[incident]] from your hand or Discard pile. Gain 1 [[influence]].",
+			"table": "Reaction: After returning an [[incident]], gain 1 [[glory]].",
+			"goal": "",
+			"reward": ""
+		},
+		"flavor": "He came aboard to plead for his world, and stayed to free it.",
+		"filename": "babylon5-gkar.jpg"
+	},
+	{
+		"id": "babylon5-londo-mollari",
+		"name": "Londo Mollari",
+		"suit": "Ally",
+		"source": "Sheridan",
+		"game_box": "Babylon 5 (fan-made)",
+		"card_number": "1SHE13/25",
+		"glory": null,
+		"position_indicator": "Reserve",
+		"species_traits": [
+			"Alien"
+		],
+		"regular_traits": [
+			"Ambassador",
+			"Shady"
+		],
+		"other_traits": [],
+		"icons": [],
+		"text": {
+			"cost": "",
+			"hand": "[[action]] Play: Gain 2 [[latinum]] OR take an [[incident]] to gain 2 [[influence]] and 1 [[glory]].",
+			"table": "",
+			"goal": "",
+			"reward": ""
+		},
+		"flavor": "He wanted his people to be great again. He never asked what it would cost.",
+		"filename": "babylon5-londo-mollari.jpg"
+	},
+	{
+		"id": "babylon5-agamemnon",
+		"name": "Agamemnon",
+		"suit": "Ship",
+		"source": "Sheridan",
+		"game_box": "Babylon 5 (fan-made)",
+		"card_number": "1SHE14/25",
+		"glory": null,
+		"position_indicator": "Reserve",
+		"species_traits": [],
+		"regular_traits": [],
+		"other_traits": [],
+		"icons": [
+			{
+				"type": "Skill",
+				"specialty": "Military"
+			}
+		],
+		"text": {
+			"cost": "",
+			"hand": "[[action]] Play: Deploy this ship. You may beam a [[person]] here.",
+			"table": "Activation: Spend 1 [[dilithium]] to warp this ship. Activation: Discard a card to beam a card here OR recall a card beamed to a [[ship]].",
+			"goal": "",
+			"reward": ""
+		},
+		"flavor": "Sheridan's old command, an Omega-class destroyer.",
+		"filename": "babylon5-agamemnon.jpg"
+	},
+	{
+		"id": "babylon5-shadow-vessel",
+		"name": "Shadow Vessel",
+		"suit": "Incident",
+		"source": "Sheridan",
+		"game_box": "Babylon 5 (fan-made)",
+		"card_number": "1SHE15/25",
+		"glory": -2,
+		"position_indicator": "Reserve",
+		"species_traits": [],
+		"regular_traits": [],
+		"other_traits": [],
+		"icons": [],
+		"text": {
+			"cost": "",
+			"hand": "[[action]] Play: Discard a [[telepath]] OR spend 3 [[dilithium]] to return this card.",
+			"table": "",
+			"goal": "",
+			"reward": ""
+		},
+		"flavor": "It screams as it comes out of hyperspace.",
+		"filename": "babylon5-shadow-vessel.jpg"
+	},
+	{
+		"id": "babylon5-docking-fees",
+		"name": "Docking Fees",
+		"suit": "Directive",
+		"source": "Sheridan",
+		"game_box": "Babylon 5 (fan-made)",
+		"card_number": "1SHE16/25",
+		"glory": null,
+		"position_indicator": "Available",
+		"species_traits": [],
+		"regular_traits": [],
+		"other_traits": [],
+		"icons": [],
+		"text": {
+			"cost": "",
+			"hand": "[[action]] Play: Gain 1 [[dilithium]], and 2 [[dilithium]] for each controlled [[location]] you have in play. [[action]] Play: Gain on one Specialty track ([[research]]/[[influence]]/[[military]]) for each matching Skill icon you have in play (excluding beamed cards).",
+			"table": "",
+			"goal": "",
+			"reward": ""
+		},
+		"flavor": "Everyone passes through. Everyone pays.",
+		"filename": "babylon5-docking-fees.jpg"
+	},
+	{
+		"id": "babylon5-army-of-light",
+		"name": "Army of Light",
+		"suit": "Directive",
+		"source": "Sheridan",
+		"game_box": "Babylon 5 (fan-made)",
+		"card_number": "1SHE17/25",
+		"glory": null,
+		"position_indicator": "Available",
+		"species_traits": [],
+		"regular_traits": [],
+		"other_traits": [],
+		"icons": [],
+		"text": {
+			"cost": "",
+			"hand": "[[action]] Play: Put a card on the top of your deck to gain a [[person]]. [[action]] Play: Take an [[incident]] to gain an [[ally]].",
+			"table": "",
+			"goal": "",
+			"reward": ""
+		},
+		"flavor": "Every race that would not kneel found a place in the line.",
+		"filename": "babylon5-army-of-light.jpg"
+	},
+	{
+		"id": "babylon5-earthforce-requisition",
+		"name": "Earthforce Requisition",
+		"suit": "Directive",
+		"source": "Sheridan",
+		"game_box": "Babylon 5 (fan-made)",
+		"card_number": "1SHE18/25",
+		"glory": null,
+		"position_indicator": "Available",
+		"species_traits": [],
+		"regular_traits": [],
+		"other_traits": [],
+		"icons": [],
+		"text": {
+			"cost": "",
+			"hand": "[[action]] Play: Take an [[incident]] to gain a [[ship]]. [[action]] Play: Discard 2 cards to gain a [[cargo]]. Play: Gain 2 [[dilithium]].",
+			"table": "",
+			"goal": "",
+			"reward": ""
+		},
+		"flavor": "The paperwork arrives a week after the ships.",
+		"filename": "babylon5-earthforce-requisition.jpg"
+	},
+	{
+		"id": "babylon5-raiders",
+		"name": "Raiders",
+		"suit": "Incident",
+		"source": "Sheridan",
+		"game_box": "Babylon 5 (fan-made)",
+		"card_number": "1SHE19/25",
+		"glory": -2,
+		"position_indicator": "Available",
+		"species_traits": [],
+		"regular_traits": [],
+		"other_traits": [],
+		"icons": [],
+		"text": {
+			"cost": "",
+			"hand": "[[action]] Play: Remove one of your [[away team]] OR put a card on the top of your deck to return this card.",
+			"table": "",
+			"goal": "",
+			"reward": ""
+		},
+		"flavor": "They jump in, strip a freighter and are gone before the Starfuries launch.",
+		"filename": "babylon5-raiders.jpg"
+	},
+	{
+		"id": "babylon5-the-zocalo",
+		"name": "The Zocalo",
+		"suit": "Location",
+		"source": "Sheridan",
+		"game_box": "Babylon 5 (fan-made)",
+		"card_number": "1SHE20/25",
+		"glory": null,
+		"position_indicator": "Available",
+		"species_traits": [],
+		"regular_traits": [
+			"Business"
+		],
+		"other_traits": [],
+		"icons": [
+			{
+				"type": "Skill",
+				"specialty": "Influence"
+			}
+		],
+		"text": {
+			"cost": "",
+			"hand": "[[action]] Play: Take control of this location. Control: Gain 2 [[latinum]].",
+			"table": "Activation: If you have an [[away team]] here, draw a card. If you have 3+ total [[away team]] on 1 or more controlled [[location]], draw a card.",
+			"goal": "",
+			"reward": ""
+		},
+		"flavor": "The bazaar at the heart of the station. Anything is for sale, eventually.",
+		"filename": "babylon5-the-zocalo.jpg"
+	},
+	{
+		"id": "babylon5-starfury",
+		"name": "Starfury",
+		"suit": "Ship",
+		"source": "Sheridan",
+		"game_box": "Babylon 5 (fan-made)",
+		"card_number": "1SHE21/25",
+		"glory": null,
+		"position_indicator": "Available",
+		"species_traits": [],
+		"regular_traits": [],
+		"other_traits": [],
+		"icons": [],
+		"text": {
+			"cost": "",
+			"hand": "[[action]] Play: Deploy this ship. You may warp it.",
+			"table": "Activation: Warp this ship. Unless a [[pilot]] is beamed here, spend 1 [[dilithium]] first. Activation: Discard a card to beam a card here.",
+			"goal": "",
+			"reward": ""
+		},
+		"flavor": "Four engines, no up or down, and a pilot who has to think in three dimensions.",
+		"filename": "babylon5-starfury.jpg"
+	},
+	{
+		"id": "babylon5-susan-ivanova",
+		"name": "Susan Ivanova",
+		"suit": "Person",
+		"source": "Sheridan",
+		"game_box": "Babylon 5 (fan-made)",
+		"card_number": "1SHE22/25",
+		"glory": null,
+		"position_indicator": "Available",
+		"species_traits": [
+			"Human"
+		],
+		"regular_traits": [
+			"Pilot",
+			"Telepath"
+		],
+		"other_traits": [],
+		"icons": [
+			{
+				"type": "Skill",
+				"specialty": "Military"
+			}
+		],
+		"text": {
+			"cost": "",
+			"hand": "[[action]] Play: Send an [[away team]] to a [[location]] where you have a [[ship]]. Gain 1 [[military]].",
+			"table": "Activation: Discard a [[person]] to send an [[away team]] to a [[location]].",
+			"goal": "",
+			"reward": ""
+		},
+		"flavor": "Second in command. Flies a Starfury herself when it matters.",
+		"filename": "babylon5-susan-ivanova.jpg"
+	},
+	{
+		"id": "babylon5-talia-winters",
+		"name": "Talia Winters",
+		"suit": "Person",
+		"source": "Sheridan",
+		"game_box": "Babylon 5 (fan-made)",
+		"card_number": "1SHE23/25",
+		"glory": null,
+		"position_indicator": "Available",
+		"species_traits": [
+			"Human"
+		],
+		"regular_traits": [
+			"Telepath",
+			"Business"
+		],
+		"other_traits": [],
+		"icons": [
+			{
+				"type": "Skill",
+				"specialty": "Influence"
+			}
+		],
+		"text": {
+			"cost": "",
+			"hand": "Play: Gain 2 [[latinum]] OR gain 1 [[influence]].",
+			"table": "Activation: Spend 2 [[latinum]] to gain 1 [[glory]] and 1 [[influence]].",
+			"goal": "",
+			"reward": ""
+		},
+		"flavor": "A commercial telepath. She hears what the other side really wants.",
+		"filename": "babylon5-talia-winters.jpg"
+	},
+	{
+		"id": "babylon5-vir-cotto",
+		"name": "Vir Cotto",
+		"suit": "Person",
+		"source": "Sheridan",
+		"game_box": "Babylon 5 (fan-made)",
+		"card_number": "1SHE24/25",
+		"glory": null,
+		"position_indicator": "Available",
+		"species_traits": [
+			"Alien"
+		],
+		"regular_traits": [
+			"Ambassador"
+		],
+		"other_traits": [],
+		"icons": [
+			{
+				"type": "Skill",
+				"specialty": "Influence"
+			}
+		],
+		"text": {
+			"cost": "",
+			"hand": "[[action]] Play: Gain 1 [[influence]]. You may return an [[incident]] from your hand or Discard pile.",
+			"table": "Activation: Spend 2 [[latinum]] to scan 2 of [[ally]] and gain 1 [[glory]].",
+			"goal": "",
+			"reward": ""
+		},
+		"flavor": "The most honest man in the Centauri court, which is not saying much, and also everything.",
+		"filename": "babylon5-vir-cotto.jpg"
+	},
+	{
+		"id": "babylon5-lennier",
+		"name": "Lennier",
+		"suit": "Person",
+		"source": "Sheridan",
+		"game_box": "Babylon 5 (fan-made)",
+		"card_number": "1SHE25/25",
+		"glory": null,
+		"position_indicator": "Available",
+		"species_traits": [
+			"Alien"
+		],
+		"regular_traits": [
+			"Engineer"
+		],
+		"other_traits": [],
+		"icons": [
+			{
+				"type": "Skill",
+				"specialty": "Research"
+			}
+		],
+		"text": {
+			"cost": "",
+			"hand": "[[action]] Play: Gain 1 [[research]]. You may refresh a [[ship]].",
+			"table": "Activation: Spend 1 [[latinum]] to refresh a [[ship]] and draw a card.",
+			"goal": "",
+			"reward": ""
+		},
+		"flavor": "Delenn's aide, and later a Ranger at a White Star's engines.",
+		"filename": "babylon5-lennier.jpg"
+	},
+	{
+		"id": "babylon5-mission-1",
+		"name": "Last Best Hope",
+		"suit": "Mission",
+		"source": "Sheridan",
+		"game_box": "Babylon 5 (fan-made)",
+		"card_number": "1SHE/M1",
+		"vp": 4,
+		"text": {
+			"goal": "Goal: An [[ambassador]], a [[telepath]] and a [[pilot]] beamed to the same [[ship]], and [[inf4]].",
+			"reward": "Reward: Gain 2 [[dilithium]]. Draw 2 cards."
+		},
+		"filename": null
+	},
+	{
+		"id": "babylon5-mission-2",
+		"name": "The Army of Light",
+		"suit": "Mission",
+		"source": "Sheridan",
+		"game_box": "Babylon 5 (fan-made)",
+		"card_number": "1SHE/M2",
+		"vp": 3,
+		"text": {
+			"goal": "Goal: 2+ [[ally]] in play, and [[inf6]].",
+			"reward": "Reward: Gain 2 [[glory]]. You may return an [[incident]]."
+		},
+		"filename": null
+	},
+	{
+		"id": "babylon5-mission-3",
+		"name": "No Surrender, No Retreat",
+		"suit": "Mission",
+		"source": "Sheridan",
+		"game_box": "Babylon 5 (fan-made)",
+		"card_number": "1SHE/M3",
+		"vp": 3,
+		"text": {
+			"goal": "Goal: 2+ deployed [[ship]] and [[mil6]].",
+			"reward": "Reward: Gain 1 [[glory]]. Send 2 [[away team]] to a [[location]]. Gain 1 [[action]]."
+		},
+		"filename": null
+	}
+]

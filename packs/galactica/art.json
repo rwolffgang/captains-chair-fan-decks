@@ -1,0 +1,151 @@
+{
+	"universe": "the reimagined Battlestar Galactica series (2004)",
+	"palette": "Battlestar Galactica's look — gritty, desaturated steel greys and gunmetal, warm amber and sodium-orange interior light, deep black space with blue-white engine glow, red Cylon scanner light; documentary-style grain, no Star Trek purple or pastel",
+	"art": {
+		"adama": {
+			"source": "enwiki:File:BSG - William Adama (Edward James Olmos).jpg",
+			"position": "50% 25%",
+			"subject": "Commander William Adama, the weathered commander of the battlestar: a heavily lined, pockmarked face, close-cropped grey hair, dark eyes, wire-rimmed reading glasses folded in his hand, a dark blue Colonial Fleet duty uniform with high collar and rank pins, the dim amber-lit combat information center behind him",
+			"notes": "faces the viewer, stern and calm, an even warm key light on the face"
+		},
+		"galactica": {
+			"source": "enwiki:File:Battlestar Galactica (fictional spacecraft, 2004 TV series).jpg",
+			"position": "50% 50%",
+			"subject": "the battlestar Galactica in space: a long, battered grey warship shaped like a broad blunt arrowhead, a heavy armoured central spine, two long flight pods running along its flanks, a cluster of glowing blue-white engines at the stern, scorched and pitted hull plating, Vipers launching from the flight pods",
+			"notes": "match the ship in likeness.jpg: the flight pods sit low along both sides of the hull, parallel to it. Show the whole ship from a three-quarter front view against a dark starfield"
+		},
+		"roslin": {
+			"source": "enwiki:File:BSG - Laura Roslin (Mary McDonnell).jpg",
+			"position": "50% 25%",
+			"subject": "President Laura Roslin, the former schoolteacher who leads the survivors: shoulder-length auburn hair, reading glasses, a tailored dark business suit, a calm, resolute expression, the presidential office aboard her ship behind her with a window onto the fleet",
+			"notes": "faces the viewer, face large and evenly lit"
+		},
+		"baltar": {
+			"source": "enwiki:File:BSG - Gaius Baltar (James Callis).jpg",
+			"position": "50% 25%",
+			"subject": "Dr. Gaius Baltar, the brilliant, vain and frightened scientist: tousled dark hair, a short beard, a rumpled dark suit with an open collar, a nervous, calculating sideways glance, a cluttered lab with a glowing computer screen behind him",
+			"notes": "face large and well lit, eyes visible"
+		},
+		"six": {
+			"source": "enwiki:File:BSG - Number Six (Tricia Helfer).jpg",
+			"position": "50% 25%",
+			"subject": "Caprica Six, a Cylon agent in human form: tall, platinum-blonde hair, a striking, composed face, a fitted red dress, a faint red glow running along her spine in the darkness behind her",
+			"notes": "chest-up, face large and well lit; the red dress shows only at the shoulders"
+		},
+		"pegasus": {
+			"likeness": false,
+			"subject": "the battlestar Pegasus, a newer and sleeker Colonial warship than the Galactica: a long dark grey hull shaped like a narrow blunt arrowhead with a heavy armoured spine, two long flight pods built flush along its flanks, rows of gun turrets firing tracer fire, a cluster of blue-white engines at the stern, against a starfield with distant explosions",
+			"notes": "show the whole ship from a three-quarter front view; no Star Trek shapes, no saucer, no nacelles"
+		},
+		"new-caprica": {
+			"likeness": false,
+			"subject": "New Caprica, a cold, muddy colony world: a sprawling tent city of patched canvas tents and makeshift shelters in a grey valley, mud and puddles, low dark clouds under a faint nebula in the sky, a few shuttles parked on the ground, smoke rising from cooking fires",
+			"notes": "no people in the foreground"
+		},
+		"kobol": {
+			"likeness": false,
+			"subject": "Kobol, the ancient homeworld of humanity: overgrown stone ruins of a temple city with columns and statues of the old gods on a forested mountainside, mist in the valleys, a pale sky, a ruined amphitheatre in the foreground"
+		},
+		"arrow": {
+			"likeness": false,
+			"subject": "the Arrow of Apollo, an ancient ceremonial relic: a slim, ornate gold and bronze arrow with engraved markings, lying on dark velvet in a museum display case, warm light catching its gilded fletching",
+			"notes": "the arrow is large and diagonal across the image"
+		},
+		"basestar": {
+			"likeness": false,
+			"subject": "an enormous alien mothership drifting in deep space: a dark, star-shaped vessel with six long tapering arms radiating from a broad central hub, finely ribbed dark grey plating, a few small craft flying near it, a starfield and a distant pale nebula",
+			"notes": "show the whole ship from slightly above, calm and majestic"
+		},
+		"starbuck": {
+			"source": "enwiki:File:BSG - Kara Thrace (Katee Sackhoff).jpg",
+			"position": "50% 25%",
+			"subject": "Lieutenant Kara Thrace, call sign Starbuck, the fleet's best and most reckless Viper pilot: short blonde hair, a cocky half-smile, an orange-and-grey Colonial flight suit with the collar open, a flight helmet under her arm, a Viper in the hangar behind her",
+			"notes": "faces the viewer, face large and well lit"
+		},
+		"tigh": {
+			"likeness": false,
+			"subject": "Colonel Saul Tigh, the battlestar's hard-bitten executive officer: a man in his sixties, completely bald head, a craggy, scowling face, a black patch over his right eye, a dark blue Colonial Fleet duty uniform with high collar, a glass of liquor in his hand, the amber-lit combat information center behind him",
+			"notes": "faces the viewer, face large and evenly lit"
+		},
+		"raptor": {
+			"likeness": false,
+			"subject": "a Raptor, a small Colonial utility craft: a boxy, angular grey hull with a slanted nose, two small stubby wings with engines at their tips, a side hatch, landing struts folded up, flying low over a rocky planet surface with dust swirling below it",
+			"notes": "show the whole craft from a three-quarter view; utilitarian, not sleek"
+		},
+		"colonial-one": {
+			"likeness": false,
+			"subject": "Colonial One, a large civilian passenger liner serving as the seat of government: a long, elegant white and grey hull with a rounded nose, a row of lit passenger windows, a red stripe along the side, small engines at the rear, flying among other civilian ships of a ragged fleet against a starfield"
+		},
+		"pursuit": {
+			"likeness": false,
+			"subject": "the Cylon fleet in pursuit: several huge dark Cylon basestars, each two three-armed hulls joined back to back, appearing out of jump flashes in deep space, swarms of small Cylon Raiders streaming toward the viewer, red light glinting along their hulls",
+			"notes": "menacing and crowded, viewed from the fleeing fleet"
+		},
+		"tylium": {
+			"likeness": false,
+			"subject": "a tylium refinery ship: a huge, ugly industrial vessel of pipes, tanks and scaffolding, glowing orange furnaces visible through its open frames, small craft ferrying ore to it from a nearby asteroid",
+			"notes": "no people"
+		},
+		"so-say": {
+			"likeness": false,
+			"subject": "the hangar deck of a battlestar: a crowd of pilots in orange flight suits and deck crew in work coveralls gathered between parked Viper fighters, fists raised together, the commander seen from behind on a raised platform before them, harsh overhead hangar light",
+			"notes": "the crowd is seen from behind and the side; no single face in focus"
+		},
+		"rebuild": {
+			"likeness": false,
+			"subject": "a ragtag fleet of mismatched civilian spaceships — freighters, a liner, a mining ship, a luxury cruiser — gathered around a battered grey battlestar, a newly repaired ship with fresh hull plates and welding sparks in the foreground",
+			"notes": "no people"
+		},
+		"raiders": {
+			"source": "enwiki:File:BSG - Cylon Raider 2x15 Scar.jpg",
+			"position": "50% 50%",
+			"subject": "Cylon Raiders attacking: sleek, curved, crescent-shaped silver fighters with a single sweeping red scanning eye in the centre of their hull, diving through a civilian fleet with tracer fire and explosions around them",
+			"notes": "match the Raider in likeness.jpg: a curved crescent hull like a hawk's wings swept forward; no cockpit"
+		},
+		"ragnar": {
+			"likeness": false,
+			"subject": "Ragnar Anchorage, an old munitions depot station hidden inside a gas giant's storm: a dark industrial station of girders and storage modules, lit by orange and purple lightning in swirling clouds around it, a battlestar docked against it",
+			"notes": "no people"
+		},
+		"viper": {
+			"likeness": false,
+			"subject": "Viper Mark II fighters: small, classic Colonial space fighters with a long pointed nose, a bubble canopy, three stubby swept wings and three large engine nozzles glowing blue-white at the rear, grey hull with red and white markings, flying in formation and firing tracer rounds",
+			"notes": "show the lead Viper large, from a three-quarter front view"
+		},
+		"apollo": {
+			"source": "enwiki:File:BSG - Lee Adama (Jamie Bamber).jpg",
+			"position": "50% 25%",
+			"subject": "Captain Lee Adama, call sign Apollo, the commander's son and the fleet's air group commander: short brown hair, clean-shaven, a serious, principled expression, a dark Colonial Fleet duty uniform, a Viper cockpit behind him",
+			"notes": "faces the viewer, face large and well lit"
+		},
+		"athena": {
+			"source": "enwiki:File:BSG - Number Eight (Grace Park).jpg",
+			"position": "50% 25%",
+			"subject": "Lieutenant Sharon Agathon, call sign Athena, a Cylon who chose the humans' side and flies Raptors for the fleet: shoulder-length dark hair, a determined expression, an orange-and-grey Colonial flight suit, a Raptor cockpit glowing behind her",
+			"notes": "faces the viewer, face large and well lit"
+		},
+		"tyrol": {
+			"likeness": false,
+			"subject": "Chief Galen Tyrol, the battlestar's deck chief: a stocky man in his thirties with very short dark hair and a broad, earnest face, sleeves of grey-green work coveralls rolled up, grease on his hands, a wrench in his hand, a Viper under repair in the hangar behind him",
+			"notes": "faces the viewer, face large and evenly lit"
+		},
+		"gaeta": {
+			"likeness": false,
+			"subject": "Lieutenant Felix Gaeta, the battlestar's navigation and plotting officer: a slim young man with short dark hair and dark eyes, an alert, precise expression, a dark blue Colonial Fleet duty uniform with a headset, a glowing navigation plotting table and FTL jump coordinates behind him",
+			"notes": "faces the viewer, face large and evenly lit"
+		}
+	},
+	"showcase": {
+		"eyebrow": "Battlestar Galactica",
+		"title": "Galactica",
+		"subtitle": "Commander William Adama",
+		"pitch": "The last battlestar shepherds the ragtag fleet. Every new ship draws the Cylons after it &mdash; fight them off, jump away, and keep the people aboard alive.",
+		"fan": ["02", "03", "11", "01", "22", "23", "21"],
+		"accent": "#ff9a3c",
+		"accent2": "#c8432b",
+		"shade": "14,10,8",
+		"stat": "46.6% vs. the other crews",
+		"background": "a battered grey battlestar leading a ragtag fleet of mismatched civilian spaceships through deep space, blue-white engine glows, a faint nebula, small fighter craft on patrol, gritty desaturated steel and amber palette"
+	},
+	"boards": { "position": "50% 0%" }
+}

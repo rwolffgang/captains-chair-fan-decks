@@ -1,0 +1,246 @@
+{
+	"$comment": "Card art for the Babylon 5 custom pack (src/data/custom/babylon5.json): one source per `art` key. `file:likeness/…` are the non-free stills each character's Wikipedia article uses (B5 sheridan.jpg, B5 delenn.jpg, B5-lyta-alexander-300.jpg, Citizen G'kar.JPG, B5 londo.jpg, B5 ivanova.jpg), saved into vendor/custom/babylon5/likeness/. `tmdb:` ids are series stills from TMDB (show 3137); Morden, Bester, Garibaldi, Talia, Vir and Lennier are the infobox stills of their articles on the Babylon 5 Fandom wiki (babylon5.fandom.com). TMDB stills carry no captions, so they are used for the station only, and every other card with `likeness: false` is painted from its description. Everything is local use only: `npx tsx tools/custom/render-cards.ts babylon5` fetches into vendor/custom/ and renders into public/custom/. Drop your own image as vendor/custom/babylon5/override/<key>.<jpg|png|webp> to replace one.",
+	"universe": "the Babylon 5 series",
+	"palette": "Babylon 5's look — deep space blues and violets, the station's grey-blue hull and warm amber interior lighting, Minbari crystal pearl-white and lilac, Centauri gold and burgundy, Narn ochre and leather brown, the Shadows' glossy black with red-violet glints; no Star Trek purple",
+	"showcase": {
+		"eyebrow": "Babylon 5",
+		"title": "Babylon 5",
+		"subtitle": "Captain John Sheridan",
+		"pitch": "The station is neutral ground, and its captain wins by building an alliance. Gather the races into the Army of Light &mdash; and keep the Shadows' bargains from coming due.",
+		"fan": [
+			"02",
+			"03",
+			"13",
+			"01",
+			"12",
+			"22",
+			"07"
+		],
+		"accent": "#7fb4ff",
+		"accent2": "#c9a24a",
+		"shade": "4,8,22",
+		"stat": "54.3% vs. the other decks",
+		"background": "a huge cylindrical space station of grey-blue plates and rotating sections floating near a jump gate in deep space, the swirling yellow-orange vortex of a jump point opening beside it, a distant blue gas giant and its moon, a few small four-winged fighters, deep violet and blue palette"
+	},
+	"art": {
+		"sheridan": {
+			"source": "file:likeness/sheridan.jpg",
+			"crop": [
+				0.3,
+				0.0,
+				0.85,
+				1.0
+			],
+			"position": "50% 25%",
+			"subject": "Captain John Sheridan, commander of Babylon 5: sandy-brown hair, a confident steady look with the hint of a smile, a dark blue Earthforce uniform with a gold station insignia on the chest, the station's command deck with its lit consoles and the window onto space behind him",
+			"notes": "Sheridan faces the viewer, his face large, well lit and in sharp focus"
+		},
+		"station": {
+			"source": "tmdb:twOty8QayfsRgHsRgdUFMzgAwdp.jpg",
+			"position": "50% 50%",
+			"subject": "the Babylon 5 space station: a five-mile-long grey-blue cylinder of rotating sections, docking bay lights at the front, solar panels and a long spine at the back, floating in deep space near a jump gate with a blue planet below"
+		},
+		"delenn": {
+			"source": "file:likeness/delenn.jpg",
+			"crop": [
+				0.2,
+				0.0,
+				0.8,
+				1.0
+			],
+			"position": "50% 25%",
+			"subject": "Ambassador Delenn of the Minbari: a smooth pale bone crest curving back over her head, warm calm eyes, a gentle but resolute expression, high-collared layered robes in lilac and pearl, soft violet light behind her",
+			"notes": "Delenn faces the viewer, evenly lit, her crest whole. Her face must closely match the likeness still: the same narrow, fine-boned face shape, cheekbones, eyes, brows and mouth, not a generic or rounder face; seen from a little further back: the whole head and hair with background around it, the chin at about 55 % of the image height and the hair well clear of the top edge and the right-hand quarter"
+		},
+		"kosh": {
+			"likeness": false,
+			"subject": "a mysterious alien ambassador inside an ornate sealed environment suit: a tall smooth rounded headpiece of polished bronze and teal metal with one softly glowing visor slit, broad shoulders draped in heavy layered robes with shell-like plates, standing calmly in a dim chamber with a gentle white glow behind it"
+		},
+		"lyta": {
+			"source": "file:likeness/lyta.jpg",
+			"crop": [
+				0.2,
+				0.0,
+				0.85,
+				1.0
+			],
+			"position": "50% 25%",
+			"subject": "Lyta Alexander, a powerful telepath: shoulder-length red hair, a cool searching gaze, a black leather jacket, a faint blue telepathic glow in the air around her, the station's dim corridors behind her",
+			"notes": "Lyta faces the viewer, well lit and in sharp focus, seen from a little further back: the whole head and hair with background around it, the chin at about 55 % of the image height and the hair well clear of the top edge and the right-hand quarter"
+		},
+		"morden": {
+			"source": "file:likeness/morden.jpg",
+			"position": "50% 25%",
+			"subject": "Mr. Morden, a smooth human emissary of the Shadows: neat slicked-back dark hair, a polite unsettling smile, a dark suit with a black shirt buttoned to the collar, two half-visible shimmering black spider-like shapes in the shadows behind his shoulders",
+			"crop": [
+				0.1,
+				0.0,
+				0.65,
+				1.0
+			],
+			"notes": "Morden faces the viewer, the face large, well lit and in sharp focus"
+		},
+		"white-star": {
+			"source": "tmdb:1obbRccIHmchYalIxXaMFYccNla.jpg",
+			"likeness": false,
+			"position": "50% 50%",
+			"subject": "a White Star warship: a sleek curved Minbari-style hull of pale blue-white crystal and bone, swept back like a bird's wings with a long pointed prow, glowing blue engines, firing a golden energy beam as it banks through a starfield past a planet"
+		},
+		"bester": {
+			"source": "file:likeness/bester.jpg",
+			"position": "50% 25%",
+			"subject": "Alfred Bester, a Psi Cop of the Psi Corps: a thin human man with neatly combed dark hair and a thin cold smile, a black uniform with a silver Psi Corps badge on the chest, black leather gloves, one gloved hand raised to his temple as he scans someone's mind",
+			"crop": [
+				0.2,
+				0.0,
+				0.8,
+				1.0
+			],
+			"notes": "Bester faces the viewer, the face large, well lit and in sharp focus"
+		},
+		"great-machine": {
+			"source": "tmdb:mAR3Vd3EKObLsKTb6DK1Gfx1xSO.jpg",
+			"likeness": false,
+			"position": "50% 50%",
+			"subject": "the Great Machine deep inside an ancient desert planet: a vast cavern filled with towering ancient machinery and glowing conduits, a beam of white light rising from a central pillar where a lone figure stands connected to the machine"
+		},
+		"minbar": {
+			"source": "tmdb:phnYjlHmt4JRV9MbP0YlL7exzo.jpg",
+			"likeness": false,
+			"position": "50% 50%",
+			"subject": "the Minbari homeworld: a city of tall faceted crystal spires and soaring arches glowing pearl and lilac at dawn, misty mountains behind, a quiet triangular council chamber of light in the foreground"
+		},
+		"garibaldi": {
+			"source": "file:likeness/garibaldi.jpg",
+			"position": "50% 25%",
+			"subject": "Michael Garibaldi, Babylon 5's chief of security: a bald human man with a wry, watchful look, a dark blue-grey Earthforce security uniform, a PPG pistol at his hip, the station's busy corridors behind him",
+			"crop": [
+				0.15,
+				0.0,
+				0.75,
+				1.0
+			],
+			"notes": "Garibaldi faces the viewer, the face large, well lit and in sharp focus"
+		},
+		"gkar": {
+			"source": "file:likeness/gkar.jpg",
+			"crop": [
+				0.3,
+				0.0,
+				0.95,
+				1.0
+			],
+			"position": "50% 25%",
+			"subject": "G'Kar, the Narn ambassador: a hairless reptilian head with mottled ochre and brown spotted skin, red eyes under a heavy brow, a proud, sorrowful expression, layered brown leather and gold-trimmed Narn armour, warm torchlight behind him",
+			"notes": "G'Kar faces the viewer, his face large and evenly lit"
+		},
+		"londo": {
+			"source": "file:likeness/londo.jpg",
+			"crop": [
+				0.2,
+				0.0,
+				0.8,
+				1.0
+			],
+			"position": "50% 25%",
+			"subject": "Londo Mollari, the Centauri ambassador: a tall fan of stiff dark hair rising straight up from his head, a heavy-lidded rueful smile, a dark burgundy coat with gold braid and medals, a glass of brivari in his hand, the station's lounge in soft blue light behind him",
+			"notes": "Londo faces the viewer, his face large and well lit"
+		},
+		"agamemnon": {
+			"source": "tmdb:1obbRccIHmchYalIxXaMFYccNla.jpg",
+			"likeness": false,
+			"position": "50% 50%",
+			"subject": "an Earthforce Omega-class destroyer: a long blocky grey warship with a rotating gravity drum section in its middle, gun turrets along the hull and four glowing engines at the back, launching four-winged fighters in deep space"
+		},
+		"shadow-vessel": {
+			"source": "tmdb:phnYjlHmt4JRV9MbP0YlL7exzo.jpg",
+			"likeness": false,
+			"position": "50% 50%",
+			"subject": "a Shadow vessel: a huge spiky organic ship like a black spider or crab, its glossy black hull shimmering with red-violet flickers as it fades in and out of visibility, firing a cutting red beam, deep space behind it"
+		},
+		"docking-fees": {
+			"source": "tmdb:twOty8QayfsRgHsRgdUFMzgAwdp.jpg",
+			"likeness": false,
+			"position": "50% 50%",
+			"subject": "a busy docking bay inside a space station: a bulky cargo freighter being guided in by lights, dock workers and cargo pallets, a customs officer with a data pad checking manifests"
+		},
+		"army-of-light": {
+			"source": "tmdb:phnYjlHmt4JRV9MbP0YlL7exzo.jpg",
+			"likeness": false,
+			"position": "50% 50%",
+			"subject": "a great fleet of many different alien warships gathering in formation in front of a glowing jump point: sleek white Minbari cruisers, bulky Earthforce destroyers, golden Centauri ships, rust-red Narn cruisers and a crowd of smaller ships"
+		},
+		"requisition": {
+			"source": "tmdb:1obbRccIHmchYalIxXaMFYccNla.jpg",
+			"likeness": false,
+			"position": "50% 50%",
+			"subject": "an Earthforce briefing room on a space station: a big wall screen showing ship schematics, a stack of data crystals and a requisition form on a steel table, a starfield through the window"
+		},
+		"raiders": {
+			"source": "tmdb:1obbRccIHmchYalIxXaMFYccNla.jpg",
+			"likeness": false,
+			"position": "50% 50%",
+			"subject": "a raider attack in deep space: small battered delta-wing raider fighters swarming a defenceless cargo freighter, laser fire, a raider carrier ship in the background"
+		},
+		"zocalo": {
+			"source": "tmdb:twOty8QayfsRgHsRgdUFMzgAwdp.jpg",
+			"likeness": false,
+			"position": "50% 50%",
+			"subject": "the Zocalo, a bustling bazaar inside a space station: market stalls, neon signs in alien scripts, humans and aliens of many races in colourful clothes, a curving station ceiling high above"
+		},
+		"starfury": {
+			"source": "tmdb:1obbRccIHmchYalIxXaMFYccNla.jpg",
+			"likeness": false,
+			"position": "50% 50%",
+			"subject": "an Earthforce Starfury fighter: a compact grey cockpit pod with four long X-shaped engine arms tipped with glowing thrusters, firing pulse cannons as it spins through space near a large station"
+		},
+		"ivanova": {
+			"source": "file:likeness/ivanova.jpg",
+			"crop": [
+				0.2,
+				0.0,
+				0.85,
+				1.0
+			],
+			"position": "50% 25%",
+			"subject": "Commander Susan Ivanova, Babylon 5's second in command: dark hair pulled back in a tight bun, a dry, determined look, a dark blue Earthforce uniform, the command deck's consoles and the window onto space behind her",
+			"notes": "Ivanova faces the viewer, her face large and well lit"
+		},
+		"talia": {
+			"source": "file:likeness/talia.jpg",
+			"position": "50% 25%",
+			"subject": "Talia Winters, a commercial telepath of the Psi Corps: a young woman with sleek blond hair in a neat bob, a composed, guarded expression, a dark tailored business suit with a silver Psi Corps badge, black gloves, a negotiation table and two blurred delegates behind her",
+			"crop": [
+				0.25,
+				0.0,
+				0.8,
+				1.0
+			],
+			"notes": "Talia faces the viewer, the face large, well lit and in sharp focus"
+		},
+		"vir": {
+			"source": "file:likeness/vir.jpg",
+			"position": "50% 25%",
+			"subject": "Vir Cotto, a young Centauri attaché: a round earnest face, a short fan of upswept dark hair, a worried but kind expression, a modest dark Centauri coat with a little gold trim, the station's corridors behind him",
+			"crop": [
+				0.3,
+				0.0,
+				0.9,
+				1.0
+			],
+			"notes": "Vir faces the viewer, the face large, well lit and in sharp focus"
+		},
+		"lennier": {
+			"source": "file:likeness/lennier.jpg",
+			"position": "50% 25%",
+			"subject": "Lennier, a young Minbari of the religious caste: a smooth pale bone crest curving back over his bald head, gentle serious eyes, layered bronze and gold Minbari robes, the engine room of a White Star glowing blue behind him",
+			"crop": [
+				0.35,
+				0.0,
+				0.95,
+				1.0
+			],
+			"notes": "Lennier faces the viewer, the face large, well lit and in sharp focus"
+		}
+	}
+}
