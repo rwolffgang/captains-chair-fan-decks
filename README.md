@@ -20,6 +20,14 @@ playtesting: a computer opponent doesn't play like people do, so a deck can
 still feel too strong or too weak at your table. Feedback is welcome in the
 [issues](https://github.com/rwolffgang/captains-chair-fan-decks/issues).
 
+## AI-generated art ✨
+
+The artwork on these cards, the crew boards and the showcase images was
+**generated with AI** (ChatGPT's image generation), guided by stills from the
+series. The portraits are AI interpretations of the characters, not
+photographs or official art, and may contain inaccuracies. The card layout,
+rules text and deck designs are our own work.
+
 ## The card graphics as a CDN
 
 GitHub Pages serves this repository, so the site doubles as a CDN. The folders

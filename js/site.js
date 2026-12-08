@@ -17,7 +17,13 @@ const rich = (s) =>
 const SUIT_ORDER = ['Captain', 'Ship', 'Person', 'Ally', 'Location', 'Cargo', 'Directive', 'Incident', 'Encounter']
 const number = (c) => Number(/(\d+)\//.exec(c.card_number)?.[1] ?? 0)
 
-const BALANCE_NOTE = `<aside class="note"><b>A note on balance</b>These decks are fan-made and may not be perfectly balanced. They use only the game's own rules, and a computer opponent has played each one many times against the published crews, where it wins close to half its games. That is a sanity check, not playtesting, so a deck can still feel too strong or too weak at your table. <a href="https://github.com/rwolffgang/captains-chair-fan-decks/issues">Tell us how it plays.</a></aside>`
+// Four-point sparkles, the mark that is becoming the usual sign for AI-made content.
+const SPARKLES = `<svg class="sparkles" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2.5c.5 4.3 2.7 6.5 7 7-4.3.5-6.5 2.7-7 7-.5-4.3-2.7-6.5-7-7 4.3-.5 6.5-2.7 7-7Z"/><path d="M18.5 13.5c.3 2.2 1.3 3.2 3.5 3.5-2.2.3-3.2 1.3-3.5 3.5-.3-2.2-1.3-3.2-3.5-3.5 2.2-.3 3.2-1.3 3.5-3.5Z"/><path d="M18 1.5c.2 1.4.9 2.1 2.3 2.3-1.4.2-2.1.9-2.3 2.3-.2-1.4-.9-2.1-2.3-2.3 1.4-.2 2.1-.9 2.3-2.3Z"/></svg>`
+
+const NOTES = `<div class="notes">
+	<aside class="note"><b>A note on balance</b>These decks are fan-made and may not be perfectly balanced. They use only the game's own rules, and a computer opponent has played each one many times against the published crews, where it wins close to half its games. That is a sanity check, not playtesting, so a deck can still feel too strong or too weak at your table. <a href="https://github.com/rwolffgang/captains-chair-fan-decks/issues">Tell us how it plays.</a></aside>
+	<aside class="note ai"><b>${SPARKLES}AI-generated art</b>The artwork on these cards, the crew boards and the backgrounds was generated with AI (ChatGPT's image generation), guided by stills from the series. The portraits are AI interpretations of the characters, not photographs or official art, and may contain inaccuracies. The card layout, rules text and deck designs are our own work.</aside>
+</div>`
 
 let manifest
 const packs = new Map()
@@ -88,40 +94,7 @@ function renderHome() {
 			<div class="wrap">
 				<h2>The decks</h2>
 				<div class="decks">${tiles}</div>
-				${BALANCE_NOTE}
-			</div>
-		</section>
-
-		<section class="section">
-			<div class="wrap cdn">
-				<div>
-					<h2>Use the graphics</h2>
-					<p>
-						This site is also the CDN for the card graphics. Its folders follow the
-						<a href="https://periodic-agent.github.io/stcc-strategy/">STCC card database</a>, so an app that reads
-						STCC can read these packs the same way.
-					</p>
-					<p>
-						<code>manifest.json</code> lists every pack. Each <code>&lt;pack&gt;.json</code> is a list of card records
-						in the STCC shape; a record's <code>filename</code> is its face under <code>img/&lt;pack&gt;/</code>
-						(<code>null</code> for the board missions).
-					</p>
-					<p>
-						Want to make a deck? The scripts and the playbook are in the
-						<a href="https://github.com/rwolffgang/captains-chair-fan-decks#making-a-deck">repository</a>.
-					</p>
-				</div>
-				<pre>${esc(manifest.baseUrl)}
-├── manifest.json
-├── &lt;pack&gt;.json                 card records
-└── img/
-    ├── &lt;pack&gt;/&lt;id&gt;.jpg          faces, 1170 × 1636
-    ├── &lt;pack&gt;/thumb/&lt;id&gt;.jpg    previews, 480px
-    ├── guides/&lt;captain&gt;/&lt;captain&gt;-board-basic.jpg
-    ├── guides/&lt;captain&gt;/&lt;captain&gt;-board-advanced.jpg
-    └── misc/&lt;pack&gt;-hero.jpg      showcase art
-
-e.g. <a href="${firstCard}">${esc(firstCard)}</a></pre>
+				${NOTES}
 			</div>
 		</section>`
 }
@@ -238,7 +211,7 @@ async function renderDeck(name) {
 					${suits.map((s) => `<button class="chip" aria-pressed="false" data-suit="${esc(s)}">${esc(s)}<small>${cards.filter((c) => c.suit === s).length}</small></button>`).join('')}
 				</div>
 				<div class="grid">${grid}</div>
-				${BALANCE_NOTE}
+				${NOTES}
 			</div>
 		</section>
 
