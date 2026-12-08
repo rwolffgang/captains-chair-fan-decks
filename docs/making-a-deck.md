@@ -208,21 +208,33 @@ Art direction learned the hard way:
   plates), the top-right quarter (trait badges) and the bottom 40 % (rules
   text). The kit adds this for PERSON, CAPTAIN and ALLY cards. Don't write
   "standing" in a subject: it invites full-body shots.
-- **Face size and height are measurable; check them.** On the Firefly
-  paintings, which set the standard, the face box (brow to chin) has its centre
-  at about 41 % of the height and is about 23 % of the height tall. Babylon 5's
-  first paintings came back with faces too large and too low, so the rules text
-  cut across them. After painting, run `npm run fit-faces -- <pack> --check`
-  (macOS Vision, via `tools/faces.swift`). Without `--check` it scales each
-  outlier about its face and moves it to the Firefly height, with mirrored
-  edges; then re-render.
+- **Face size and height are measurable; check them.** Judge them on the
+  rendered cards, not the bare paintings: a face that looks fine on its own can
+  sit too low and small once the frame and rules text are on top. Faces that
+  match the Firefly cards have the face box (brow to chin) centred at about
+  38 % of the height and about 24 % of the height tall. After painting, run
+  `npm run fit-faces -- <pack> --check` (macOS Vision, via `tools/faces.swift`).
+  Without `--check` it crops in on faces that are too small or too low, then
+  re-render.
+- **Never mirror, stretch or clone-fill a painting to reframe it.** An earlier
+  fit-faces shrank Babylon 5's paintings and filled the edges with mirror
+  images: doubled hands, mirrored uniforms, symmetric backgrounds. That's not
+  acceptable. fit-faces now only crops, up to 1.45×. A face that's too large,
+  or too near the top to move up, is reported as "repaint wider". **Faces too
+  low or too large:** give Codex the painting with `-i` and ask for the same
+  painting re-framed as a slightly wider shot ("as if the camera pulled back;
+  same person, clothing, setting and style; face about 23 % of the height,
+  centred about 41 % down; fill the new area with natural painted content,
+  never mirror or repeat parts of the image"). Then crop with fit-faces.
 - **Likeness stills:** solo shots only. A face that's small, turned away or
   looking down comes back the same way. Pick a front-facing still and add
   `notes` ("faces the viewer, well lit and in sharp focus"). Don't ask for the
   face "large": that wording gave Babylon 5 its close-ups.
 - **Moderation:** masked or suited figures can be refused (Kosh's encounter
-  suit, twice). Paint those by hand in ChatGPT, or pick another subject for the
-  card. Until a card is painted, leave its `source` out of `art.json`: the face
+  suit, twice). Describe an original figure instead, without the character's
+  or the series' name and without likeness stills (Kosh went through as "a
+  serene alien diplomat in a sealed environment suit"), or paint it by hand in
+  ChatGPT. Until a card is painted, leave its `source` out of `art.json`: the face
   then renders with an ART placeholder, and `npm run publish` never publishes a
   face rendered from a still.
 - **Usage limit:** a ChatGPT Plus account stopped after about 20 paintings and

@@ -1,20 +1,24 @@
-// Measures the faces in a pack's painted art and moves them to where the
-// Firefly deck has them, so they sit clear of the name plates and rules text.
+// Measures the faces in a pack's painted art and crops in on them so they sit
+// where the Firefly deck has them on the card, clear of the name plates and
+// rules text.
 //
 //   npm run fit-faces -- <pack> --check   # report only
 //   npm run fit-faces -- <pack>           # rewrite the overrides
 //   npm run fit-faces -- <pack> sheridan delenn   # only these keys
 //
-// Faces are found with macOS Vision (tools/faces.swift, run with
-// `swift`), so this needs a Mac with the Xcode command-line tools. On the
-// Firefly paintings the face box (brow to chin, without hair) has its centre
-// at about 41 % of the height and is about 23 % of the height tall. A painting
-// whose face is taller than 27 % or whose centre is more than 5 % off (the
-// spread of the Firefly paintings) is scaled about the face (down to 78 % at
-// most) and moved so the face centre is at 41 %; the edges that open up are
-// mirrored. Images with no face, or only a
-// small one (a crowd, a bystander), are left alone. Re-render the faces
-// afterwards; git keeps the previous paintings.
+// Faces are found with macOS Vision (tools/faces.swift, run with `swift`), so
+// this needs a Mac with the Xcode command-line tools. On the rendered cards a
+// face box (brow to chin, without hair) centred at about 38 % of the height
+// and about 24 % of the height tall matches the Firefly deck.
+//
+// This only ever crops and enlarges. It never shrinks a painting or fills
+// edges with mirrored or stretched copies of it: that gives doubled hands,
+// mirrored uniforms and symmetric backgrounds, which are not acceptable. A
+// face that is already too large, or too close to the top edge to be moved up,
+// is reported as "repaint wider": have Codex re-frame the painting as a wider
+// shot (docs/making-a-deck.md, "Faces too low or too large"), then run this
+// again. Images with no face, or only a small one (a crowd, a bystander), are
+// left alone. Re-render the faces afterwards; git keeps the previous paintings.
 
 import { execFileSync } from 'node:child_process'
 import { readdirSync } from 'node:fs'
@@ -26,18 +30,21 @@ const KEYS = args.filter((a) => !a.startsWith('--')).slice(1)
 const CHECK = args.includes('--check')
 const OVERRIDE = join(PACK_DIR, 'override')
 
-/** Where the Firefly deck has its faces, as fractions of the image height. */
-const TARGET_CENTRE = 0.41
-const TARGET_HEIGHT = 0.235
-const MAX_HEIGHT = 0.27
-const CENTRE_SLACK = 0.05
-const MIN_SCALE = 0.78
+/** Where a face sits on the Firefly cards, as fractions of the image height. */
+const TARGET_CENTRE = 0.38
+const TARGET_HEIGHT = 0.245
+/** The spread of the Firefly paintings: inside it a painting is left alone. */
+const CENTRE_SLACK = 0.08
+const HEIGHT_SLACK = 0.045
+/** Beyond this the crop gets visibly soft. */
+const MAX_ZOOM = 1.45
 /** Smaller faces are crowds or bystanders, not the card's subject. */
 const SUBJECT_HEIGHT = 0.12
 
+const IMAGE = /^([a-z0-9-]+)\.(png|jpe?g|webp)$/
 const files = readdirSync(OVERRIDE)
-	.filter((f) => /^[a-z0-9-]+\.png$/.test(f) && !f.startsWith('board-'))
-	.filter((f) => KEYS.length === 0 || KEYS.includes(f.replace(/\.png$/, '')))
+	.filter((f) => IMAGE.test(f) && !f.startsWith('board-'))
+	.filter((f) => KEYS.length === 0 || KEYS.includes(f.replace(IMAGE, '$1')))
 	.sort()
 
 const out = execFileSync(
@@ -47,40 +54,57 @@ const out = execFileSync(
 )
 
 let changed = 0
+let repaint = 0
 for (const line of out.trim().split('\n')) {
 	const [file = '', ...rest] = line.split(' ')
 	if (rest[0] === 'none') continue
 	const [w = 0, h = 0, , bottom = 0, cy = 0, fh = 0, cx = 0] = rest.map(Number)
 	if (fh < SUBJECT_HEIGHT) continue
-	const ok = fh <= MAX_HEIGHT && Math.abs(cy - TARGET_CENTRE) <= CENTRE_SLACK
-	const scale = Math.max(MIN_SCALE, Math.min(1, TARGET_HEIGHT / fh))
 	const report = `${file.padEnd(22)} centre ${cy.toFixed(2)}  height ${fh.toFixed(2)}  chin ${bottom.toFixed(2)}`
-	if (ok) {
+	if (
+		Math.abs(cy - TARGET_CENTRE) <= CENTRE_SLACK &&
+		Math.abs(fh - TARGET_HEIGHT) <= HEIGHT_SLACK
+	) {
 		console.log(`${report}  ok`)
 		continue
 	}
-	console.log(
-		`${report}  → scale ${scale.toFixed(2)}, centre ${TARGET_CENTRE}${CHECK ? ' (--check)' : ''}`,
-	)
-	if (CHECK) continue
-	const px = cx * w
-	const py = cy * h
+	// The crop, as a fraction of the image: enlarge the face to the target
+	// height (never shrink), then place it at the target centre if the
+	// painting reaches that far up.
+	const zoom = Math.min(MAX_ZOOM, Math.max(1, TARGET_HEIGHT / fh))
+	const ch = 1 / zoom
+	const top = Math.min(Math.max(cy - TARGET_CENTRE * ch, 0), 1 - ch)
+	const left = Math.min(Math.max(cx - ch / 2, 0), 1 - ch)
+	const centre = (cy - top) / ch
+	const height = fh / ch
+	if (
+		height > TARGET_HEIGHT + HEIGHT_SLACK ||
+		Math.abs(centre - TARGET_CENTRE) > CENTRE_SLACK
+	) {
+		console.log(`${report}  → repaint wider (a crop gets it to centre ${centre.toFixed(2)}, height ${height.toFixed(2)})`)
+		repaint++
+		if (zoom === 1) continue
+	} else {
+		console.log(`${report}  → crop ${zoom.toFixed(2)}×${CHECK ? ' (--check)' : ''}`)
+	}
+	if (CHECK || zoom === 1) continue
 	const path = join(OVERRIDE, file)
+	const [cw, chPx] = [Math.round(w * ch), Math.round(h * ch)]
 	execFileSync('magick', [
 		path,
-		'-virtual-pixel',
-		'Mirror',
+		'-crop',
+		`${cw}x${chPx}+${Math.round(left * w)}+${Math.round(top * h)}`,
+		'+repage',
 		'-filter',
 		'Lanczos',
-		'-distort',
-		'SRT',
-		`${px.toFixed(1)},${py.toFixed(1)} ${scale.toFixed(4)} 0 ${px.toFixed(1)},${(TARGET_CENTRE * h).toFixed(1)}`,
+		'-resize',
+		`${w}x${h}!`,
+		...(file.endsWith('.png') ? [] : ['-quality', '92']),
 		path,
 	])
 	changed++
 }
 if (!CHECK) {
-	console.log(
-		`${changed} painting(s) refitted. Re-render: npm run cards -- ${PACK}`,
-	)
+	console.log(`${changed} painting(s) cropped. Re-render: npm run cards -- ${PACK}`)
 }
+if (repaint) console.log(`${repaint} painting(s) need a wider repaint; see docs/making-a-deck.md.`)
