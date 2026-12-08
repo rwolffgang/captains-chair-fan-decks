@@ -1,0 +1,277 @@
+# Making a deck
+
+The playbook behind the Firefly (MAL) and Stargate Atlantis (SHP) decks, from
+research to published card graphics. Throughout, `<CODE>` is the three-letter
+deck code and `<pack>` the pack name (`MAL` / `firefly`).
+
+1. Research the source.
+2. Design the deck within the existing rules.
+3. Write the pack: names, card text, flavor, missions, the crew board.
+4. Play-test and balance it.
+5. Collect art sources and render the faces.
+6. Paint the art with Codex (or ChatGPT), review, iterate.
+7. Crew boards and showcase images.
+8. Publish.
+
+## 0. Ground rules
+
+- **No new rules.** Use only the game's suits, traits, keywords and trigger
+  types. Prefer card patterns that already exist on published cards. If a card
+  needs a rule the game doesn't have, redesign the card.
+- **Words:** write card text and flavor yourself. At most a short catchphrase
+  from the source, never song lyrics, and never another game's tagline.
+  Firefly's "find a crew, find a job, keep flying" belongs to _Firefly: The
+  Game_, so those cards became _Signing On_, _Take the Job_ and _Into the
+  Black_.
+- **Character art comes from the source:** stills from the series or film are
+  the likeness references, not convention or actor photos. Free Commons photos
+  are fine for props, places and flags.
+- **Stills never go in git.** Downloads and likenesses live in `work/<pack>/`,
+  which is gitignored; only our painted art (`packs/<pack>/override/`) and
+  renders are published.
+- **Never get past a bot check.** If a site shows a "verify you're human" or
+  Cloudflare page, stop and use another route (§5).
+- **Balance is best effort.** Say so wherever the deck is shown (§4).
+
+## 1. Research
+
+Write a brief covering:
+
+- **The crew:** role, defining skills, 2–3 signature episode moments per
+  character (these become abilities), species (mostly HUMAN), and which
+  existing traits fit.
+- **Ships**, **allies/antagonists**, **locations**, **items/jobs**, and the
+  **recurring themes**. The themes drive the deck's engine.
+- **Pitfalls:** misremembered facts (the train-job cargo was Pescaline D, not
+  "Pax"), taglines owned by other products, copyrighted lyrics.
+- **Image leads** per subject, verified later in §5.
+
+Firefly's trait mapping, as an example of reusing traits: Mal HUMAN SHADY,
+River TELEPATH AUGMENT, Simon DOCTOR, Wash PILOT, Kaylee ENGINEER, Jayne and
+Zoe SECURITY, Book SPY, Inara AMBASSADOR COMMUNICATION, Badger BUSINESS SHADY,
+Vera WEAPON.
+
+## 2. Design
+
+Pick a published crew deck as the template and copy its structure:
+
+| Slot          | Count | Notes                                                                                                                                |
+| ------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| CAPTAIN       | 1     | Away Teams 4–6, one table ability and often an ENDGAME                                                                               |
+| DEPLOYED SHIP | 1     | the flagship: Play (deploy + warp OR beam), warp / beam / promote activations                                                        |
+| DEVELOPMENT   | 8     | the deck's power cards, each with a development cost (2–5 dilithium, often + latinum, an INCIDENT, a log)                           |
+| RESERVE       | 4–5   | mid-game cards, including the crew's INCIDENT                                                                                        |
+| AVAILABLE     | 10    | the starting deck: its own Utilize / Recruit / Analyze-style directives, a Red Alert-style INCIDENT, a starting LOCATION, 3–4 PERSONs |
+
+The first-box decks have 24–26 cards; ours have 25.
+
+Lessons from MAL and SHP:
+
+- **Give the deck one engine and one risk.** MAL pays for jobs with INCIDENTs,
+  and its crew turns them into tempo: Reynolds gains dilithium, Book gains
+  glory on returns, Miranda scores them. The Burn is the risk.
+- **Don't park the engine's safety valve in Development.** A Development card
+  often enters a game only after the Reserve has run out, around turn 15, if
+  at all. MAL's first version kept its INCIDENT-return crew there and won 37 %;
+  moving one of them to the Reserve brought it to 48 %.
+- **Keep the starting deck self-sufficient.** Available cards shouldn't
+  discard CARGO or WEAPONs the starting deck doesn't contain.
+- **Watch loops.** Activations and reactions exhaust the card, so a refund
+  ("after your ship warps, gain 1 dilithium") fires once per turn.
+- **Missions dismiss the beamed cards they need.** Pair them against an
+  endgame that rewards keeping crew aboard: a deliberate tension.
+- **Tracks:** take each track's multipliers from the published boards' patterns.
+  The Advanced side drops the 0-step ×1 badge and shifts the values.
+
+## 3. Write the pack
+
+Make `packs/<pack>/` with:
+
+**`pack.json`**: `{ pack, deck, title, cards }`, each card in the STCC record
+shape:
+
+- `id` (`<pack>-<name-slug>`), `name`, `suit`, `source` (the captain's
+  surname), `game_box` (`"<Series> (fan-made)"`), `card_number`
+  (`1<CODE>NN/TT`, e.g. `1MAL01/25`; missions `1<CODE>/M1`…`M3`)
+- `glory` (the printed VP), `position_indicator` (`Captain`, `Deployed`,
+  `Development`, `Reserve`, `Available`)
+- `species_traits` / `regular_traits` / `other_traits`, `icons`, `away_team`
+- `text`: `cost` / `hand` / `table` / `goal` / `reward`, written with STCC
+  `[[tokens]]` (`[[dilithium]]`, `[[person]]`, `[[incident]]` …)
+- our own `flavor` (one line) and `art` (the art key in `art.json`)
+- missions: `suit: "Mission"`, `vp`, `text.goal`, `text.reward`
+
+**`board.json`**: both sides of the crew board, BASIC (one mission, 0 VP) and
+ADVANCED (three missions), with the three tracks' multipliers. Copy an
+existing pack's file and change it.
+
+**`art.json`**: see §5.
+
+The trait names the renderer knows are in `tools/traits.ts` (species and
+gameplay traits get their own colours; everything else is a regular trait).
+
+## 4. Play-test and balance
+
+The decks were balanced in Ready Room, which plays them with a computer
+opponent: Normal vs Normal over every pairing with the published crews, both
+seat orders, a few hundred games. MAL wins 47.8 % and SHP 47.5 % there. Aim for
+45–55 %, and look at _why_ a deck loses (a dead starting hand, an engine card
+that arrives too late), not only the number.
+
+That is a sanity check, not playtesting. Put the "may not be perfectly
+balanced" note (README, site) next to any deck you publish, and take feedback
+from people's games as it comes. The arena figure goes in `art.json` as the
+showcase `stat`.
+
+## 5. Art sources and faces
+
+**`packs/<pack>/art.json`:**
+
+```json
+{
+	"universe": "the Firefly series",
+	"palette": "Firefly's space-western mood — dusty amber, rust and teal …",
+	"art": {
+		"<key>": {
+			"source": "tmdb:<id>.jpg | commons:File:… | enwiki:File:… | file:likeness/x.jpg",
+			"crop": [0.3, 0.0, 0.85, 1.0],
+			"position": "50% 25%",
+			"size": "200% auto",
+			"subject": "art direction for the prompt",
+			"notes": "extra direction, e.g. lighting",
+			"likeness": false
+		}
+	},
+	"showcase": { "…": "see §7" }
+}
+```
+
+- `crop` pre-crops the download (fractions), so the likeness shows just the
+  face.
+- `position` and `size` place the photo in the art window of an unpainted face.
+- `likeness: false` paints the card from its description alone. Use it when
+  the only reference would mislead: MAL's shuttle and skyplex copied the NASA
+  photos they were given.
+
+Where images come from:
+
+| Source                             | Use                                     | Notes                                                                                                                                                                                                |
+| ---------------------------------- | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **TMDB** (`image.tmdb.org`)        | series and film stills, promo portraits | The image CDN is open. Useful pages: `/tv/<id>/images/backdrops`, `/tv/<id>/season/1/episode/N/images/backdrops`, `/movie/<id>/images/backdrops`. Make contact sheets of `w300` thumbnails, pick, then fetch `original`. |
+| **Wikipedia** (`enwiki:`)          | small in-character stills               | Usually too small for art; fine as a likeness.                                                                                                                                                       |
+| **Wikimedia Commons** (`commons:`) | props, places, flags, space imagery     | Freely licensed; the credit is printed on the card. Never for crew portraits.                                                                                                                        |
+| **Fandom wikis, IMDb**             | —                                       | Behind bot checks. Don't script them; save an image by hand if you must.                                                                                                                             |
+
+Stills you save yourself go in `work/<pack>/likeness/` and are referenced as
+`file:likeness/<key>.jpg`.
+
+**Character likenesses need a label.** Stills without captions don't say who
+they show, so don't pick a character out of one by their face. Use stills that
+name who they show: the image on the character's Wikipedia article, or a
+captioned group photo ("from left to right: …"). With no labeled still, paint
+the character from a description (`likeness: false`), as SHP did for Zelenka
+and Todd. Unlabeled stills are fine for ships, places and props.
+
+```bash
+npm run fetch-stcc          # once: the game icons and the style references
+npm run cards -- <pack>     # fetch art into work/<pack>/art/, render faces into build/<pack>/
+```
+
+Check every face on a contact sheet. Fix crops and positions, then re-run.
+`--force` re-downloads the sources.
+
+## 6. Painted art with Codex
+
+```bash
+npm run kit -- <pack>                     # work/<pack>/prompt-kit/
+PACK=<pack> npm run art -- 01 02 03       # paint those cards, one at a time
+npm run cards -- <pack>                   # re-render with the painted art
+```
+
+- **The kit:** per card, prompt A (art only, recommended), prompt B (whole
+  card), the card text, the rendered layout and the likeness, plus four printed
+  cards as style references. It works by hand in ChatGPT too (see its README):
+  save the result as `packs/<pack>/override/<key>.png`.
+- **`codex-art.sh`** runs the Codex CLI bundled with the ChatGPT app (`codex
+  exec` with OpenAI's image generation, signed in with your ChatGPT account;
+  about 30k tokens per card). Set `CODEX` if it lives elsewhere. Logs go to
+  `work/<pack>/codex-logs/`.
+- **If Codex points at another provider** in `~/.codex/config.toml`, park that
+  file and set `model_provider = "openai"` while you paint.
+- **Order:** paint three cards, review, adjust, then run the rest.
+- **Painted art fills the whole card** behind the text boxes, like the print.
+
+Art direction learned the hard way:
+
+- **Character cards:** chest-up portrait, face centred, eyes about 40 % down,
+  the top 22 % background only. Keep the face out of the top-left (name
+  plates), the top-right quarter (trait badges) and the bottom 40 % (rules
+  text). The kit adds this for PERSON, CAPTAIN and ALLY cards. Don't write
+  "standing" in a subject: it invites full-body shots.
+- **Likeness stills:** solo shots only. A face that's small, turned away or
+  looking down comes back the same way. Pick a front-facing still and add
+  `notes` ("faces the viewer, face large and well lit").
+- **Lighting:** hats and dark scenes shadow the eyes. Ask for an even key
+  light in `notes`.
+- **Real-world stand-ins** (NASA craft for fictional ships) get copied
+  literally. Use `likeness: false` with a detailed description.
+- **Before regenerating,** keep the old art as `<key>.v1.png` outside the
+  pack (or rely on git). Only `<key>.png|jpg|webp` is used.
+
+A whole finished face can go in `packs/<pack>/override/faces/1<CODE>NN-TT.jpg`;
+it replaces the rendered one. To keep the repo small, convert finished art to
+JPEG (`sips -s format jpeg -s formatOptions 92 x.png --out x.jpg`).
+
+## 7. Crew boards and showcase images
+
+```bash
+npm run showcase -- <pack> --background   # Codex paints 3 background variants into packs/<pack>/showcase/
+cp packs/<pack>/showcase/background-2.png packs/<pack>/showcase/background.png
+npm run showcase -- <pack>                # build/<pack>/showcase/{hero,crew,social}.png
+npm run boards -- <pack>                  # build/<pack>/board-{basic,advanced}.jpg + print PDFs
+```
+
+**Showcase** settings are the `showcase` block of `art.json`: `eyebrow` (the
+series), `title` (usually the flagship), `subtitle` (the captain line),
+`pitch` (two sentences of theme, HTML entities allowed), `fan` (seven card
+numbers, left to right; put the captain in the middle and the flagship on the
+far left), `accent` and `accent2` (title gradient, chips; also the site's
+colours), `shade` (`"r,g,b"` tint behind the text), `stat` (the balance figure)
+and `background` (the Codex prompt: a scene from the series' world with no
+people, text or logos). Commit the background you picked as `background.jpg`;
+the variants `background-1` and `background-2` are also the board art (Basic,
+Advanced), so keep those too.
+
+**Crew boards** come from `board.json` (tracks, missions) and the pack
+(mission names and text). The art is `override/board-basic.*` /
+`board-advanced.*` if you made one, else the showcase backgrounds. The optional
+`boards` block of `art.json` sets `position` (CSS background-position, one
+value or `{ "basic", "advanced" }`) and `accent`. For printing:
+`build/<pack>/print/board-<side>.pdf` at 11 in wide (fits US Letter;
+`--width=10.6in` for A4). Print at 100 %.
+
+Review all of it: a long title crowds the hero's fan (shorten `title`), and a
+long pitch wraps into the chips.
+
+## 8. Publish
+
+```bash
+npm run publish        # build/ → img/<pack>/, img/guides/, img/misc/, <pack>.json, manifest.json
+npm run serve          # check the site on http://localhost:8092
+```
+
+Then add the deck to the README table, commit and push: GitHub Pages
+redeploys the site and the CDN within a minute or two. Check `git status`
+first: nothing from `work/` or `build/` should be staged.
+
+## Checklist for a new crew
+
+- [ ] Research brief, with the pitfalls (facts, taglines, lyrics)
+- [ ] Deck design: slots, engine, risk, starting-deck sanity, loops
+- [ ] `pack.json`, `board.json`, `art.json` (`universe`, `palette`, a source + subject per card)
+- [ ] Balance run, figure in `showcase.stat`
+- [ ] Faces rendered and reviewed; crops fixed
+- [ ] Prompt kit; first three painted and reviewed; the rest painted
+- [ ] `showcase` block; background painted and picked; hero, crew and social reviewed
+- [ ] Crew boards rendered (both sides), print PDF checked
+- [ ] `npm run publish`, site checked, README table updated, pushed

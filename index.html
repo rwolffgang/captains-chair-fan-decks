@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Captain's Chair Fan Decks</title>
+		<meta
+			name="description"
+			content="Fan-made crew decks for the Star Trek: Captain's Chair board game: card galleries, crew boards and a CDN for the card graphics."
+		/>
+		<meta property="og:title" content="Captain's Chair Fan Decks" />
+		<meta property="og:description" content="Fan-made crews for Captain's Chair, card by card." />
+		<meta property="og:image" content="https://rwolffgang.github.io/captains-chair-fan-decks/img/misc/firefly-hero.jpg" />
+		<meta name="theme-color" content="#05070d" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&family=Inter:wght@400;500;600&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="css/site.css" />
+	</head>
+	<body>
+		<header class="top">
+			<a class="brand" href="#/">
+				<span class="brand-mark" aria-hidden="true"></span>
+				<span>Captain's Chair <b>Fan Decks</b></span>
+			</a>
+			<nav id="nav" aria-label="Decks"></nav>
+		</header>
+
+		<main id="app" tabindex="-1">
+			<p class="loading">Loading the decks…</p>
+		</main>
+
+		<footer class="foot">
+			<p>
+				An unofficial, non-commercial fan project. Not affiliated with or endorsed by WizKids, Paramount/CBS, or the
+				rights holders of the series these crews come from. <i>Star Trek: Captain's Chair</i> and its game icons belong
+				to their owners; card art was generated with ChatGPT.
+			</p>
+			<p><a href="https://github.com/rwolffgang/captains-chair-fan-decks">Source on GitHub</a> · <a href="manifest.json">manifest.json</a></p>
+		</footer>
+
+		<dialog id="lightbox" aria-label="Card">
+			<button class="lb-close" aria-label="Close">×</button>
+			<button class="lb-nav lb-prev" aria-label="Previous card">‹</button>
+			<figure>
+				<img alt="" />
+				<figcaption></figcaption>
+			</figure>
+			<button class="lb-nav lb-next" aria-label="Next card">›</button>
+		</dialog>
+
+		<script type="module" src="js/site.js"></script>
+	</body>
+</html>

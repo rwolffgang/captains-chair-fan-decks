@@ -1,0 +1,85 @@
+{
+	"repo": "rwolffgang/captains-chair-fan-decks",
+	"baseUrl": "https://rwolffgang.github.io/captains-chair-fan-decks/",
+	"updatedAt": "2026-12-08T22:10:45.503Z",
+	"packs": [
+		{
+			"pack": "atlantis",
+			"deck": "SHP",
+			"title": "Stargate Atlantis (fan-made crew deck)",
+			"universe": "Stargate Atlantis",
+			"crew": "Atlantis",
+			"captain": {
+				"id": "atlantis-john-sheppard",
+				"name": "John Sheppard",
+				"slug": "sheppard"
+			},
+			"subtitle": "Lt. Col. John Sheppard",
+			"pitch": "The expedition runs on borrowed power. One ZPM lights the city — spend it for the big moments, bring it back, and keep the Wraith from noticing.",
+			"accent": "#5fd4ff",
+			"accent2": "#2f7bff",
+			"cards": 25,
+			"missions": 3,
+			"json": "atlantis.json",
+			"img": "img/atlantis/",
+			"boards": {
+				"basic": "img/guides/sheppard/sheppard-board-basic.jpg",
+				"advanced": "img/guides/sheppard/sheppard-board-advanced.jpg"
+			},
+			"showcase": {
+				"hero": "img/misc/atlantis-hero.jpg",
+				"crew": "img/misc/atlantis-crew.jpg",
+				"social": "img/misc/atlantis-social.jpg",
+				"background": "img/misc/atlantis-background.jpg"
+			},
+			"fan": [
+				"atlantis-atlantis",
+				"atlantis-teyla-emmagan",
+				"atlantis-rodney-mckay",
+				"atlantis-john-sheppard",
+				"atlantis-ronon-dex",
+				"atlantis-samantha-carter",
+				"atlantis-zpm"
+			]
+		},
+		{
+			"pack": "firefly",
+			"deck": "MAL",
+			"title": "Firefly (fan-made crew deck)",
+			"universe": "Firefly",
+			"crew": "Serenity",
+			"captain": {
+				"id": "firefly-malcolm-reynolds",
+				"name": "Malcolm Reynolds",
+				"slug": "reynolds"
+			},
+			"subtitle": "Captain Malcolm Reynolds",
+			"pitch": "A smuggler crew that takes the risky jobs. Every Incident the Alliance or the Reavers throw at you becomes tempo — but take one too many and the Burn takes you.",
+			"accent": "#f2a03d",
+			"accent2": "#e0582b",
+			"cards": 25,
+			"missions": 3,
+			"json": "firefly.json",
+			"img": "img/firefly/",
+			"boards": {
+				"basic": "img/guides/reynolds/reynolds-board-basic.jpg",
+				"advanced": "img/guides/reynolds/reynolds-board-advanced.jpg"
+			},
+			"showcase": {
+				"hero": "img/misc/firefly-hero.jpg",
+				"crew": "img/misc/firefly-crew.jpg",
+				"social": "img/misc/firefly-social.jpg",
+				"background": "img/misc/firefly-background.jpg"
+			},
+			"fan": [
+				"firefly-serenity",
+				"firefly-zoe-washburne",
+				"firefly-river-tam",
+				"firefly-malcolm-reynolds",
+				"firefly-kaylee-frye",
+				"firefly-hoban-washburne",
+				"firefly-jayne-cobb"
+			]
+		}
+	]
+}

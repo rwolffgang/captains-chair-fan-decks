@@ -1,0 +1,22 @@
+{
+	"name": "captains-chair-fan-decks",
+	"private": true,
+	"type": "module",
+	"description": "Fan-made crew decks for Star Trek: Captain's Chair: the renderers, the sources and the published card graphics.",
+	"scripts": {
+		"fetch-stcc": "tsx tools/fetch-stcc.ts",
+		"cards": "tsx tools/render-cards.ts",
+		"boards": "tsx tools/render-boards.ts",
+		"kit": "tsx tools/build-prompt-kit.ts",
+		"art": "tools/codex-art.sh",
+		"showcase": "tsx tools/showcase.ts",
+		"publish": "node tools/publish.mjs",
+		"typecheck": "tsc --noEmit",
+		"serve": "python3 -m http.server 8092"
+	},
+	"devDependencies": {
+		"@types/node": "^22.10.0",
+		"tsx": "^4.19.2",
+		"typescript": "^5.7.2"
+	}
+}

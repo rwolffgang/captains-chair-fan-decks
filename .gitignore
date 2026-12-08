@@ -1,0 +1,9 @@
+node_modules/
+# Downloads, likeness stills, Chrome/Codex scratch, prompt kits: never public.
+work/
+# Renders; `npm run publish` copies what is served into img/.
+build/
+# Background variants Codex paints before you pick one (pick → background.jpg).
+packs/*/showcase/background-*.png
+.DS_Store
+.claude/settings.local.json

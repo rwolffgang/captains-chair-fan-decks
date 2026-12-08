@@ -1,0 +1,683 @@
+<!doctype html>
+<!--
+  Crew board template for fan-made custom crew decks (tools/custom/render-boards.ts).
+  It lays a board side out like the printed Captain's Chair crew boards
+  (1500×1167): art across the top with the missions (Basic: the first mission
+  and the turn summary; Advanced: all three with their VP), the side's name
+  down the right edge, the metal name plate with the captain, and the three
+  specialty tracks 0–15 with their multiplier badges and the card slots. The
+  code and drawings are our own; the icons are the original game icons from
+  the fetched STCC data.
+
+  The renderer injects `window.BOARD`, `window.ICON_BASE` and
+  `window.TRAIT_GROUP` before the script runs; opened without them, the page
+  draws an example.
+-->
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<link rel="stylesheet" href="" id="fonts" />
+		<style>
+			:root {
+				--label: 'Antonio', 'DIN Condensed', 'Arial Narrow', sans-serif;
+				--text:
+					'Barlow Condensed', 'Avenir Next Condensed', 'Arial Narrow',
+					sans-serif;
+				--wide: 'Michroma', 'Eurostile', 'Arial Black', sans-serif;
+				--ink: #14161c;
+				--accent: #f29a3a;
+			}
+			* {
+				box-sizing: border-box;
+			}
+			html,
+			body {
+				margin: 0;
+				background: #000;
+			}
+			.board {
+				position: relative;
+				width: 1500px;
+				height: 1167px;
+				overflow: hidden;
+				border-radius: 58px;
+				background: #05070c;
+				font-family: var(--text);
+				color: var(--ink);
+			}
+
+			/* ---- top: art, frame lines, missions ------------------------- */
+			.art {
+				position: absolute;
+				inset: 0 0 auto 0;
+				height: 460px;
+				background-size: cover;
+				background-position: 50% 30%;
+			}
+			.art::after {
+				content: '';
+				position: absolute;
+				inset: 0;
+				background:
+					linear-gradient(90deg, rgba(0, 0, 0, 0.35), transparent 30%),
+					linear-gradient(180deg, rgba(0, 0, 0, 0.25), transparent 40%);
+			}
+			.hud {
+				position: absolute;
+				inset: 0;
+				width: 1500px;
+				height: 460px;
+			}
+			.side-panel {
+				position: absolute;
+				top: 0;
+				right: 0;
+				width: 70px;
+				height: 392px;
+				background: linear-gradient(90deg, rgba(4, 8, 16, 0.55), #04070e);
+				border-left: 2px solid rgba(255, 255, 255, 0.18);
+			}
+			.side-label {
+				position: absolute;
+				right: 15px;
+				top: 78px;
+				writing-mode: vertical-rl;
+				font: 400 31px/1 var(--wide);
+				letter-spacing: 0.04em;
+				color: #fff;
+				-webkit-text-stroke: 1.2px #fff;
+				text-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
+			}
+
+			.mission {
+				position: absolute;
+				width: 382px;
+			}
+			.mission .head {
+				display: flex;
+				align-items: flex-end;
+				justify-content: space-between;
+				gap: 10px;
+				min-height: 36px;
+				margin-bottom: 9px;
+			}
+			.mission h2 {
+				margin: 0;
+				font: 400 28px/1.05 var(--label);
+				letter-spacing: 0.02em;
+				text-transform: uppercase;
+				color: #fff;
+				text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+			}
+			.mission .vp {
+				flex: none;
+				width: 40px;
+				height: 40px;
+				margin-bottom: -4px;
+			}
+			.box {
+				position: relative;
+				padding: 6px 10px 7px 13px;
+				border-radius: 0 7px 7px 0;
+				font: 500 19.5px/1.25 var(--text);
+				box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+			}
+			.box::before {
+				content: '';
+				position: absolute;
+				left: 0;
+				top: 0;
+				bottom: 0;
+				width: 5px;
+			}
+			.box b.k {
+				font: 600 20px/1 var(--label);
+				text-transform: uppercase;
+				letter-spacing: 0.01em;
+			}
+			.goal {
+				background: #fdfdfb;
+			}
+			.goal::before {
+				background: #111;
+			}
+			.reward {
+				margin-top: 9px;
+				background: #d9e3d3;
+			}
+			.reward::before {
+				background: #3aa843;
+			}
+			.reward b.k {
+				color: #2e9b3a;
+			}
+			.box em {
+				font-style: italic;
+			}
+
+			.phases {
+				position: absolute;
+				left: 1020px;
+				top: 62px;
+				font: 400 31px/1.24 var(--label);
+				letter-spacing: 0.02em;
+				text-transform: uppercase;
+				color: #fff;
+				text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+			}
+			.phases .sub {
+				padding-left: 46px;
+				font-size: 25px;
+				line-height: 1.42;
+			}
+
+			/* ---- name plate --------------------------------------------- */
+			.plate {
+				position: absolute;
+				left: 0;
+				right: 0;
+				top: 380px;
+				height: 76px;
+			}
+			.plate-name {
+				position: absolute;
+				left: 0;
+				right: 0;
+				top: 397px;
+				text-align: center;
+				font: 400 34px/1 var(--wide);
+				letter-spacing: 0.06em;
+				color: #fff;
+				-webkit-text-stroke: 1.6px #fff;
+				text-shadow:
+					0 0 12px rgba(160, 215, 255, 0.85),
+					0 0 3px rgba(160, 215, 255, 0.9);
+			}
+
+			/* ---- tracks ------------------------------------------------- */
+			.band {
+				position: absolute;
+				left: 0;
+				right: 0;
+				height: 225px;
+				overflow: hidden;
+			}
+			.band .col {
+				position: absolute;
+				top: 0;
+				bottom: 0;
+				width: 82.5px;
+			}
+			.band .lead {
+				position: absolute;
+				left: 0;
+				top: 0;
+				bottom: 0;
+				width: 89px;
+			}
+			.band .tail {
+				position: absolute;
+				right: 0;
+				top: 0;
+				bottom: 0;
+				width: 92px;
+			}
+			.band .sep {
+				position: absolute;
+				left: 0;
+				right: 0;
+				top: 0;
+				height: 3px;
+				background: linear-gradient(
+					90deg,
+					rgba(255, 255, 255, 0.15),
+					rgba(255, 255, 255, 0.55) 20%,
+					rgba(255, 255, 255, 0.55) 80%,
+					rgba(255, 255, 255, 0.15)
+				);
+			}
+			.band .spec-icon {
+				position: absolute;
+				left: 18px;
+				top: 14px;
+				width: 68px;
+				height: 68px;
+				filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.35));
+			}
+			.band .num {
+				position: absolute;
+				top: 10px;
+				width: 82.5px;
+				text-align: center;
+				font: 400 21px/1 var(--wide);
+				color: #fff;
+				-webkit-text-stroke: 1.3px #fff;
+				text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+			}
+			.band .mult {
+				position: absolute;
+				top: 33px;
+				width: 42px;
+				height: 40px;
+			}
+			.band svg.slot {
+				position: absolute;
+				left: 0;
+				top: 0;
+			}
+			.chrome-bottom {
+				position: absolute;
+				left: 0;
+				right: 0;
+				bottom: 0;
+				height: 44px;
+			}
+
+			/* ---- inline tokens (as on the cards) ------------------------- */
+			.ic {
+				height: 1.3em;
+				width: auto;
+				vertical-align: -0.3em;
+				margin: 0 0.06em;
+			}
+			.chip {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.18em;
+				height: 1.15em;
+				padding: 0 0.38em 0 0.12em;
+				border-radius: 999px;
+				font: 600 0.82em/1 var(--label);
+				letter-spacing: 0.03em;
+				text-transform: uppercase;
+				color: #fff;
+				vertical-align: -0.16em;
+				white-space: nowrap;
+			}
+			.chip img {
+				height: 1em;
+				width: auto;
+			}
+			.chip.suit img {
+				filter: brightness(0) invert(1);
+			}
+			.chip.dark {
+				color: var(--ink);
+			}
+			.spec {
+				display: inline-flex;
+				align-items: center;
+				height: 1.3em;
+				border-radius: 999px;
+				overflow: hidden;
+				vertical-align: -0.3em;
+				margin: 0 0.06em;
+			}
+			.spec img {
+				height: 1.3em;
+				width: auto;
+				display: block;
+			}
+			.vpc {
+				position: relative;
+				display: inline-flex;
+				vertical-align: -0.3em;
+				margin: 0 0.06em;
+			}
+			.vpc img {
+				height: 1.3em;
+				width: auto;
+			}
+			.vpc b {
+				position: absolute;
+				inset: 0;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				font: 600 0.8em/1 var(--label);
+				color: var(--ink);
+			}
+			.req {
+				--h: 0.95em;
+				display: inline-flex;
+				align-items: center;
+				height: var(--h);
+				margin: 0 0.16em;
+				padding: 0 0.32em 0 calc(var(--h) * 1.95);
+				position: relative;
+				vertical-align: -0.26em;
+				border-radius: 0.1em;
+				background: #232122;
+				color: #fff;
+				font: 700 1.1em/1 var(--label);
+				white-space: nowrap;
+			}
+			.req i {
+				position: absolute;
+				left: calc(var(--h) * 0.4);
+				top: 50%;
+				width: calc(var(--h) * 1.25);
+				height: calc(var(--h) * 1.25);
+				transform: translateY(-50%) rotate(45deg);
+				background: #232122;
+				border-radius: 0.1em;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+			}
+			.req i span {
+				width: calc(var(--h) * 1.15);
+				height: calc(var(--h) * 1.15);
+				border-radius: 50%;
+				overflow: hidden;
+				transform: rotate(-45deg);
+				display: flex;
+				justify-content: center;
+			}
+			.req i img {
+				height: 100%;
+				width: auto;
+				max-width: none;
+			}
+			b.or {
+				font-weight: 700;
+				font-style: italic;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="board" id="board"></div>
+		<script>
+			const B = window.BOARD ?? {
+				side: 'ADVANCED',
+				captain: 'CAPTAIN',
+				art: null,
+				artPosition: '50% 30%',
+				accent: '#f29a3a',
+				missions: [
+					{
+						title: 'Example mission',
+						vp: 3,
+						goal: 'Goal: 2+ [[person]] beamed to the same [[ship]].',
+						reward: 'Reward: Gain 2 [[latinum]].',
+					},
+				],
+				tracks: [
+					{ specialty: 'RESEARCH', multipliers: { 2: 1, 7: 2 } },
+					{ specialty: 'INFLUENCE', multipliers: { 3: 1 } },
+					{ specialty: 'MILITARY', multipliers: { 5: 2 } },
+				],
+			}
+			const ICONS = window.ICON_BASE ?? '../../public/stcc/icons'
+			const TRAIT_GROUP = window.TRAIT_GROUP ?? {}
+			if (window.FONTS) document.getElementById('fonts').href = window.FONTS
+
+			// ---- tokens: the same vocabulary and colours as card-template.html
+			const CHIP = {
+				person: '#c9ab35',
+				ally: '#9b6ecf',
+				ship: '#7a8aaa',
+				cargo: '#3a6aaa',
+				location: '#4ac48a',
+				encounter: '#d4699f',
+				incident: '#e05a5a',
+				captain: '#c8a84b',
+				directive: '#a09363',
+				mission: '#000000',
+			}
+			const SUITS = Object.keys(CHIP)
+			const TRAIT_COLOR = {
+				regular: '#79b3c7',
+				species: '#e2a04a',
+				other: '#c85340',
+				variable: '#f6c9bd',
+			}
+			const SPEC_COLOR = {
+				research: '#015c80',
+				influence: '#c0b422',
+				military: '#ab2242',
+				any: '#5a6678',
+			}
+			const SPEC = {
+				res: 'research',
+				inf: 'influence',
+				mil: 'military',
+				wild: 'any',
+			}
+			const RES = {
+				dilithium: 'token/dilithium.svg',
+				latinum: 'token/latinum.svg',
+				glory: 'token/glory-token.svg',
+			}
+			const icon = (src, cls) =>
+				`<img class="${cls ?? 'ic'}" src="${ICONS}/${src}" alt="">`
+			const esc = (s) =>
+				String(s)
+					.replace(/&/g, '&amp;')
+					.replace(/</g, '&lt;')
+					.replace(/>/g, '&gt;')
+			const traitGroup = (name) => TRAIT_GROUP[name] ?? 'regular'
+			const traitFile = (name) => name.replace(/['’]/g, '').replace(/\s+/g, '-')
+			const specPill = (spec) =>
+				`<span class="spec" style="background:${SPEC_COLOR[spec]}">${icon(`skillChip/${spec}.png`, '')}</span>`
+
+			function token(raw) {
+				const name = raw.trim().toLowerCase()
+				if (RES[name]) return icon(RES[name])
+				if (name === 'action') return icon('token/action.svg')
+				if (name === 'away team') return icon('token/away-team.svg')
+				if (['research', 'influence', 'military'].includes(name))
+					return specPill(name)
+				if (SUITS.includes(name))
+					return `<span class="chip suit" style="background:${CHIP[name]}">${icon(`suit/${name}.svg`, '')}${esc(name)}</span>`
+				let m = /^(-?\d+)vp$/.exec(name)
+				if (m)
+					return `<span class="vpc">${icon('token/vp.svg', '')}<b>${m[1]}</b></span>`
+				m = /^(res|inf|mil|wild)-(skill|focus)$/.exec(name)
+				if (m)
+					return m[2] === 'skill'
+						? specPill(SPEC[m[1]])
+						: icon(`focus/${SPEC[m[1]]}.svg`)
+				m = /^(res|inf|mil)(\d+)$/.exec(name)
+				if (m)
+					return `<span class="req"><i><span style="background:${SPEC_COLOR[SPEC[m[1]]]}">${icon(`skillChip/${SPEC[m[1]]}.png`, '')}</span></i>${m[2]}</span>`
+				const group = traitGroup(name)
+				return `<span class="chip${group === 'variable' ? ' dark' : ''}" style="background:${TRAIT_COLOR[group]}">${icon(`traitChip/${traitFile(name)}.png`, '')}${esc(name)}</span>`
+			}
+			function rich(text) {
+				return esc(text)
+					.replace(/\[\[([^\]]+)\]\]/g, (_, t) => token(t))
+					.replace(/\b_([^_]+)_\b/g, '<em>$1</em>')
+					.replace(/\bOR\b/g, '<b class="or">OR</b>')
+			}
+			/** "Goal: Have …" → a bold GOAL: label and the rest. */
+			function labelled(text, label) {
+				const body = String(text ?? '').replace(/^\s*\w+:\s*/, '')
+				return `<b class="k">${label}:</b> ${rich(body)}`
+			}
+
+			// ---- drawings ---------------------------------------------------
+			/** The white drop of a multiplier or mission VP badge. */
+			function drop(label, size, ring) {
+				const fs =
+					String(label).length > 2 ? 15 : String(label).length > 1 ? 17 : 22
+				return `<svg viewBox="0 0 42 40" width="${size}" height="${(size * 40) / 42}">
+					<path d="M21 2.5 C23.5 7 26 9.5 29 11 C35 13.5 39 18.5 39 24.5 C39 32.5 31 38 21 38 C11 38 3 32.5 3 24.5 C3 18.5 7 13.5 13 11 C16 9.5 18.5 7 21 2.5 Z"
+						fill="#fff" stroke="${ring}" stroke-width="${ring === 'none' ? 0 : 2.2}"/>
+					<text x="21" y="31" text-anchor="middle" font-family="Antonio, sans-serif" font-weight="700" font-size="${fs}" fill="#10161f">${esc(label)}</text>
+				</svg>`
+			}
+
+			const COL0 = 130
+			const PITCH = 82.5
+			const colX = (i) => COL0 + i * PITCH
+			/** Column brightness, the print's uneven glow (same on every band). */
+			const GLOW = [
+				0.5, 0.32, 0.55, 0.42, 0.85, 0.6, 1, 0.72, 0.92, 0.55, 0.95, 0.48, 0.7,
+				0.4, 0.58, 0.36,
+			]
+			const TRACK = {
+				RESEARCH: { key: 'research', hue: [22, 168, 236], deep: [3, 38, 66] },
+				INFLUENCE: { key: 'influence', hue: [240, 226, 12], deep: [56, 52, 2] },
+				MILITARY: { key: 'military', hue: [236, 32, 42], deep: [70, 6, 12] },
+			}
+			const rgb = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`
+			const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t))
+
+			/** The card slot: a bar with tabs up and down over the odd columns. */
+			function slotPath() {
+				const top = 103
+				const tabTop = 85
+				const bot = 168
+				const tabBot = 186
+				const left = 86
+				const right = 1414
+				const edge = (i) => COL0 - PITCH / 2 + i * PITCH
+				let d = `M${left} ${top}`
+				for (let i = 1; i < 16; i += 2)
+					d += ` H${edge(i)} V${tabTop} H${edge(i + 1)} V${top}`
+				d += ` H${right} V${bot}`
+				for (let i = 15; i >= 1; i -= 2)
+					d += ` H${edge(i + 1)} V${tabBot} H${edge(i)} V${bot}`
+				return d + ` H${left} Z`
+			}
+
+			function band(track, top) {
+				const T = TRACK[track.specialty]
+				const el = document.createElement('div')
+				el.className = 'band'
+				el.style.top = `${top}px`
+				el.style.background = `linear-gradient(180deg, ${rgb(T.deep)}, ${rgb(mix(T.deep, T.hue, 0.35))} 35%, ${rgb(T.deep)} 72%, ${rgb(mix(T.deep, T.hue, 0.25))})`
+				let html = ''
+				for (let i = 0; i < 16; i++) {
+					const g = GLOW[i]
+					const c = mix(T.deep, T.hue, 0.35 + 0.6 * g)
+					const hi = mix(c, [255, 255, 255], 0.18 * g)
+					html += `<div class="col" style="left:${colX(i) - PITCH / 2}px;background:
+						linear-gradient(90deg, rgba(0,0,0,.28), transparent 18%, transparent 82%, rgba(0,0,0,.28)),
+						linear-gradient(180deg, ${rgb(c)} 0%, ${rgb(hi)} 22%, ${rgb(c)} 42%, ${rgb(mix(c, T.deep, 0.55))} 62%, ${rgb(c)} 86%, ${rgb(mix(c, T.deep, 0.3))})"></div>`
+				}
+				html += `<div class="lead" style="background:linear-gradient(180deg, ${rgb(T.deep)}, ${rgb(mix(T.deep, T.hue, 0.45))} 45%, ${rgb(T.deep)} 85%)"></div>`
+				html += `<div class="tail" style="background:linear-gradient(90deg, ${rgb(mix(T.deep, T.hue, 0.3))}, ${rgb(T.deep)})"></div>`
+				html += `<img class="spec-icon" src="${B.glyphs?.[T.key] ?? `${ICONS}/focus/${T.key}.svg`}" alt="">`
+				for (let i = 0; i < 16; i++) {
+					html += `<div class="num" style="left:${colX(i) - PITCH / 2}px">${i}</div>`
+					const m = track.multipliers[i]
+					if (m !== undefined)
+						html += `<div class="mult" style="left:${colX(i) - 21}px">${drop(`X${m}`, 42, '#0d3550')}</div>`
+				}
+				html += `<svg class="slot" width="1500" height="225"><path d="${slotPath()}" fill="#0a0d17" stroke="#000" stroke-width="3"/></svg>`
+				html += `<div class="sep"></div>`
+				el.innerHTML = html
+				return el
+			}
+
+			/** The metal plate: light bars to both sides, a dark tab with the name. */
+			function plate() {
+				return `<svg class="plate" viewBox="0 0 1500 76" width="1500" height="76">
+					<defs>
+						<linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+							<stop offset="0" stop-color="#f4f8fb"/>
+							<stop offset="0.45" stop-color="#c9d3dc"/>
+							<stop offset="1" stop-color="#8a96a2"/>
+						</linearGradient>
+						<linearGradient id="tab" x1="0" y1="0" x2="0" y2="1">
+							<stop offset="0" stop-color="#6c7682"/>
+							<stop offset="0.5" stop-color="#2d333b"/>
+							<stop offset="1" stop-color="#15191f"/>
+						</linearGradient>
+						<linearGradient id="glow" x1="0" y1="0" x2="1" y2="0">
+							<stop offset="0" stop-color="#7fd3ff" stop-opacity="0"/>
+							<stop offset="0.5" stop-color="#bfeaff" stop-opacity="1"/>
+							<stop offset="1" stop-color="#7fd3ff" stop-opacity="0"/>
+						</linearGradient>
+					</defs>
+					<path d="M0 16 H120 L150 40 H500 L530 70 H970 L1000 40 H1350 L1380 16 H1500 V76 H0 Z" fill="url(#metal)"/>
+					<path d="M0 16 H120 L150 40 H500" stroke="url(#glow)" stroke-width="3" fill="none"/>
+					<path d="M1000 40 H1350 L1380 16 H1500" stroke="url(#glow)" stroke-width="3" fill="none"/>
+					<path d="M520 6 H980 L1010 38 L978 70 H522 L490 38 Z" fill="url(#tab)" stroke="#9aa6b2" stroke-width="2.5"/>
+					<path d="M0 70 H1500" stroke="rgba(0,0,0,.6)" stroke-width="4"/>
+				</svg>`
+			}
+
+			function chromeBottom() {
+				return `<svg class="chrome-bottom" viewBox="0 0 1500 44" width="1500" height="44">
+					<defs>
+						<linearGradient id="metal2" x1="0" y1="0" x2="0" y2="1">
+							<stop offset="0" stop-color="#e9eef3"/>
+							<stop offset="1" stop-color="#7e8a96"/>
+						</linearGradient>
+					</defs>
+					<path d="M0 0 H1500 V44 H0 Z" fill="url(#metal2)"/>
+					<path d="M140 44 L180 12 H1320 L1360 44 Z" fill="#0b1018" opacity=".85"/>
+					<path d="M440 44 L470 22 H1030 L1060 44 Z" fill="#cfefff" opacity=".9"/>
+				</svg>`
+			}
+
+			/** Thin frame lines over the art, in the pack's accent. */
+			function hud() {
+				const a = B.accent ?? '#f29a3a'
+				return `<svg class="hud" viewBox="0 0 1500 460">
+					<path d="M0 0 H1500 V8 H0 Z" fill="rgba(0,0,0,.35)"/>
+					<path d="M300 0 L340 44 H1390 V0" fill="rgba(4,8,16,.32)"/>
+					<g fill="none" stroke="${a}" stroke-width="2.2" opacity=".9">
+						<path d="M0 46 H250 L292 4 H1395"/>
+						<path d="M340 44 H1390"/>
+						<path d="M0 372 H170 L208 334 H470"/>
+						<path d="M1030 334 H1300 L1338 372 H1430"/>
+						<path d="M120 46 V250 L150 280 V334"/>
+					</g>
+					<g fill="none" stroke="${a}" stroke-width="7" opacity=".22">
+						<path d="M0 46 H250 L292 4 H1395"/>
+						<path d="M0 372 H170 L208 334 H470"/>
+						<path d="M1030 334 H1300 L1338 372 H1430"/>
+					</g>
+				</svg>`
+			}
+
+			function mission(m, left, top, width, showVp) {
+				const vp = showVp ? drop(m.vp, 40, '#2b8fd6') : ''
+				return `<div class="mission" style="left:${left}px;top:${top}px;width:${width}px">
+					<div class="head"><h2>${esc(m.title)}</h2>${vp ? `<span class="vp">${vp}</span>` : ''}</div>
+					<div class="box goal">${labelled(m.goal, 'Goal')}</div>
+					<div class="box reward">${labelled(m.reward, 'Reward')}</div>
+				</div>`
+			}
+
+			function build() {
+				const root = document.getElementById('board')
+				root.style.setProperty('--accent', B.accent ?? '#f29a3a')
+				let html = `<div class="art" style="background-image:${B.art ? `url(${B.art})` : 'radial-gradient(circle at 60% 40%, #3a2a5a, #0b0b18 70%)'};background-position:${B.artPosition ?? '50% 30%'}"></div>`
+				html += hud()
+				html += `<div class="side-panel"><div class="side-label">${B.side}</div></div>`
+				if (B.side === 'BASIC') {
+					html += mission(B.missions[0], 195, 112, 610, false)
+					html += `<div class="phases">
+						<div>1. Resupply</div>
+						<div>2. Control (max: 1)</div>
+						<div>3. Actions (3)</div>
+						<div>4. Clean-up</div>
+						<div class="sub">A. Resolve Stardate</div>
+						<div class="sub">B. Place Glory</div>
+						<div class="sub">C. Discard &amp; Draw</div>
+					</div>`
+				} else {
+					B.missions.forEach((m, i) => {
+						html += mission(m, 195 + i * 405, 52, 382, true)
+					})
+				}
+				html += plate()
+				html += `<div class="plate-name">${esc(B.captain)}</div>`
+				root.innerHTML = html
+				B.tracks.forEach((t, i) => root.appendChild(band(t, 452 + i * 225)))
+				root.insertAdjacentHTML('beforeend', chromeBottom())
+			}
+
+			build()
+			// the renderer waits for this before its screenshot
+			document.fonts.ready.then(() => {
+				document.body.dataset.ready = '1'
+			})
+		</script>
+	</body>
+</html>
