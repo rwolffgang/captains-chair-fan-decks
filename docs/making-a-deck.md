@@ -131,6 +131,8 @@ showcase `stat`.
 {
 	"universe": "the Firefly series",
 	"palette": "Firefly's space-western mood — dusty amber, rust and teal …",
+	"look": "flat 2D TV-animation style, clean even outlines, flat cel colours …",
+	"styleRefs": ["3FRE24/25", "3FRE14/25", "3FRE02/25", "3FRE25/25"],
 	"art": {
 		"<key>": {
 			"source": "tmdb:<id>.jpg | commons:File:… | enwiki:File:… | file:likeness/x.jpg",
@@ -146,6 +148,16 @@ showcase `stat`.
 }
 ```
 
+- `look` (optional) is the rendering style the prompts ask for. Without it
+  the kit asks for the printed cards' painted look ("polished painterly
+  digital portrait, crisp detail, soft cinematic rim light …"). Set it for a
+  deck that should look different, such as a cartoon deck.
+- `styleRefs` (optional) are the printed cards (STCC card numbers) the kit
+  attaches as style references, `style-1.jpg` onwards. The default is a
+  PERSON, a SHIP, a LOCATION and a CAPTAIN from the core box. Pick cards that
+  show the `look`, such as box 3's Lower Decks cards for a cartoon deck.
+  `npm run fetch-stcc` downloads every pack's references, so run it again
+  after changing them.
 - `crop` pre-crops the download (fractions), so the likeness shows just the
   face.
 - `position` and `size` place the photo in the art window of an unpainted face.
@@ -189,13 +201,23 @@ npm run cards -- <pack>                   # re-render with the painted art
 ```
 
 - **The kit:** per card, prompt A (art only, recommended), prompt B (whole
-  card), the card text, the rendered layout and the likeness, plus four printed
-  cards as style references. It works by hand in ChatGPT too (see its README):
-  save the result as `packs/<pack>/override/<key>.png`.
+  card), the card text, the rendered layout and the likeness, plus the printed
+  cards named by `styleRefs` (four by default) as style references. It works
+  by hand in ChatGPT too (see its README): save the result as
+  `packs/<pack>/override/<key>.png`.
 - **`codex-art.sh`** runs the Codex CLI bundled with the ChatGPT app (`codex
   exec` with OpenAI's image generation, signed in with your ChatGPT account;
   about 30k tokens per card). Set `CODEX` if it lives elsewhere. Logs go to
   `work/<pack>/codex-logs/`.
+- **Size and crop room:** the image tool paints at about 1.6 MP (1060 × 1484
+  for 5:7), whatever the prompt asks, and offers no size setting. `codex-art.sh`
+  keeps that painting untouched in `work/<pack>/raw/<key>.png` and saves
+  `override/<key>.jpg` as a master at twice the card's resolution (2340 px
+  wide, Lanczos, about 1 MB). Flat and painted styles both upscale cleanly, and
+  a crop of up to 2× still covers the 1170 × 1635 card at full resolution. The
+  prompts ask for a little room around the subject for that crop. A painting
+  made by hand in ChatGPT gets the same treatment:
+  `magick in.png -filter Lanczos -resize 2340x3270^ -unsharp 0x1+0.6+0.02 -quality 92 override/<key>.jpg`.
 - **If Codex points at another provider** in `~/.codex/config.toml`, park that
   file and set `model_provider = "openai"` while you paint.
 - **Order:** paint three cards, review, adjust, then run the rest.
@@ -204,7 +226,8 @@ npm run cards -- <pack>                   # re-render with the painted art
 Art direction learned the hard way:
 
 - **Character cards:** chest-up portrait, face centred, eyes about 40 % down,
-  the top 22 % background only. Keep the face out of the top-left (name
+  the face about 20 % of the height (a little smaller than on the card, so
+  fit-faces can crop in to place it), the top 22 % background only. Keep the face out of the top-left (name
   plates), the top-right quarter (trait badges) and the bottom 40 % (rules
   text). The kit adds this for PERSON, CAPTAIN and ALLY cards. Don't write
   "standing" in a subject: it invites full-body shots.
@@ -219,7 +242,7 @@ Art direction learned the hard way:
 - **Never mirror, stretch or clone-fill a painting to reframe it.** An earlier
   fit-faces shrank Babylon 5's paintings and filled the edges with mirror
   images: doubled hands, mirrored uniforms, symmetric backgrounds. That's not
-  acceptable. fit-faces now only crops, up to 1.45×. A face that's too large,
+  acceptable. fit-faces now only crops: up to 2× on a 2× master, up to 1.45× on a card-sized painting. A face that's too large,
   or too near the top to move up, is reported as "repaint wider". **Faces too
   low or too large:** give Codex the painting with `-i` and ask for the same
   painting re-framed as a slightly wider shot ("as if the camera pulled back;
@@ -301,7 +324,7 @@ first: nothing from `work/` or `build/` should be staged.
 
 - [ ] Research brief, with the pitfalls (facts, taglines, lyrics)
 - [ ] Deck design: slots, engine, risk, starting-deck sanity, loops
-- [ ] `pack.json`, `board.json`, `art.json` (`universe`, `palette`, a source + subject per card)
+- [ ] `pack.json`, `board.json`, `art.json` (`universe`, `palette`, a source + subject per card; `look` and `styleRefs` for a deck that shouldn't look painted)
 - [ ] Balance run, figure in `showcase.stat`
 - [ ] Faces rendered and reviewed; crops fixed
 - [ ] Prompt kit; first three painted and reviewed; the rest painted

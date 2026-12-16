@@ -36,8 +36,13 @@ const TARGET_HEIGHT = 0.245
 /** The spread of the Firefly paintings: inside it a painting is left alone. */
 const CENTRE_SLACK = 0.08
 const HEIGHT_SLACK = 0.045
-/** Beyond this the crop gets visibly soft. */
-const MAX_ZOOM = 1.45
+/** Width of the rendered card (585 CSS px at 2×): a crop narrower than this is upscaled. */
+const CARD_WIDTH = 1170
+/** How far a painting may be cropped in. A card-sized painting allows 1.45×
+ *  (beyond that the crop gets visibly soft); a 2× master from codex-art.sh
+ *  allows 2×, which still covers the card at full resolution. */
+const maxZoom = (width: number): number =>
+	Math.max(1.45, Math.min(2, width / CARD_WIDTH))
 /** Smaller faces are crowds or bystanders, not the card's subject. */
 const SUBJECT_HEIGHT = 0.12
 
@@ -71,7 +76,7 @@ for (const line of out.trim().split('\n')) {
 	// The crop, as a fraction of the image: enlarge the face to the target
 	// height (never shrink), then place it at the target centre if the
 	// painting reaches that far up.
-	const zoom = Math.min(MAX_ZOOM, Math.max(1, TARGET_HEIGHT / fh))
+	const zoom = Math.min(maxZoom(w), Math.max(1, TARGET_HEIGHT / fh))
 	const ch = 1 / zoom
 	const top = Math.min(Math.max(cy - TARGET_CENTRE * ch, 0), 1 - ch)
 	const left = Math.min(Math.max(cx - ch / 2, 0), 1 - ch)

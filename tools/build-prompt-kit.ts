@@ -15,14 +15,12 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { BUILD_DIR, PACK, PACK_DIR, STCC_DIR, WORK as WORK_DIR } from './paths'
-import { STYLE_REFS } from './build-prompt-kit-refs'
+import { DEFAULT_LOOK, styleRefsOf } from './build-prompt-kit-refs'
 
 const WORK = WORK_DIR
 const KIT = join(WORK, 'prompt-kit')
 const FACES = BUILD_DIR
 
-/** Printed cards of the published game, by card number: the look the
- *  generated art should match (a PERSON, a SHIP, a LOCATION, a CAPTAIN). */
 
 interface PackCard {
 	name: string
@@ -99,8 +97,8 @@ function framing(c: PackCard): string {
 	const zones =
 		'The card frame covers the top-left corner (name plates), the top-right quarter (trait badges) and the bottom 40 % (rules text); keep important detail out of all three.'
 	if (['Person', 'Captain', 'Ally'].includes(c.suit))
-		return `Framing: a close chest-up portrait like the printed PERSON cards, not a full-body shot. Head and shoulders are large in the frame. The face is centred horizontally, with the eyes at about 40 % of the image height from the top; the top 22 % is background only, so the head never reaches the top edge. ${zones} Below the chin show only shoulders, torso and background. Format: portrait, 1170 × 1635 px (5:7).`
-	return `Framing: the subject sits in the middle band of the image, between about 20 % and 60 % of its height. ${zones} Format: portrait, 1170 × 1635 px (5:7).`
+		return `Framing: a close chest-up portrait like the printed PERSON cards, not a full-body shot. The face (brow to chin) is about 20 % of the image height, centred horizontally, with the eyes at about 40 % of the image height from the top; the top 22 % is background only, so the head never reaches the top edge. Leave some room around the head and shoulders on every side: the painting is cropped in afterwards to place the face exactly. ${zones} Below the chin show only shoulders, torso and background. Format: portrait, 1170 × 1635 px (5:7).`
+	return `Framing: the subject sits in the middle band of the image, between about 20 % and 60 % of its height, with a margin of background around it on every side (never touching an edge), so the painting can be cropped and repositioned afterwards. ${zones} Format: portrait, 1170 × 1635 px (5:7).`
 }
 
 interface ArtDirection {
@@ -118,6 +116,12 @@ interface PackStyle {
 	universe: string
 	/** the colour mood that sets the pack apart from the printed decks */
 	palette: string
+	/** the rendering style, e.g. a flat cartoon look instead of the printed
+	 *  cards' painted one (default DEFAULT_LOOK) */
+	look: string
+	/** printed cards (STCC card numbers) whose look the art must match
+	 *  (default STYLE_REFS) */
+	styleRefs: string[]
 }
 
 function artPrompt(
@@ -127,7 +131,7 @@ function artPrompt(
 	style: PackStyle,
 ): string {
 	return [
-		`Paint the card illustration for a fan-made "${c.name}" card (${c.suit.toUpperCase()}) in the style of the attached Star Trek: Captain's Chair cards (style-*.jpg): polished painterly digital portrait, crisp detail, soft cinematic rim light, a luminous cosmic sky behind the subject.`,
+		`Paint the card illustration for a fan-made "${c.name}" card (${c.suit.toUpperCase()}) in the style of the attached Star Trek: Captain's Chair cards (style-*.jpg): ${style.look}.`,
 		`Subject: ${subject}.`,
 		dir.likeness === false
 			? `There is no likeness reference for this one: design it from the description, true to the look of ${style.universe} — do not borrow real-world spacecraft or stations.`
@@ -141,8 +145,8 @@ function artPrompt(
 
 function cardPrompt(c: PackCard, subject: string, style: PackStyle): string {
 	return [
-		`Make a complete playing card for a fan-made Star Trek: Captain's Chair expansion, matching the printed cards attached as style-*.jpg in layout, typography, colours and finish. layout.jpg shows this card's exact content and arrangement; repaint the art in the game's painterly style (likeness.jpg is a still from the series for the likeness).`,
-		`Art subject: ${subject}. Palette: ${style.palette}.`,
+		`Make a complete playing card for a fan-made Star Trek: Captain's Chair expansion, matching the printed cards attached as style-*.jpg in layout, typography, colours and finish. layout.jpg shows this card's exact content and arrangement; repaint the art in the style of the attached cards (likeness.jpg is a still from the series for the likeness).`,
+		`Art style: ${style.look}. Art subject: ${subject}. Palette: ${style.palette}.`,
 		`Use exactly this text and nothing else — spell it exactly; square brackets stand for the game's icons (as drawn in layout.jpg and the style cards):`,
 		cardText(c),
 		`Portrait 1170 × 1635 px. Small print in the right margin: "Fan-made card. Not affiliated with WizKids, CBS or 20th Television."`,
@@ -155,11 +159,15 @@ async function main(): Promise<void> {
 	) as { title: string; cards: PackCard[] }
 	const manifest = JSON.parse(
 		await readFile(join(PACK_DIR, 'art.json'), 'utf8'),
-	) as { art: Record<string, ArtDirection> } & Partial<PackStyle>
+	) as { art: Record<string, ArtDirection> } & Partial<
+		Pick<PackStyle, 'universe' | 'palette' | 'look'>
+	>
 	const arts = manifest.art
 	const style: PackStyle = {
 		universe: manifest.universe ?? 'the source series',
 		palette: manifest.palette ?? 'cinematic, matching the style cards',
+		look: manifest.look ?? DEFAULT_LOOK,
+		styleRefs: styleRefsOf(PACK),
 	}
 	const credits: Record<string, { file: string }> = existsSync(
 		join(WORK, 'art', 'credits.json'),
@@ -171,10 +179,14 @@ async function main(): Promise<void> {
 
 	await rm(KIT, { recursive: true, force: true })
 	await mkdir(join(KIT, 'style'), { recursive: true })
-	for (const [i, number] of STYLE_REFS.entries()) {
+	for (const [i, number] of style.styleRefs.entries()) {
 		const src = join(STCC_DIR, 'img', `${number.replace('/', '-')}.jpg`)
 		if (existsSync(src))
 			await copyFile(src, join(KIT, 'style', `style-${i + 1}.jpg`))
+		else
+			console.warn(
+				`style reference ${number} is missing from work/stcc/img: run npm run fetch-stcc`,
+			)
 	}
 	if (existsSync(join(FACES, 'template-blank.jpg')))
 		await copyFile(
@@ -227,7 +239,7 @@ from your fetched STCC data, and the likeness stills belong to their owners.
 ## Recommended: art only, our frame
 
 1. Open a new ChatGPT image chat.
-2. Attach the four \`style/style-*.jpg\` printed cards once and say: "These are the
+2. Attach the ${style.styleRefs.length} \`style/style-*.jpg\` printed cards once and say: "These are the
    reference style for every image in this chat."
 3. For each card folder in \`cards/\`, attach its \`likeness.*\` and paste
    prompt **A** from its \`prompt.md\`.

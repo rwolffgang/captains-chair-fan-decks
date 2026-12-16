@@ -14,12 +14,12 @@
 //   build/<pack>/showcase/{hero,crew,social}.png
 
 import { execFileSync } from 'node:child_process'
-import { existsSync, rmSync } from 'node:fs'
+import { existsSync, readdirSync, rmSync } from 'node:fs'
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { localFontsCss } from './fonts'
-import { BUILD_DIR, PACK, PACK_DIR } from './paths'
+import { BUILD_DIR, PACK, PACK_DIR, WORK } from './paths'
 
 const ARGS = process.argv.slice(2)
 const PAINT = ARGS.includes('--background')
@@ -81,12 +81,27 @@ function rgba(hex: string, a: number): string {
 
 // ---------------------------------------------------------------- background
 
-function paintBackgrounds(sc: Showcase): void {
-	const prompt = `Use your image generation tool to create exactly one wide 16:9 cinematic painted background, with no people, no text and no logos: ${sc.background}. Painterly sci-fi card-game art style, a darker vignette at the edges and a calmer, darker lower half where cards will be laid over it.`
+function paintBackgrounds(sc: Showcase, look?: string): void {
+	// A pack with its own `look` (a cartoon deck) gets that style and the kit's
+	// style cards as references, instead of the printed cards' painted look.
+	const styleDir = join(WORK, 'prompt-kit', 'style')
+	const styles =
+		look !== undefined && existsSync(styleDir)
+			? readdirSync(styleDir)
+					.filter((f) => /^style-\d+\.jpg$/.test(f))
+					.sort()
+					.map((f) => join(styleDir, f))
+			: []
+	const style =
+		look === undefined
+			? 'Painterly sci-fi card-game art style'
+			: `Art style: ${look}${styles.length > 0 ? `. The attached images are printed cards whose look you must match (only their style: no people, text or card frames)` : ''}`
+	const prompt = `Use your image generation tool to create exactly one wide 16:9 cinematic background, with no people, no text and no logos: ${sc.background}. ${style}. A darker vignette at the edges and a calmer, darker lower half where cards will be laid over it.`
 	for (let i = 1; i <= VARIANTS; i++) {
 		const name = `background-${i}.png`
 		console.log(`== painting ${name}`)
 		try {
+			// the prompt goes in on stdin: `-i` takes several files and would swallow it
 			execFileSync(
 				CODEX,
 				[
@@ -96,9 +111,13 @@ function paintBackgrounds(sc: Showcase): void {
 					'workspace-write',
 					'-C',
 					BG_DIR,
-					`${prompt} Save it as the PNG file ${name} in the current directory. Do not do anything else.`,
+					...styles.flatMap((f) => ['-i', f]),
 				],
-				{ stdio: 'ignore', timeout: 15 * 60_000 },
+				{
+					input: `${prompt} Save it as the PNG file ${name} in the current directory. Do not do anything else.`,
+					stdio: ['pipe', 'ignore', 'ignore'],
+					timeout: 15 * 60_000,
+				},
 			)
 		} catch {
 			console.log('   codex failed')
@@ -311,13 +330,14 @@ function shoot(html: string, png: string, w: number, h: number): void {
 async function main(): Promise<void> {
 	const manifest = JSON.parse(
 		await readFile(join(PACK_DIR, 'art.json'), 'utf8'),
-	) as { showcase?: Showcase }
+	) as { showcase?: Showcase; look?: string }
 	const sc = manifest.showcase
 	if (sc === undefined)
 		throw new Error(`packs/${PACK}/art.json has no "showcase" block`)
 	await mkdir(OUT, { recursive: true })
 	if (PAINT) {
-		paintBackgrounds(sc)
+		await mkdir(BG_DIR, { recursive: true })
+		paintBackgrounds(sc, manifest.look)
 		return
 	}
 	if (CHROME === undefined)

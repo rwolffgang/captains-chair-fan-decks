@@ -11,7 +11,7 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { STCC_DIR } from './paths'
-import { STYLE_REFS } from './build-prompt-kit-refs'
+import { allStyleRefs } from './build-prompt-kit-refs'
 
 const RAW = 'https://raw.githubusercontent.com/periodic-agent/stcc-strategy/main/'
 
@@ -46,20 +46,22 @@ async function main(): Promise<void> {
 			icons++
 		}
 
-	// The printed cards the prompt kit attaches as style references.
+	// The printed cards the prompt kit attaches as style references (the
+	// default set and every pack's own `styleRefs`).
+	const refs = allStyleRefs()
 	let scans = 0
-	const boxes = new Set(STYLE_REFS.map((n) => `box${n[0]}`))
+	const boxes = new Set(refs.map((n) => `box${n[0]}`))
 	for (const box of boxes) {
 		const cards = (await (await get(`${box}.json`)).json()) as { card_number?: string; filename?: string }[]
 		for (const c of cards) {
 			const number = c.card_number?.replace(/[^\w/]/g, '')
-			if (!number || !c.filename || !STYLE_REFS.includes(number)) continue
+			if (!number || !c.filename || !refs.includes(number)) continue
 			const bytes = new Uint8Array(await (await get(`img/${box}/${c.filename}`)).arrayBuffer())
 			await save(join(STCC_DIR, 'img', `${number.replace('/', '-')}.jpg`), bytes)
 			scans++
 		}
 	}
-	console.log(`work/stcc: ${icons} icons, ${scans}/${STYLE_REFS.length} style cards`)
+	console.log(`work/stcc: ${icons} icons, ${scans}/${refs.length} style cards`)
 }
 
 main().catch((err: unknown) => {
