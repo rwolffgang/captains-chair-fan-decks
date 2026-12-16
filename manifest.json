@@ -1,8 +1,47 @@
 {
 	"repo": "rwolffgang/captains-chair-fan-decks",
 	"baseUrl": "https://rwolffgang.github.io/captains-chair-fan-decks/",
-	"updatedAt": "2026-12-08T23:26:55.669Z",
+	"updatedAt": "2026-12-16T23:58:04.186Z",
 	"packs": [
+		{
+			"pack": "academy",
+			"deck": "ACA",
+			"title": "Starfleet Academy (fan-made crew deck)",
+			"universe": "Starfleet Academy",
+			"crew": "Academy",
+			"captain": {
+				"id": "academy-academy-commandant",
+				"name": "Academy Commandant",
+				"slug": "commandant"
+			},
+			"subtitle": "The Academy Commandant",
+			"pitch": "A deck made for learning the game: one idea per card, a scripted opening hand, and a class of cadets who become a bridge crew by Graduation Day.",
+			"accent": "#ffc94a",
+			"accent2": "#e8463a",
+			"cards": 25,
+			"missions": 3,
+			"json": "academy.json",
+			"img": "img/academy/",
+			"boards": {
+				"basic": "img/guides/commandant/commandant-board-basic.jpg",
+				"advanced": "img/guides/commandant/commandant-board-advanced.jpg"
+			},
+			"showcase": {
+				"hero": "img/misc/academy-hero.jpg",
+				"crew": "img/misc/academy-crew.jpg",
+				"social": "img/misc/academy-social.jpg",
+				"background": "img/misc/academy-background.jpg"
+			},
+			"fan": [
+				"academy-academy-training-ship",
+				"academy-science-cadet",
+				"academy-diplomacy-cadet",
+				"academy-academy-commandant",
+				"academy-engineering-cadet",
+				"academy-security-cadet",
+				"academy-guest-lecturer"
+			]
+		},
 		{
 			"pack": "atlantis",
 			"deck": "SHP",

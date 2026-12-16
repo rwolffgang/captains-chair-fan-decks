@@ -1,0 +1,142 @@
+{
+	"$comment": "Card art for the Starfleet Academy learning deck (ACA). Every character is original, so every card is painted from its description (likeness: false) in a Lower Decks-inspired cartoon look.",
+	"universe": "Star Trek's Starfleet Academy, with original cadets and staff",
+	"palette": "bright and optimistic: sky blue, campus green, warm sandstone, sunny gold, with Starfleet red, gold and teal uniforms; lighthearted and warm, never gritty",
+	"look": "flat 2D TV-animation style, like a modern adult animated sitcom. Clean, even black outlines; flat cel colours with at most one hard-edged shadow tone, no painterly texture or airbrushing. Simple character design: big expressive eyes with heavy upper lids, small noses, slightly oversized heads, simple shapes. Broad, readable expressions and slightly theatrical poses. Simplified Starfleet cadet uniforms in flat red, gold or teal with a grey shoulder yoke and a small delta pin. Backgrounds are a softer, lighter, hazy version of the style, so the character pops. Ships keep the clean outlines with more shading and white speed streaks on a teal-and-black starfield. Starfleet warp nacelles are long smooth cylinders on pylons, parallel to the hull and pointing forward, each with a glowing red-orange Bussard collector dome at its front tip and a glowing blue warp-coil strip along its side; no rocket nozzles, exhaust flames or thruster glow at the back. Directives and Incidents are bold flat emblems or simple iconic scenes, like the printed Red Alert's four-point star",
+	"styleRefs": [
+		"3FRE24/25",
+		"3FRE14/25",
+		"3FRE02/25",
+		"3FRE25/25"
+	],
+	"art": {
+		"commandant": {
+			"subject": "the Commandant of Starfleet Academy (original character): a warm, confident woman in her fifties with short curly grey hair and brown skin, a formal red command uniform with a grey shoulder yoke and delta pin, hands behind her back and a proud small smile, on a sunny sandstone terrace above a bay with a big suspension bridge in the soft hazy background",
+			"likeness": false
+		},
+		"training-ship": {
+			"subject": "an Academy training starship (original design): a small, chunky, friendly Starfleet-style ship with a round saucer, a short secondary hull and two long smooth cylindrical warp nacelles on swept pylons, parallel to the hull and pointing forward, each with a glowing red-orange Bussard collector dome at its front tip and a glowing blue warp-coil strip along its side, no rocket nozzles or exhaust flames, white hull with bold red training stripes, seen in three-quarter view from the front and slightly above, cruising forward with white speed streaks on a teal-and-black starfield, the whole ship in frame with room around it",
+			"likeness": false
+		},
+		"supply-run": {
+			"subject": "a bold flat emblem for a supply run: a cartoon cargo crate stamped with a Starfleet delta, a glowing pink-violet dilithium crystal floating above it, radiating sunny gold rays on a sky-blue background",
+			"likeness": false
+		},
+		"recruitment-drive": {
+			"subject": "a bold flat emblem for a recruitment drive: a cheerful poster-style composition of a Starfleet delta inside a ring of small friendly silhouettes of many species (pointed ears, antennae, ridged foreheads), sunny gold and Starfleet red on a sky-blue background",
+			"likeness": false
+		},
+		"requisition": {
+			"subject": "a bold flat emblem for a requisition form: a tall stack of glowing padds in triplicate with a big green approval stamp hitting the top one, little motion lines, warm sandstone and teal colours",
+			"likeness": false
+		},
+		"simulator": {
+			"subject": "a training simulator malfunction: a holographic grid room whose yellow grid lines glitch and crack, a cartoon warning triangle flashing red, sparks and a broken orange flame-like hologram of a starship flickering in the middle, comic but alarming",
+			"likeness": false
+		},
+		"grounds": {
+			"subject": "the Starfleet Academy grounds: a sunlit campus on a bay, sandstone and glass buildings with curved roofs, green lawns and trees, small groups of cadets in red, gold and teal walking along paths, a big suspension bridge hazy in the background, sky blue with a few clouds; no foreground hero character",
+			"likeness": false
+		},
+		"command-cadet": {
+			"subject": "a young human command cadet (original character): a lanky young man with tousled black hair and light brown skin, a red cadet uniform with a grey shoulder yoke, a cocky grin and a thumbs-up, a shuttle bay with a parked shuttlecraft hazy behind him",
+			"likeness": false
+		},
+		"science-cadet": {
+			"subject": "a young Vulcan science cadet (original character): a young woman with a neat short black Vulcan bob, pointed ears and upswept eyebrows, a teal science cadet uniform, holding up a glowing tricorder and raising one eyebrow in calm fascination, a bright academy laboratory with plants and consoles hazy behind her",
+			"likeness": false
+		},
+		"diplomacy-cadet": {
+			"subject": "a young Andorian diplomacy cadet (original character): a young man with blue skin, white hair and two expressive antennae, a gold cadet uniform, a polite diplomatic smile with clenched fists held stiffly at his sides showing barely restrained temper, a formal academy debate hall with banners of many worlds hazy behind him",
+			"likeness": false
+		},
+		"engineering-cadet": {
+			"subject": "a young Tellarite engineering cadet (original character): stocky, with a pig-like snout, a ridged brow and a short beard, a gold cadet uniform with rolled-up sleeves, holding a glowing hyperspanner and pointing at something off-frame while arguing with total confidence, an engineering lab with an open console panel hazy behind",
+			"likeness": false
+		},
+		"shuttle": {
+			"subject": "a small dented Starfleet training shuttlecraft (original design): boxy and rounded, white with red training stripes, a few patched dents and a cartoon bandage-like hull patch, two small glowing orange engine pods, flying low over a green training field with hazy hills under a blue sky",
+			"likeness": false
+		},
+		"instructor": {
+			"subject": "a veteran human Academy instructor (original character): a broad-shouldered older man with a bald head, a thick grey moustache and dark skin, a gold uniform with a grey shoulder yoke, arms crossed and one eyebrow raised in a knowing, unimpressed look, a classroom with a big display screen hazy behind him",
+			"likeness": false
+		},
+		"survey-vessel": {
+			"subject": "a small Starfleet survey vessel (original design): a slim ship with a sensor dish on the front of a short hull and one wide nacelle ring glowing orange, scanning a colourful swirling nebula with a cone of teal sensor light, on a teal-and-black starfield",
+			"likeness": false
+		},
+		"training-range": {
+			"subject": "an outdoor Academy training range: rocky desert hills under a stormy purple-and-gold sky, a little obstacle course of flags and boulders, a small referee drone with a stopwatch display hovering over it; no foreground hero character",
+			"likeness": false
+		},
+		"exams": {
+			"subject": "a bold flat emblem for final exams: a huge padd showing a big red question mark, a countdown clock above it and little sweat drops flying off, on a warm sandstone background with sharp Starfleet-red accents",
+			"likeness": false
+		},
+		"flag-officer": {
+			"subject": "a visiting Starfleet flag officer (original character): a distinguished woman in her sixties with silver hair in a neat bun and pale skin, a formal dress uniform with gold rank pips, offering a firm handshake towards the viewer with a kind but serious smile, an academy auditorium stage hazy behind her",
+			"likeness": false
+		},
+		"valedictorian": {
+			"subject": "the class valedictorian (original character): a young human woman with long braided dark hair and dark brown skin, a red cadet uniform with a gold honours sash, holding a diploma padd and smiling graciously while waving, a graduation stage with streamers hazy behind",
+			"likeness": false
+		},
+		"security-cadet": {
+			"subject": "a young human security cadet (original character): a muscular young woman with a short red undercut and freckles, a gold cadet uniform, a flag in one hand and a training phaser in the other, a triumphant shout, a misty forest training field with a capture-the-flag arena hazy behind",
+			"likeness": false
+		},
+		"starship": {
+			"subject": "a sleek Starfleet explorer starship (original design): a big elegant oval saucer joined by a neck to a slim secondary hull, and two very long smooth cylindrical warp nacelles on swept pylons, parallel to the hull and pointing forward, each with a glowing red-orange Bussard collector dome at its front tip and a glowing blue warp-coil strip along its side, no rocket nozzles or exhaust flames, white hull with subtle blue-grey panels and rows of lit windows, cruising majestically past a ringed gas giant with white speed streaks on a teal-and-black starfield, seen in three-quarter view from the front, the whole ship in frame with room around it",
+			"likeness": false,
+			"notes": "the whole ship is fairly small and high in the frame: it sits between about 15 % and 42 % of the image height, with clear starfield on both sides of the nacelles and everything below 45 % only starfield"
+		},
+		"archives": {
+			"subject": "the Academy archives: a tall circular library hall with curving shelves of glowing data cards and old paper books, floating holographic index panels in teal, warm sunlight through a skylight, a single tiny cadet on a ladder in the distance; no foreground hero character",
+			"likeness": false
+		},
+		"headquarters": {
+			"subject": "Starfleet Fleet Headquarters: a grand sandstone-and-glass tower complex with a big Starfleet delta on its facade, a plaza with a fountain, flags and small figures, seen across a green quad on a bright day with the bay hazy beyond; no foreground hero character",
+			"likeness": false
+		},
+		"lecturer": {
+			"subject": "a Vulcan guest lecturer: a man in his forties with short greying receding hair in a neat Vulcan cut, pointed ears and upswept eyebrows, blue-grey eyes, clean-shaven, and a warm closed-mouth smile, a flowing robe in deep teal and sandstone with a small Vulcan pendant, one hand raised mid-lecture, a packed lecture hall of tiny attentive cadets hazy behind him",
+			"likeness": false,
+			"notes": "a cartoon caricature of a real person, who agreed to appear on this public card; painted from his photo (work/academy/likeness/lecturer.jpg, never committed) with the first painting as the base"
+		},
+		"commendation": {
+			"subject": "a Starfleet commendation medal: a shining gold star medal with a Starfleet delta, hanging from a red-and-gold ribbon, presented in an open velvet box, sparkles and gold rays around it on a sky-blue background",
+			"likeness": false
+		},
+		"honor-student": {
+			"subject": "an honor student (original character): a young human man with round glasses, curly auburn hair and pale freckled skin, a teal cadet uniform, eagerly raising his hand high in a lecture hall, the rows of other cadets hazy behind him",
+			"likeness": false
+		}
+	},
+	"showcase": {
+		"eyebrow": "Starfleet Academy",
+		"title": "Academy",
+		"subtitle": "The Academy Commandant",
+		"pitch": "A deck made for learning the game: one idea per card, a scripted opening hand, and a class of cadets who become a bridge crew by Graduation Day.",
+		"fan": [
+			"02",
+			"09",
+			"10",
+			"01",
+			"11",
+			"19",
+			"23"
+		],
+		"accent": "#ffc94a",
+		"accent2": "#e8463a",
+		"shade": "4,16,34",
+		"stat": "56.3% vs. the box decks",
+		"background": "the Starfleet Academy campus on a sunny bay at golden hour: sandstone and glass buildings with curved roofs, green lawns and trees, a big red suspension bridge across the bay, a small white-and-red training starship flying high in a sky-blue sky with soft clouds"
+	},
+	"boards": {
+		"position": {
+			"basic": "50% 70%",
+			"advanced": "50% 50%"
+		}
+	}
+}

@@ -11,6 +11,7 @@ graphics, the crew boards, a showcase site and the scripts that make them.
 | SHP  | Atlantis (_Stargate Atlantis_)       | Lt. Col. John Sheppard | 25    |
 | SHE  | Babylon 5 (_Babylon 5_)              | Captain John Sheridan  | 25    |
 | ADA  | Galactica (_Battlestar Galactica_)   | Commander William Adama | 25   |
+| ACA  | Academy (_Star Trek_, a learning deck) | Academy Commandant    | 25    |
 
 ## A note on balance
 
@@ -27,7 +28,8 @@ still feel too strong or too weak at your table. Feedback is welcome in the
 The artwork on these cards, the crew boards and the showcase images was
 **generated with AI** (ChatGPT's image generation), guided by stills from the
 series. The portraits are AI interpretations of the characters, not
-photographs or official art, and may contain inaccuracies. The card layout,
+photographs or official art, and may contain inaccuracies. The Academy deck's
+cast is original, drawn in a cartoon style from written descriptions. The card layout,
 rules text and deck designs are our own work.
 
 ## The card graphics as a CDN
