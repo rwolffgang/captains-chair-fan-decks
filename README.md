@@ -29,7 +29,8 @@ The artwork on these cards, the crew boards and the showcase images was
 **generated with AI** (ChatGPT's image generation), guided by stills from the
 series. The portraits are AI interpretations of the characters, not
 photographs or official art, and may contain inaccuracies. The Academy deck's
-cast is original, drawn in a cartoon style from written descriptions. The card layout,
+cast is original, drawn in a cartoon style from written descriptions; one
+portrait is a caricature of a real person, used with his permission. The card layout,
 rules text and deck designs are our own work.
 
 ## The card graphics as a CDN
