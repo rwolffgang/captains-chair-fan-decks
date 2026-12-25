@@ -22,6 +22,7 @@ const BAR = {
 	captain: '#f6f7fc',
 	directive: '#64603b',
 	mission: '#000000',
+	status: '#3a4152',
 }
 /** Suit chips in the text (Captain and Directive have their own colour). */
 const CHIP = { ...BAR, captain: '#64603b', directive: '#8b8c8f' }
@@ -62,6 +63,8 @@ const RES = {
 	dilithium: 'token/dilithium.svg',
 	latinum: 'token/latinum.svg',
 	glory: 'token/glory-token.svg',
+	drone: 'token/borg-drone.svg',
+	collective: 'token/borg-collective.svg',
 }
 
 const icon = (src, cls) =>
@@ -121,6 +124,8 @@ const specGlyph = (spec) => {
 const reqTag = (spec, n) => {
 	const g = GLYPH[spec]
 	const w = 104 + 40 * String(n).length
+	if (spec === 'collective')
+		return `<svg class="req" viewBox="0 0 ${w} 68"><rect y="8" width="${w}" height="52" fill="#000"/><circle cx="38" cy="34" r="33" fill="#000"/><image href="${ICONS}/${RES.collective}" x="12" y="8" width="52" height="52"/><text x="${76 + (w - 86) / 2}" y="47.5" text-anchor="middle">${n}</text></svg>`
 	const mark = g
 		? `<svg x="14" y="10" width="48" height="48" viewBox="${viewBox(g.box)}"><g fill="${SPEC_COLOR[spec].edge}">${g.bg.replace(/fill="[^"]*"/g, '')}</g>${g.fg}</svg>`
 		: ''
@@ -147,6 +152,8 @@ function token(raw) {
 			: icon(`focus/${SPEC[m[1]]}.svg`)
 	m = /^(res|inf|mil)(\d+)$/.exec(name)
 	if (m) return reqTag(SPEC[m[1]], m[2])
+	m = /^col(\d+)$/.exec(name)
+	if (m) return reqTag('collective', m[1])
 	const group = traitGroup(name)
 	return `<span class="chip${group === 'variable' ? ' dark' : ''}" style="background:${TRAIT_COLOR[group]}">${icon(`traitChip/${traitFile(name)}.png`, '')}${esc(name)}</span>`
 }

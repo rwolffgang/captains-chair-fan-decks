@@ -34,6 +34,9 @@ import { iconSources, loadTemplate } from './template'
 import { BUILD_DIR, IMAGE_MAP as MAP, PACK, PACK_DIR, ROOT, STCC_DIR, WORK as WORK_DIR } from './paths'
 
 const FORCE = process.argv.includes('--force')
+/** `--missions`: draw the missions too, as cards for an overview (they are
+ *  printed on the crew board, so the published deck has no face for them). */
+const MISSIONS = process.argv.includes('--missions')
 /** `--only=01,05`: the card numbers within the pack to render; all without it. */
 const ONLY = process.argv
 	.find((a) => a.startsWith('--only='))
@@ -73,6 +76,8 @@ interface PackCard {
 	other_traits?: string[]
 	icons?: { type: string; specialty: string }[]
 	away_team?: string
+	/** its Away Teams are drones: the badge shows that token */
+	drones?: boolean
 	text: Record<string, string>
 	flavor?: string
 	art?: string
@@ -289,6 +294,7 @@ const SPEC: Record<string, string> = {
 	Influence: 'influence',
 	Military: 'military',
 	Any: 'any',
+	Best: 'any',
 }
 
 function screenshot(html: string, png: string, attempt = 0): void {
@@ -423,7 +429,7 @@ async function main(): Promise<void> {
 		).filter(([key]) => ONLY !== undefined || key.includes('/BOARD-')),
 	)
 	for (const card of pack.cards) {
-		if (card.suit === 'Mission') continue
+		if (card.suit === 'Mission' && !MISSIONS) continue
 		if (ONLY && !ONLY.includes(Number(/(\d+)\//.exec(card.card_number)?.[1])))
 			continue
 		let art: string | null = null
@@ -471,6 +477,7 @@ async function main(): Promise<void> {
 			position: card.position_indicator ?? '',
 			vp: typeof card.glory === 'number' ? card.glory : 0,
 			awayTeams: card.away_team,
+			drones: card.drones,
 			traits,
 			skills: (card.icons ?? [])
 				.filter((i) => i.type === 'Skill')

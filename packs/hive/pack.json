@@ -1,0 +1,869 @@
+{
+	"pack": "hive",
+	"deck": "BQN",
+	"title": "The Hive (fan-made crew deck)",
+	"cards": [
+		{
+			"id": "hive-queen-of-the-hive",
+			"name": "Queen of the Hive",
+			"suit": "Captain",
+			"source": "The Hive",
+			"game_box": "The Hive (fan-made)",
+			"card_number": "1BQN01/32",
+			"glory": null,
+			"position_indicator": "Captain",
+			"species_traits": [
+				"Borg",
+				"Synthetic"
+			],
+			"regular_traits": [],
+			"other_traits": [],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "",
+				"table": "Passive: You have 1 [[action]] each turn instead of 3. Activation: With 2 or fewer [[drone]] here, draw a card from your Discard pile. [[drone]][[drone]][[drone]] Activation: Gain a [[starfleet]] card.",
+				"goal": "Endgame: Score [[1vp]] for every 2 different species you have assimilated.",
+				"reward": ""
+			},
+			"away_team": "4+",
+			"drones": true,
+			"flavor": "One mind speaks. The rest is hands."
+		},
+		{
+			"id": "hive-sleeping-drones",
+			"name": "Sleeping Drones",
+			"suit": "Status",
+			"source": "The Hive",
+			"game_box": "The Hive (fan-made)",
+			"card_number": "1BQN02/32",
+			"glory": null,
+			"position_indicator": "Status",
+			"species_traits": [],
+			"regular_traits": [],
+			"other_traits": [],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "",
+				"table": "A [[drone]] here is expended: it can't be used until you regenerate it, back to your Captain. Cleanup: Regenerate every [[drone]] from here. Take an [[incident]] for every 6 regenerated this way. Cleanup: You may return a [[drone]] to the supply to return an [[incident]] from your hand or Discard pile. Passive [[col18]]: When an effect of your cards sends or removes an [[away team]], it sends or removes a [[drone]] instead, under the same restrictions.",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Row upon row, all of them waiting."
+		},
+		{
+			"id": "hive-the-spokesman",
+			"name": "The Spokesman",
+			"suit": "Person",
+			"source": "The Hive",
+			"game_box": "The Hive (fan-made)",
+			"card_number": "1BQN03/32",
+			"glory": 3,
+			"position_indicator": "Development",
+			"species_traits": [
+				"Borg",
+				"Human"
+			],
+			"regular_traits": [],
+			"other_traits": [],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Military"
+				}
+			],
+			"text": {
+				"cost": "[[dilithium]] x2, and have 3 [[ally]] assimilated",
+				"hand": "[[action]] Play: Gain a [[person]]. Gain a [[person]]. Assimilate one of them.",
+				"table": "This card can't be promoted. Special: When you enlist this card, gain 1 [[collective]] and a [[drone]] from the supply.",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "The face you knew, with somebody else's words."
+		},
+		{
+			"id": "hive-the-tempted-machine",
+			"name": "The Tempted Machine",
+			"suit": "Person",
+			"source": "The Hive",
+			"game_box": "The Hive (fan-made)",
+			"card_number": "1BQN04/32",
+			"glory": 1,
+			"position_indicator": "Development",
+			"species_traits": [
+				"Borg",
+				"Android"
+			],
+			"regular_traits": [],
+			"other_traits": [],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Research"
+				}
+			],
+			"text": {
+				"cost": "[[dilithium]] x3",
+				"hand": "[[action]] Play: Gain 1 [[collective]]. Find a non-[[borg]] card in your deck or Discard pile and assimilate it.",
+				"table": "[[drone]] Activation: Assimilate a card from your hand to draw a card.",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "A patch of living skin, and a very good offer."
+		},
+		{
+			"id": "hive-the-young-transmitter",
+			"name": "The Young Transmitter",
+			"suit": "Person",
+			"source": "The Hive",
+			"game_box": "The Hive (fan-made)",
+			"card_number": "1BQN05/32",
+			"glory": 1,
+			"position_indicator": "Development",
+			"species_traits": [
+				"Borg",
+				"Human"
+			],
+			"regular_traits": [],
+			"other_traits": [],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Influence"
+				}
+			],
+			"text": {
+				"cost": "[[dilithium]] x2",
+				"hand": "[[drone]][[drone]] Play: Gain a [[person]] or [[ally]]. You may beam it to a [[ship]].",
+				"table": "[[drone]] Activation: Gain 1 [[collective]] for each [[sync]] card you have in play.",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "He heard them long before they came."
+		},
+		{
+			"id": "hive-six-sided-ship-1",
+			"name": "Six-Sided Ship (1)",
+			"suit": "Ship",
+			"source": "The Hive",
+			"game_box": "The Hive (fan-made)",
+			"card_number": "1BQN06/32",
+			"glory": null,
+			"position_indicator": "Reserve",
+			"species_traits": [
+				"Borg"
+			],
+			"regular_traits": [],
+			"other_traits": [
+				"Cube"
+			],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Military"
+				}
+			],
+			"text": {
+				"cost": "",
+				"hand": "[[drone]][[drone]] Play: Deploy this ship.",
+				"table": "Activation: With 3 or more cards beamed here, warp this ship to any [[location]], also one your opponent controls. Activation: Beam up to 2 cards here from your hand or Discard pile.",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "No bow, no bridge, no hurry."
+		},
+		{
+			"id": "hive-six-sided-ship-2",
+			"name": "Six-Sided Ship (2)",
+			"suit": "Ship",
+			"source": "The Hive",
+			"game_box": "The Hive (fan-made)",
+			"card_number": "1BQN07/32",
+			"glory": null,
+			"position_indicator": "Available",
+			"species_traits": [
+				"Borg"
+			],
+			"regular_traits": [],
+			"other_traits": [
+				"Cube"
+			],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Military"
+				}
+			],
+			"text": {
+				"cost": "",
+				"hand": "[[drone]][[drone]] Play: Deploy this ship.",
+				"table": "Activation: With 3 or more cards beamed here, warp this ship to any [[location]], also one your opponent controls. Activation: Beam up to 2 cards here from your hand or Discard pile.",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "It does not turn to face you. It has no face."
+		},
+		{
+			"id": "hive-six-sided-ship-3",
+			"name": "Six-Sided Ship (3)",
+			"suit": "Ship",
+			"source": "The Hive",
+			"game_box": "The Hive (fan-made)",
+			"card_number": "1BQN08/32",
+			"glory": null,
+			"position_indicator": "Available",
+			"species_traits": [
+				"Borg"
+			],
+			"regular_traits": [],
+			"other_traits": [
+				"Cube"
+			],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Military"
+				}
+			],
+			"text": {
+				"cost": "",
+				"hand": "[[drone]][[drone]] Play: Deploy this ship.",
+				"table": "Activation: With 3 or more cards beamed here, warp this ship to any [[location]], also one your opponent controls. Activation: Beam up to 2 cards here from your hand or Discard pile.",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Every side is the front."
+		},
+		{
+			"id": "hive-scout-globe",
+			"name": "Scout Globe",
+			"suit": "Ship",
+			"source": "The Hive",
+			"game_box": "The Hive (fan-made)",
+			"card_number": "1BQN09/32",
+			"glory": null,
+			"position_indicator": "Deployed",
+			"species_traits": [
+				"Borg"
+			],
+			"regular_traits": [],
+			"other_traits": [],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "[[drone]] Play: Deploy this ship. You may send a [[drone]] to a [[location]].",
+				"table": "Activation: Spend 1 [[dilithium]] to warp this ship to a [[location]]. Activation: Beam a card here.",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "It rolls ahead and reports back."
+		},
+		{
+			"id": "hive-queen-s-own-vessel",
+			"name": "Queen's Own Vessel",
+			"suit": "Ship",
+			"source": "The Hive",
+			"game_box": "The Hive (fan-made)",
+			"card_number": "1BQN10/32",
+			"glory": 2,
+			"position_indicator": "Development",
+			"species_traits": [
+				"Borg"
+			],
+			"regular_traits": [],
+			"other_traits": [],
+			"icons": [],
+			"text": {
+				"cost": "[[dilithium]] x4",
+				"hand": "[[drone]][[drone]] Play: Deploy this ship. You may refresh a [[ship]].",
+				"table": "Resupply: Gain 1 [[glory]] for each [[location]] you have secured, your opponent's included. Activation: Warp this ship to any [[location]], also one your opponent controls. [[action]] Activation [[col8]]: If this ship is at a controlled [[location]], spend 1 [[dilithium]] to return an [[incident]] from your hand or Discard pile.",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Smaller than the others. Follow it anyway."
+		},
+		{
+			"id": "hive-tending-vessel",
+			"name": "Tending Vessel",
+			"suit": "Ship",
+			"source": "The Hive",
+			"game_box": "The Hive (fan-made)",
+			"card_number": "1BQN11/32",
+			"glory": 1,
+			"position_indicator": "Reserve",
+			"species_traits": [
+				"Borg"
+			],
+			"regular_traits": [
+				"Engineer"
+			],
+			"other_traits": [],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "[[drone]][[drone]] Play: Deploy this ship. Regenerate a [[drone]].",
+				"table": "Activation: Spend 1 [[dilithium]] to regenerate a [[drone]]. Activation: Spend 1 [[dilithium]] to warp this ship to a [[location]].",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Damage is a kind of appetite."
+		},
+		{
+			"id": "hive-wake-up-hub",
+			"name": "Wake-Up Hub",
+			"suit": "Cargo",
+			"source": "The Hive",
+			"game_box": "The Hive (fan-made)",
+			"card_number": "1BQN12/32",
+			"glory": 2,
+			"position_indicator": "Development",
+			"species_traits": [
+				"Borg"
+			],
+			"regular_traits": [
+				"Engineer"
+			],
+			"other_traits": [
+				"Ongoing"
+			],
+			"icons": [],
+			"text": {
+				"cost": "[[dilithium]] x3",
+				"hand": "[[action]] Play: Regenerate a [[drone]]. Deploy this card.",
+				"table": "Resupply: You may spend 1 [[dilithium]] to warp a [[cube]]. Cleanup [[col7]]: Regenerate 2 [[drone]]. (Do this before Sleeping Drones, so that fewer regenerate there.) [[drone]][[drone]] Activation: You may draw an [[irrelevant]] card from your Assimilated pile. You may free play an [[incident]]. If you do, gain 1 [[dilithium]].",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "The hum changes pitch, and eyes open."
+		},
+		{
+			"id": "hive-stripped-hull-plates",
+			"name": "Stripped Hull Plates",
+			"suit": "Cargo",
+			"source": "The Hive",
+			"game_box": "The Hive (fan-made)",
+			"card_number": "1BQN13/32",
+			"glory": null,
+			"position_indicator": "Available",
+			"species_traits": [
+				"Borg"
+			],
+			"regular_traits": [
+				"Engineer"
+			],
+			"other_traits": [],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "[[drone]] Play: Gain 2 [[dilithium]]. [[action]] Play: Gain 3 [[dilithium]] and regenerate a [[drone]].",
+				"table": "",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Somebody's ship, until this morning."
+		},
+		{
+			"id": "hive-conduit-mouth",
+			"name": "Conduit Mouth",
+			"suit": "Cargo",
+			"source": "The Hive",
+			"game_box": "The Hive (fan-made)",
+			"card_number": "1BQN14/32",
+			"glory": null,
+			"position_indicator": "Reserve",
+			"species_traits": [
+				"Borg"
+			],
+			"regular_traits": [],
+			"other_traits": [
+				"Ongoing"
+			],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "[[drone]] Play: Deploy this card. You may warp a [[ship]].",
+				"table": "Activation: Spend 1 [[dilithium]] to warp a [[ship]].",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Green light, and then they are here."
+		},
+		{
+			"id": "hive-injection-tubules",
+			"name": "Injection Tubules",
+			"suit": "Cargo",
+			"source": "The Hive",
+			"game_box": "The Hive (fan-made)",
+			"card_number": "1BQN15/32",
+			"glory": null,
+			"position_indicator": "Reserve",
+			"species_traits": [
+				"Borg"
+			],
+			"regular_traits": [
+				"Doctor"
+			],
+			"other_traits": [],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "[[drone]][[drone]] Play: Draw 2 cards. [[action]] Play: Gain a [[drone]] from the supply. Draw a card.",
+				"table": "",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "It only hurts while you are still you."
+		},
+		{
+			"id": "hive-species-of-no-interest",
+			"name": "Species of No Interest",
+			"suit": "Ally",
+			"source": "The Hive",
+			"game_box": "The Hive (fan-made)",
+			"card_number": "1BQN16/32",
+			"glory": null,
+			"position_indicator": "Discard",
+			"species_traits": [
+				"Alien"
+			],
+			"regular_traits": [],
+			"other_traits": [
+				"Irrelevant"
+			],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "[[drone]] Play: Gain 2 [[dilithium]]. You may assimilate this card to gain a [[drone]] from the supply.",
+				"table": "",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Assessed, catalogued, and flown past."
+		},
+		{
+			"id": "hive-outmatched-colony",
+			"name": "Outmatched Colony",
+			"suit": "Ally",
+			"source": "The Hive",
+			"game_box": "The Hive (fan-made)",
+			"card_number": "1BQN17/32",
+			"glory": null,
+			"position_indicator": "Available",
+			"species_traits": [
+				"Alien"
+			],
+			"regular_traits": [],
+			"other_traits": [
+				"Irrelevant"
+			],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "[[drone]] Play: Gain 1 [[collective]]. You may assimilate this card to gain a [[drone]] from the supply.",
+				"table": "",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "They voted to fight. It took an afternoon."
+		},
+		{
+			"id": "hive-stray-traders",
+			"name": "Stray Traders",
+			"suit": "Ally",
+			"source": "The Hive",
+			"game_box": "The Hive (fan-made)",
+			"card_number": "1BQN18/32",
+			"glory": null,
+			"position_indicator": "Reserve",
+			"species_traits": [
+				"Alien"
+			],
+			"regular_traits": [
+				"Business"
+			],
+			"other_traits": [
+				"Irrelevant"
+			],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "[[drone]][[drone]] Play: Gain a [[person]], [[cargo]] or [[ally]]. You may assimilate this card to gain a [[drone]] from the supply.",
+				"table": "",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Wrong corridor, wrong day."
+		},
+		{
+			"id": "hive-nothing-is-wasted",
+			"name": "Nothing Is Wasted",
+			"suit": "Directive",
+			"source": "The Hive",
+			"game_box": "The Hive (fan-made)",
+			"card_number": "1BQN19/32",
+			"glory": null,
+			"position_indicator": "Available",
+			"species_traits": [
+				"Borg"
+			],
+			"regular_traits": [],
+			"other_traits": [
+				"Ongoing",
+				"Sync"
+			],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "Play: Beam a non-[[borg]] card to a [[ship]], regenerate 2 [[drone]] and deploy this card. [[action]] Play: Assimilate a card beamed to your [[ship]] and gain 1 [[collective]].",
+				"table": "Resupply: You may assimilate a card beamed to your [[ship]]. Gain 1 [[collective]]. Dismiss this card.",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Not even the parts you would throw away."
+		},
+		{
+			"id": "hive-there-is-no-escape",
+			"name": "There Is No Escape",
+			"suit": "Directive",
+			"source": "The Hive",
+			"game_box": "The Hive (fan-made)",
+			"card_number": "1BQN20/32",
+			"glory": null,
+			"position_indicator": "Development",
+			"species_traits": [
+				"Borg"
+			],
+			"regular_traits": [],
+			"other_traits": [
+				"Ongoing",
+				"Sync"
+			],
+			"icons": [
+				{
+					"type": "Focus",
+					"specialty": "Best"
+				}
+			],
+			"text": {
+				"cost": "Return 2 [[drone]] to the supply",
+				"hand": "Play: Send a [[drone]] to a neutral [[location]]. [[drone]][[drone]] Play: Deploy this card and gain 1 [[collective]].",
+				"table": "Resupply: If you have 2 neutral [[location]] secured, you may expend 3 [[drone]] to look at the top 2 [[encounter]] cards and take one; the other goes to the bottom of the deck. If you do, dismiss this card. [[drone]] Activation: Gain 2 [[action]].",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Run, if it helps you to feel something."
+		},
+		{
+			"id": "hive-put-to-better-use",
+			"name": "Put to Better Use",
+			"suit": "Directive",
+			"source": "The Hive",
+			"game_box": "The Hive (fan-made)",
+			"card_number": "1BQN21/32",
+			"glory": null,
+			"position_indicator": "Available",
+			"species_traits": [
+				"Borg"
+			],
+			"regular_traits": [],
+			"other_traits": [
+				"Ongoing",
+				"Sync"
+			],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "[[drone]][[drone]] Play: Gain 1 [[collective]]. Choose [[research]], [[influence]] or [[military]]: gain 1 [[collective]] for each such Skill icon you have in play, beamed cards excluded. You may deploy this card.",
+				"table": "Resupply: Beam up to 2 [[person]] or [[ally]] cards from your hand or Discard pile to a [[ship]]. Dismiss this card. [[drone]] Activation: Promote a [[person]] from your Staging Area.",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Whatever you were good at, you will do for us."
+		},
+		{
+			"id": "hive-your-world-is-ours",
+			"name": "Your World Is Ours",
+			"suit": "Directive",
+			"source": "The Hive",
+			"game_box": "The Hive (fan-made)",
+			"card_number": "1BQN22/32",
+			"glory": null,
+			"position_indicator": "Development",
+			"species_traits": [
+				"Borg"
+			],
+			"regular_traits": [],
+			"other_traits": [
+				"Ongoing",
+				"Sync"
+			],
+			"icons": [],
+			"text": {
+				"cost": "[[dilithium]] x3",
+				"hand": "[[drone]] Play: Deploy this card and exhaust it.",
+				"table": "[[drone]][[drone]][[drone]] Activation: Choose a [[location]] your opponent controls and you have secured. Dismiss the cards beamed to it, then assimilate it. Gain 4 [[dilithium]], 3 [[collective]] and 2 [[glory]]. Your opponent takes control of the Remade Planet that was set aside. Destroy this card. This is not an attack.",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Nobody asked you to leave. Nobody will."
+		},
+		{
+			"id": "hive-stripped-for-parts",
+			"name": "Stripped for Parts",
+			"suit": "Directive",
+			"source": "The Hive",
+			"game_box": "The Hive (fan-made)",
+			"card_number": "1BQN23/32",
+			"glory": null,
+			"position_indicator": "Available",
+			"species_traits": [
+				"Borg"
+			],
+			"regular_traits": [],
+			"other_traits": [],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "[[drone]][[drone]] Play: Assimilate a card from your hand. [[action]] Play: Return an [[incident]] from your hand or Discard pile. Regenerate 2 [[drone]].",
+				"table": "",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Take it down to the bolts, then keep the bolts."
+		},
+		{
+			"id": "hive-take-what-is-useful",
+			"name": "Take What Is Useful",
+			"suit": "Directive",
+			"source": "The Hive",
+			"game_box": "The Hive (fan-made)",
+			"card_number": "1BQN24/32",
+			"glory": null,
+			"position_indicator": "Available",
+			"species_traits": [
+				"Borg"
+			],
+			"regular_traits": [],
+			"other_traits": [],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "[[drone]][[drone]] Play: Gain a [[cargo]], [[ship]] or [[ally]]. [[action]] Play: Gain a [[person]] or [[ally]].",
+				"table": "",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "The rest can go on being whatever it was."
+		},
+		{
+			"id": "hive-spread-the-swarm",
+			"name": "Spread the Swarm",
+			"suit": "Directive",
+			"source": "The Hive",
+			"game_box": "The Hive (fan-made)",
+			"card_number": "1BQN25/32",
+			"glory": null,
+			"position_indicator": "Available",
+			"species_traits": [
+				"Borg"
+			],
+			"regular_traits": [],
+			"other_traits": [],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "[[action]] Play: Send a [[drone]] to any [[location]], also one your opponent controls. Then do it again. You may warp a [[ship]]. [[drone]] Play: Warp a [[ship]].",
+				"table": "",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Two in the doorway. The rest in the walls."
+		},
+		{
+			"id": "hive-order-out-of-many",
+			"name": "Order Out of Many",
+			"suit": "Directive",
+			"source": "The Hive",
+			"game_box": "The Hive (fan-made)",
+			"card_number": "1BQN26/32",
+			"glory": null,
+			"position_indicator": "Reserve",
+			"species_traits": [
+				"Borg"
+			],
+			"regular_traits": [],
+			"other_traits": [],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "[[drone]][[drone]] Play: Assimilate up to 2 cards from your hand or Discard pile. [[action]] Play: Assimilate a [[location]] you control to gain 2 [[collective]].",
+				"table": "",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Every voice kept. No voice heard."
+		},
+		{
+			"id": "hive-hive-nexus",
+			"name": "Hive Nexus",
+			"suit": "Location",
+			"source": "The Hive",
+			"game_box": "The Hive (fan-made)",
+			"card_number": "1BQN27/32",
+			"glory": null,
+			"position_indicator": "Controlled Location",
+			"species_traits": [
+				"Borg"
+			],
+			"regular_traits": [],
+			"other_traits": [],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "",
+				"table": "Resupply: Gain 1 [[dilithium]]. [[drone]][[drone]] Activation: Draw a card.",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Six corridors in, and six more after that."
+		},
+		{
+			"id": "hive-occupied-world",
+			"name": "Occupied World",
+			"suit": "Location",
+			"source": "The Hive",
+			"game_box": "The Hive (fan-made)",
+			"card_number": "1BQN28/32",
+			"glory": 1,
+			"position_indicator": "Development",
+			"species_traits": [
+				"Borg"
+			],
+			"regular_traits": [],
+			"other_traits": [
+				"Attack"
+			],
+			"icons": [],
+			"text": {
+				"cost": "[[dilithium]] x2",
+				"hand": "[[action]] Play: Take control of this.",
+				"table": "Control: Gain a [[drone]] from the supply. [[drone]] Attack Activation: Exhaust a [[location]] your opponent controls where you have a [[drone]] or [[ship]].",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "The lights are on. Nobody lives here."
+		},
+		{
+			"id": "hive-remade-planet",
+			"name": "Remade Planet",
+			"suit": "Location",
+			"source": "The Hive",
+			"game_box": "The Hive (fan-made)",
+			"card_number": "1BQN29/32",
+			"glory": -2,
+			"position_indicator": "Rewards",
+			"species_traits": [
+				"Borg"
+			],
+			"regular_traits": [
+				"Surprise"
+			],
+			"other_traits": [],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "",
+				"table": "Control: Take an [[incident]]. You may enlist Sand in the Gears for free. Draw 3 cards. Resupply: You may log a card beamed here to gain an [[action]]. Activation: Spend 1 [[dilithium]] to find a [[doctor]], [[security]] or [[time travel]] card in your deck or Discard pile and beam it here. Other cards can't beam cards here.",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Home, with the corners squared off."
+		},
+		{
+			"id": "hive-a-voice-breaks-away",
+			"name": "A Voice Breaks Away",
+			"suit": "Incident",
+			"source": "The Hive",
+			"game_box": "The Hive (fan-made)",
+			"card_number": "1BQN30/32",
+			"glory": -2,
+			"position_indicator": "Available",
+			"species_traits": [],
+			"regular_traits": [],
+			"other_traits": [],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "[[action]] Play: Return a [[drone]] to the supply OR spend 2 [[dilithium]] to return this card.",
+				"table": "",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Somewhere in the choir, one drone said \"I\"."
+		},
+		{
+			"id": "hive-drive-them-back",
+			"name": "Drive Them Back",
+			"suit": "Directive",
+			"source": "The Hive",
+			"game_box": "The Hive (fan-made)",
+			"card_number": "1BQN31/32",
+			"glory": null,
+			"position_indicator": "Discard",
+			"species_traits": [],
+			"regular_traits": [],
+			"other_traits": [
+				"Attack"
+			],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "[[action]] Attack Play: Draw a card. Up to 2 times: discard a [[directive]] or [[attack]] card to remove one of your opponent's [[drone]] from a [[location]] where you have a [[ship]]. [[action]] Attack Play: Dismiss a [[ship]] of yours at a [[location]] where your opponent has one. Gain 1 [[glory]]. Your opponent recalls a [[ship]] from there. If it is neutral and you have 2 or more tokens there, you may spend an [[action]] to take control of it. Log the dismissed [[ship]].",
+				"table": "",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Not one more deck."
+		},
+		{
+			"id": "hive-sand-in-the-gears",
+			"name": "Sand in the Gears",
+			"suit": "Directive",
+			"source": "The Hive",
+			"game_box": "The Hive (fan-made)",
+			"card_number": "1BQN32/32",
+			"glory": null,
+			"position_indicator": "Development",
+			"species_traits": [],
+			"regular_traits": [
+				"Time Travel"
+			],
+			"other_traits": [
+				"Attack"
+			],
+			"icons": [],
+			"text": {
+				"cost": "[[dilithium]] x2, [[latinum]] x1",
+				"hand": "Attack Play: Force your opponent to discard a [[directive]]. You may log this card to enlist a Development, paying its cost. [[action]] Attack Play: Gain 1 [[glory]]. Dismiss an [[ongoing]] card your opponent has deployed. You may log another [[time travel]] card you have in play to find a [[ship]] in your deck or Discard pile and free play it.",
+				"table": "",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "They think as one, so confuse one."
+		},
+		{
+			"id": "hive-mission-1",
+			"name": "Nothing Left to Improve",
+			"suit": "Mission",
+			"source": "The Hive",
+			"game_box": "The Hive (fan-made)",
+			"card_number": "1BQN/M1",
+			"vp": 0,
+			"text": {
+				"goal": "Goal: [[collective]] 40, 6 or more [[drone]] on your Captain, 10 different species assimilated, and the Queen's Own Vessel at a neutral [[location]] you have secured.",
+				"reward": "Reward: Take control of that [[location]]. Assimilate your opponent's [[captain]] and up to 2 more cards: cards your opponent has in play (no [[location]], no beamed card) or a [[location]] you control. The game ends: go straight to final scoring."
+			}
+		}
+	]
+}

@@ -40,4 +40,8 @@ export const GAMEPLAY_TRAITS = [
 	'WILDCARD',
 	// Second Contact: a card with a SUPPORT operation
 	'LOWER_DECKER',
+	// the Hive: count only for the cards that name them
+	'CUBE',
+	'SYNC',
+	'IRRELEVANT',
 ] as const

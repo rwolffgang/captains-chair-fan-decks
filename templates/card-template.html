@@ -524,7 +524,7 @@
 			}
 
 			const OP_HEAD =
-				/(\[\[action\]\]\s*)?(Attack\s+)?\b(Play|Support|Control|Activation|Passive|Reaction|Resupply|Clean-up|Cleanup|Special|Endgame|Goal|Reward)(\s*\[\[(?:res|inf|mil)\d+\]\])?\s*:\s*/gi
+				/((?:\[\[action\]\]\s*)|(?:\[\[drone\]\]\s*)+)?(Attack\s+)?\b(Play|Support|Control|Activation|Passive|Reaction|Resupply|Clean-up|Cleanup|Special|Endgame|Goal|Reward)(\s*\[\[(?:res|inf|mil|col)\d+\]\])?\s*:\s*/gi
 
 			/** The operation word: { cost, attack, word, requires } → HTML. */
 			function heading(label, family) {
@@ -549,7 +549,14 @@
 					const word = m[3].toLowerCase()
 					const end = heads[i + 1]?.index ?? section.length
 					const label = {
-						cost: m[1] ? icon('token/action.svg', 'ic cost') : '',
+						cost: (m[1]?.match(/action|drone/g) ?? [])
+							.map((t) =>
+								icon(
+									t === 'drone' ? RES.drone : 'token/action.svg',
+									'ic cost',
+								),
+							)
+							.join(''),
 						attack: Boolean(m[2]),
 						word: m[3],
 						// "Play [[inf4]]:" is printed as "PLAY: Requires (4)."
@@ -602,14 +609,21 @@
 			}
 
 			/** The captain's Away Teams: the token, and the count in a box below. */
-			function awayBadge(n) {
-				const crew = paths('token/away-team').at(-1) ?? ''
-				return `<svg class="away" viewBox="0 0 124 202"><defs><linearGradient id="aw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f3d6b"/><stop offset="1" stop-color="#2069a8"/></linearGradient></defs><path d="M14 90 H110 V188 L98 200 H26 L14 188 Z" fill="url(#aw)" stroke="#9fb4c8" stroke-width="3"/><path d="M14 2 H110 L122 14 V82 L110 94 H76 L62 108 L48 94 H14 L2 82 V14 Z" fill="#04263f" stroke="#9fb4c8" stroke-width="3"/><g transform="translate(10.6 -.5) scale(4.5)">${crew}</g><text x="62" y="177" text-anchor="middle" font-family="Michroma, sans-serif" font-size="${String(n).length > 1 ? 52 : 80}" fill="#fff" stroke="#fff" stroke-width="5">${esc(n)}</text></svg>`
+			function awayBadge(n, drones) {
+				// a crew of drones shows its own token on the badge
+				const crew = drones
+					? ''
+					: (paths('token/away-team').at(-1) ?? '')
+				const drone = drones
+					? `<image href="${ICONS}/${RES.drone}" x="24" y="5" width="76" height="82"/>`
+					: ''
+				return `<svg class="away" viewBox="0 0 124 202"><defs><linearGradient id="aw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f3d6b"/><stop offset="1" stop-color="#2069a8"/></linearGradient></defs><path d="M14 90 H110 V188 L98 200 H26 L14 188 Z" fill="url(#aw)" stroke="#9fb4c8" stroke-width="3"/><path d="M14 2 H110 L122 14 V82 L110 94 H76 L62 108 L48 94 H14 L2 82 V14 Z" fill="#04263f" stroke="#9fb4c8" stroke-width="3"/><g transform="translate(10.6 -.5) scale(4.5)">${crew}</g>${drone}<text x="62" y="177" text-anchor="middle" font-family="Michroma, sans-serif" font-size="${String(n).length > 1 ? 52 : 80}" fill="#fff" stroke="#fff" stroke-width="5">${esc(n)}</text></svg>`
 			}
 
 			/** What the footer calls a position; the captain's card doesn't name it. */
 			const POSITION_LABEL = {
 				captain: '',
+				status: '',
 				starting: 'Starting Location',
 				advanced: 'Advanced Location',
 			}
@@ -755,7 +769,7 @@
 					el(
 						'div',
 						'sb' + (C ? '' : ' empty'),
-						C ? `${icon(`suit/${suit}.svg`, '')}${esc(suit)}` : 'Suit',
+						C ? `${suit === 'status' || suit === 'mission' ? '' : icon(`suit/${suit}.svg`, '')}${esc(suit)}` : 'Suit',
 					),
 				)
 				const skills = el('div', 'skills')
@@ -764,7 +778,7 @@
 					skills.insertAdjacentHTML('beforeend', skillTab(s))
 				head.append(skills)
 				if (C?.awayTeams)
-					head.insertAdjacentHTML('beforeend', awayBadge(C.awayTeams))
+					head.insertAdjacentHTML('beforeend', awayBadge(C.awayTeams, C.drones))
 				card.append(head)
 
 				// trait tags, hanging from the top right
