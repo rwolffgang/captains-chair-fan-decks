@@ -11,13 +11,13 @@ import { ROOT } from './paths'
 const FONT_DIR = join(ROOT, 'work', 'fonts')
 
 const FAMILIES =
-	'family=Antonio:wght@400;500;600;700&family=Archivo:ital,wght@1,800&family=Archivo+Narrow:ital,wght@0,400;1,400&family=Barlow+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Michroma'
+	'family=Antonio:wght@200;400;500;600;700&family=Archivo:ital,wght@1,800&family=Archivo+Narrow:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Michroma'
 
 /** The latin subsets of the families above, cached. All are free under the SIL
- *  Open Font License. The cards use Antonio (names, labels, chips), Archivo
- *  Narrow (rules text), Archivo (OR) and Michroma (wide digits). */
+ *  Open Font License. Cards and boards use Antonio (names, labels, chips),
+ *  Archivo Narrow (rules text), Archivo (OR) and Michroma (wide lettering). */
 export async function localFontsCss(): Promise<string> {
-	const local = join(FONT_DIR, 'fonts-v3.css')
+	const local = join(FONT_DIR, 'fonts-v5.css')
 	if (!existsSync(local)) {
 		await mkdir(FONT_DIR, { recursive: true })
 		const css = await (

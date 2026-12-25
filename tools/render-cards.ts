@@ -29,9 +29,9 @@ import {
 } from 'node:fs/promises'
 import { basename, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { localFontsCss } from './fonts'
 import { GAMEPLAY_TRAITS, SPECIES_TRAITS } from './traits'
-import { BUILD_DIR, IMAGE_MAP as MAP, PACK, PACK_DIR, ROOT, STCC_DIR, TEMPLATES, WORK as WORK_DIR } from './paths'
+import { iconSources, loadTemplate } from './template'
+import { BUILD_DIR, IMAGE_MAP as MAP, PACK, PACK_DIR, ROOT, STCC_DIR, WORK as WORK_DIR } from './paths'
 
 const FORCE = process.argv.includes('--force')
 /** `--only=01,05`: the card numbers within the pack to render; all without it. */
@@ -41,7 +41,6 @@ const ONLY = process.argv
 	.split(',')
 	.map(Number)
 
-const TEMPLATE = join(TEMPLATES, 'card-template.html')
 const ICONS = join(STCC_DIR, 'icons')
 const WORK = WORK_DIR
 const ART_DIR = join(WORK, 'art')
@@ -282,21 +281,6 @@ async function crewPortrait(cards: PackCard[]): Promise<string | null> {
 	}
 }
 
-/** The icons the template recolours or takes apart, as SVG source. */
-async function iconSources(): Promise<Record<string, string>> {
-	const names = [
-		'focus/research',
-		'focus/influence',
-		'focus/military',
-		'token/vp',
-		'token/away-team',
-	]
-	const out: Record<string, string> = {}
-	for (const name of names)
-		out[name] = await readFile(join(ICONS, `${name}.svg`), 'utf8')
-	return out
-}
-
 /** `TIME_TRAVEL` → `time travel`, the spelling of the text's `[[tokens]]`. */
 const traitKey = (id: string): string => id.toLowerCase().replace(/_/g, ' ')
 
@@ -390,11 +374,7 @@ async function main(): Promise<void> {
 		traitGroup[traitKey(t)] = t === 'WILDCARD' ? 'variable' : 'other'
 
 	// Chrome takes its screenshot before a remote font arrives: use local copies
-	const fonts = await localFontsCss()
-	const template = (await readFile(TEMPLATE, 'utf8')).replace(
-		/https:\/\/fonts\.googleapis\.com[^"]*/,
-		() => fonts,
-	)
+	const template = await loadTemplate('card-template.html')
 	const icons = await iconSources()
 	const portraitFile = await crewPortrait(pack.cards)
 	const portrait = portraitFile && pathToFileURL(portraitFile).href

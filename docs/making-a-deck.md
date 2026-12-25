@@ -334,8 +334,22 @@ Advanced), so keep those too.
 `board-advanced.*` if you made one, else the showcase backgrounds. The optional
 `boards` block of `art.json` sets `position` (CSS background-position, one
 value or `{ "basic", "advanced" }`) and `accent`. For printing:
-`build/<pack>/print/board-<side>.pdf` at 11 in wide (fits US Letter;
+`work/<pack>/print/board-<side>.pdf` at 11 in wide (fits US Letter;
 `--width=10.6in` for A4). Print at 100 %.
+
+`templates/board-template.html` follows the published boards at 1500 × 1167:
+
+| Part | Size (px) |
+| ---- | --------- |
+| Corners | radius 84 |
+| Missions | 382 wide at 195, 600 and 1005 across, 52 down (Basic: one, 705 wide, 112 down) |
+| Mission text | 20.6 on lines of 26.7; boxes 10 apart; titles 28 |
+| Name plate | 387 to 452 down |
+| Tracks | three bands of 225 from 452 down; step 0 at 130 across, a step every 82.5 |
+| Slots | 85.5 to 1415.5 across, notched every 83; the Basic side mirrors the Advanced one, because one cut goes through both |
+
+The inline icons, chips and glyphs of the rules text are the same on cards and
+boards: `templates/tokens.js` and `templates/tokens.css`.
 
 Review all of it. Titles over eight characters shrink to stay on one line, so
 a short `title` still reads best; a long pitch wraps into the chips. The

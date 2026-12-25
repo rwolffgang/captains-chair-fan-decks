@@ -1,0 +1,153 @@
+/* Type and the inline tokens of the rules text (icons, chips, glyphs, tags),
+   shared by the card and the crew-board template. Everything is in em, so it
+   follows the size of the text around it. templates/tokens.js writes the HTML. */
+
+:root {
+	--label: 'Antonio', 'DIN Condensed', 'Arial Narrow', sans-serif;
+	--text:
+		'Archivo Narrow', 'Avenir Next Condensed', 'Arial Narrow', sans-serif;
+	/* the extended digits: Away Teams, specialty requirements */
+	--wide: 'Michroma', 'Eurostile', 'Arial Black', sans-serif;
+}
+
+/* the operation word. On blue it is knocked out of a darker blue, on
+   red out of white: an outline wide enough to close the letter gaps */
+.kw {
+	font: 700 1.02em/1 var(--label);
+	text-transform: uppercase;
+	white-space: nowrap;
+	margin-right: -0.02em;
+	letter-spacing: 0;
+}
+.kw.edged {
+	-webkit-text-stroke: 0.2em var(--edge);
+	paint-order: stroke fill;
+	stroke-linejoin: miter;
+}
+.kw .attack {
+	color: #c02418;
+}
+.kw.edged .attack {
+	-webkit-text-stroke-color: #fff;
+}
+
+/* inline icons and chips. The negative margins keep a tall icon from
+   spreading the lines */
+.ic {
+	height: 1.2em;
+	width: auto;
+	vertical-align: 0.05em;
+	margin: -0.3em 0.06em;
+}
+.ic.cost {
+	height: 1.24em;
+	vertical-align: 0.06em;
+	margin: -0.3em 0.24em -0.3em 0;
+}
+.chip {
+	position: relative;
+	top: -0.13em;
+	display: inline-flex;
+	align-items: center;
+	height: 1.24em;
+	margin: -0.3em 0.05em;
+	padding: 0 0.36em 0 0.09em;
+	gap: 0.2em;
+	border-radius: 999px;
+	font: 400 0.79em/1 var(--label);
+	text-transform: uppercase;
+	color: #fff;
+	vertical-align: middle;
+	white-space: nowrap;
+}
+.chip img {
+	height: 1.02em;
+	width: auto;
+}
+/* a suit's icon stands a little out of its pill, edged in its colour */
+.chip.suit {
+	font-size: 0.71em;
+	height: 1.27em;
+	padding: 0 0.46em 0 0.04em;
+	gap: 0.3em;
+	isolation: isolate;
+}
+/* the pill starts behind the icon, whose edge forms its left end */
+.chip.suit::before {
+	content: '';
+	position: absolute;
+	inset: 0 0 0 var(--s);
+	z-index: -1;
+	border-radius: 0.45em 999px 999px 0.45em;
+	background: var(--c);
+}
+/* a count stays with its icon, and an icon with its full stop */
+.nw {
+	white-space: nowrap;
+}
+.chip.suit img {
+	height: 1.2em;
+	margin: -0.2em 0;
+	position: relative;
+	top: -0.06em;
+	filter: brightness(0) invert(1) drop-shadow(0.06em 0 0 var(--c))
+		drop-shadow(-0.06em 0 0 var(--c)) drop-shadow(0 0.06em 0 var(--c))
+		drop-shadow(0 -0.06em 0 var(--c));
+}
+.chip.dark {
+	color: var(--ink);
+}
+/* a specialty: its white glyph edged in the specialty's colour */
+.spec {
+	height: 1.06em;
+	width: auto;
+	vertical-align: 0.11em;
+	margin: -0.3em 0.05em;
+	overflow: visible;
+}
+.spec.any {
+	height: 1.1em;
+	vertical-align: 0.08em;
+}
+.vpc {
+	position: relative;
+	display: inline-flex;
+	vertical-align: -0.28em;
+	margin: -0.3em 0.06em;
+}
+.vpc svg,
+.vpc img {
+	height: 1.2em;
+	width: auto;
+}
+.vpc b {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font: 700 0.86em/1 var(--label);
+	color: #000;
+}
+/* a specialty requirement: a black tag, the glyph in a diamond */
+.req {
+	height: 1.28em;
+	width: auto;
+	vertical-align: 0;
+	margin: -0.3em 0.06em;
+	overflow: visible;
+}
+.req text {
+	font: 400 38px/1 var(--wide);
+	fill: #fff;
+	stroke: #fff;
+	stroke-width: 2.6px;
+}
+b.or {
+	font: italic 800 0.95em/1 'Archivo', var(--text);
+	font-stretch: 100%;
+}
+b.mul {
+	font: 600 0.84em/1 var(--label);
+	text-transform: uppercase;
+}

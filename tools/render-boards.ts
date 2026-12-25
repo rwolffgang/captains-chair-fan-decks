@@ -26,14 +26,13 @@ import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { GAMEPLAY_TRAITS, SPECIES_TRAITS } from './traits'
-import { BUILD_DIR, IMAGE_MAP as MAP, PACK, PACK_DIR, STCC_DIR, TEMPLATES, WORK as WORK_DIR } from './paths'
-import { localFontsCss } from './fonts'
+import { iconSources, loadTemplate } from './template'
+import { BUILD_DIR, IMAGE_MAP as MAP, PACK, PACK_DIR, STCC_DIR, WORK as WORK_DIR } from './paths'
 
 /** Printed width of a board: the scans' 1500:1167 is US Letter landscape. */
 const PRINT_WIDTH =
 	process.argv.find((a) => a.startsWith('--width='))?.slice(8) ?? '11in'
 
-const TEMPLATE = join(TEMPLATES, 'board-template.html')
 const ICONS = join(STCC_DIR, 'icons')
 const WORK = WORK_DIR
 const HTML_DIR = join(WORK, 'html')
@@ -77,15 +76,6 @@ interface BoardsSpec {
 }
 
 const traitKey = (id: string): string => id.toLowerCase().replace(/_/g, ' ')
-
-/** A focus icon without its two background shapes: the white glyph with its
- *  coloured outline, as the printed boards show it beside each track. */
-async function trackGlyph(specialty: string): Promise<string> {
-	const svg = await readFile(join(ICONS, 'focus', `${specialty}.svg`), 'utf8')
-	let dropped = 0
-	const glyph = svg.replace(/<path\b[^>]*\/>/g, (p) => (dropped++ < 2 ? '' : p))
-	return `data:image/svg+xml;base64,${Buffer.from(glyph).toString('base64')}`
-}
 
 async function artFor(side: Side): Promise<string | null> {
 	const key = side.toLowerCase()
@@ -206,8 +196,8 @@ async function main(): Promise<void> {
 			? spec.position
 			: (spec.position?.[side === 'BASIC' ? 'basic' : 'advanced'] ?? '50% 30%')
 
-	const template = await readFile(TEMPLATE, 'utf8')
-	const fonts = await localFontsCss()
+	const template = await loadTemplate('board-template.html')
+	const icons = await iconSources()
 	await mkdir(HTML_DIR, { recursive: true })
 	await mkdir(OUT_DIR, { recursive: true })
 	const images = existsSync(IMAGE_MAP)
@@ -234,11 +224,6 @@ async function main(): Promise<void> {
 			art: await artFor(board.side),
 			artPosition: position(board.side),
 			accent,
-			glyphs: {
-				research: await trackGlyph('research'),
-				influence: await trackGlyph('influence'),
-				military: await trackGlyph('military'),
-			},
 			missions,
 			tracks: board.tracks.map((t) => ({
 				specialty: t.specialty,
@@ -248,9 +233,9 @@ async function main(): Promise<void> {
 			})),
 		}
 		const name = `board-${board.side.toLowerCase()}`
-		const inject = `<script>window.FONTS=${JSON.stringify(fonts)};window.ICON_BASE=${JSON.stringify(pathToFileURL(ICONS).href)};window.TRAIT_GROUP=${JSON.stringify(traitGroup)};window.BOARD=${JSON.stringify(data)}</script>`
+		const inject = `<script>window.ICON_BASE=${JSON.stringify(pathToFileURL(ICONS).href)};window.ICON_SVG=${JSON.stringify(icons)};window.TRAIT_GROUP=${JSON.stringify(traitGroup)};window.BOARD=${JSON.stringify(data)}</script>`
 		const html = join(HTML_DIR, `${name}.html`)
-		await writeFile(html, template.replace('<body>', `<body>${inject}`))
+		await writeFile(html, template.replace('<body>', () => `<body>${inject}`))
 		const png = join(OUT_DIR, `${name}.png`)
 		shoot(html, png)
 		const file = compress(png)
@@ -266,7 +251,8 @@ async function main(): Promise<void> {
 			whiteHtml,
 			template.replace(
 				'<body>',
-				`<style>html,body{background:#fff!important}</style><body>${inject}`,
+				() =>
+					`<style>html,body{background:#fff!important}</style><body>${inject}`,
 			),
 		)
 		shoot(whiteHtml, big, 3)
