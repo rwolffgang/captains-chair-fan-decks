@@ -38,6 +38,7 @@
 			"source": "The Hive",
 			"game_box": "The Hive (fan-made)",
 			"card_number": "1BQN02/32",
+			"art": "sleepers",
 			"glory": null,
 			"position_indicator": "Status",
 			"species_traits": [],
@@ -91,6 +92,7 @@
 			"source": "The Hive",
 			"game_box": "The Hive (fan-made)",
 			"card_number": "1BQN04/32",
+			"art": "machine",
 			"glory": 1,
 			"position_indicator": "Development",
 			"species_traits": [
@@ -121,6 +123,7 @@
 			"source": "The Hive",
 			"game_box": "The Hive (fan-made)",
 			"card_number": "1BQN05/32",
+			"art": "transmitter",
 			"glory": 1,
 			"position_indicator": "Development",
 			"species_traits": [
@@ -247,6 +250,7 @@
 			"source": "The Hive",
 			"game_box": "The Hive (fan-made)",
 			"card_number": "1BQN09/32",
+			"art": "scout",
 			"glory": null,
 			"position_indicator": "Deployed",
 			"species_traits": [
@@ -271,6 +275,7 @@
 			"source": "The Hive",
 			"game_box": "The Hive (fan-made)",
 			"card_number": "1BQN10/32",
+			"art": "vessel",
 			"glory": 2,
 			"position_indicator": "Development",
 			"species_traits": [
@@ -295,6 +300,7 @@
 			"source": "The Hive",
 			"game_box": "The Hive (fan-made)",
 			"card_number": "1BQN11/32",
+			"art": "tender",
 			"glory": 1,
 			"position_indicator": "Reserve",
 			"species_traits": [

@@ -14,8 +14,38 @@
 		},
 		"spokesman": {
 			"likeness": false,
-			"subject": "a drone, an original character: a man of about fifty with a broad weathered face, short grey beard and shaved head, a slim black metal band with a small green lens beside one eye, black ribbed armour, dark green mist behind him",
-			"notes": "framed like the captain; an empty stare straight at the viewer"
+			"subject": "a drone, an original character: a lean, bald man of about fifty with a gaunt face and a short grey beard, a round black eyepiece with a red beam over one eye, hoses from the head to the collar, asymmetric black armour, green mist behind him",
+			"notes": "framed like the captain; an invented face, an empty stare"
+		},
+		"machine": {
+			"likeness": false,
+			"subject": "an android, an original character: ivory synthetic skin with panel seams, short copper hair, touching a patch of living skin on one cheek, a grey-black suit with ribbed cables",
+			"notes": "framed like the captain; an invented face"
+		},
+		"transmitter": {
+			"likeness": false,
+			"subject": "a young man, an original character: brown skin, curly black hair, a branching black implant along the temple, worried eyes as if hearing a far voice, ribbed dark armour",
+			"notes": "framed like the captain; an invented face"
+		},
+		"sleepers": {
+			"likeness": false,
+			"subject": "drones asleep in tall upright alcoves, a glowing green ring above each head, more rows receding into green mist",
+			"notes": "three alcoves in front, small invented faces"
+		},
+		"scout": {
+			"likeness": false,
+			"subject": "a small spherical scout ship of dark hexagonal plates, a glowing green equator trench and one round sensor aperture",
+			"notes": "the whole ship in the upper half, about 70 % of the width, dark calm space below"
+		},
+		"vessel": {
+			"likeness": false,
+			"subject": "the queen's private ship: a slender black spindle, pointed at both ends, thin curved ribs around a bright green heart",
+			"notes": "the whole ship in the upper half, about 70 % of the width, dark calm space below"
+		},
+		"tender": {
+			"likeness": false,
+			"subject": "a repair and salvage ship: a long blunt block with an open bay and six mechanical arms pulling in torn hull plates that dissolve into green sparks",
+			"notes": "the whole ship in the upper half, about 70 % of the width, dark calm space below"
 		}
 	}
 }
