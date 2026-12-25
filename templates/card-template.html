@@ -192,11 +192,50 @@
 			.vt:first-child {
 				margin-left: 0;
 			}
-			.vt img {
+			/* the icon in a thin white ring, as printed. The ring in the icon
+			   files is twice as wide and ragged, so the picture is enlarged until
+			   that one lies outside, and cut to the same shape a ring's width in */
+			.vt .ti {
+				--shape: circle(50%);
+				--ring: 4%;
+				--zoom: 118.5%;
 				width: 66.5px;
 				height: 66.5px;
 				position: relative;
 				z-index: 2;
+				background: #fff;
+				clip-path: var(--shape);
+			}
+			.vt .ti.octagon {
+				--shape: polygon(
+					29.3% 0,
+					70.7% 0,
+					100% 29.3%,
+					100% 70.7%,
+					70.7% 100%,
+					29.3% 100%,
+					0 70.7%,
+					0 29.3%
+				);
+			}
+			/* a slanted edge: inset √2 as far for the same ring */
+			.vt .ti.diamond {
+				--shape: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+				--ring: 5.7%;
+				--zoom: 112.9%;
+			}
+			.vt .ti span {
+				position: absolute;
+				inset: var(--ring);
+				clip-path: var(--shape);
+			}
+			.vt .ti img {
+				position: absolute;
+				left: 50%;
+				top: 50%;
+				width: var(--zoom);
+				height: var(--zoom);
+				transform: translate(-50%, -50%);
 			}
 			.vt .tag {
 				writing-mode: vertical-rl;
@@ -461,6 +500,15 @@
 			/** The print's trait order: shortest name first; on a tie, gameplay
 			 *  traits, then regular ones, then species. */
 			const GROUP_RANK = { other: 0, variable: 0, regular: 1, species: 2 }
+			/** The outline of a trait's icon: octagons are species, diamonds the
+			 *  utility traits of the third wave. */
+			const DIAMONDS = ['cube', 'sync', 'irrelevant']
+			const traitShape = (k) =>
+				DIAMONDS.includes(k)
+					? 'diamond'
+					: traitGroup(k) === 'species'
+						? 'octagon'
+						: 'circle'
 			function sortTraits(list) {
 				const len = (t) => t.replace(/\s+/g, '').length
 				return list
@@ -736,14 +784,14 @@
 					const vt = el(
 						'div',
 						'vt',
-						`${icon(`trait/${traitFile(k)}.png`, '')}<span class="tag ${traitGroup(k)}">${esc(t)}</span>`,
+						`<div class="ti ${traitShape(k)}"><span>${icon(`trait/${traitFile(k)}.png`, '')}</span></div><span class="tag ${traitGroup(k)}">${esc(t)}</span>`,
 					)
 					// the octagonal species icons lie on top of their neighbours
 					vt.style.zIndex = String(
 						(traitGroup(k) === 'species' ? 20 : 0) + list.length - i,
 					)
 					vt.querySelector('img').addEventListener('error', (e) =>
-						e.target.replaceWith(el('span', 'spacer')),
+						vt.firstChild.replaceWith(el('span', 'spacer')),
 					)
 					traits.append(vt)
 				})
