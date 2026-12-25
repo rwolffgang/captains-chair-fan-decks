@@ -6,6 +6,16 @@
 			"likeness": false,
 			"subject": "the queen of the hive, an original character: pale grey skin with faint dark veins, a bald head with ribbed black cables sweeping back, silver eyes, metal implants at the temple and jaw, a high-collared suit of black ribbed armour with thin green lights, a luminous green mist with a faint circuit pattern behind her",
 			"notes": "framed like the printed captains: the face near the horizontal centre and about 29 % from the top, about a fifth of the card high, almost frontal, broad shoulders across the full width, bright even light, a simple background"
+		},
+		"cube": {
+			"likeness": false,
+			"subject": "an enormous cube-shaped starship, an original design: a hull of densely layered pipes, trenches and stacked plates, green light glowing out of the gaps, a luminous green nebula behind it",
+			"notes": "used by all three Cubes; the whole ship visible at a three-quarter angle, about 72 % of the width, dark calm space below"
+		},
+		"spokesman": {
+			"likeness": false,
+			"subject": "a drone, an original character: a man of about fifty with a broad weathered face, short grey beard and shaved head, a slim black metal band with a small green lens beside one eye, black ribbed armour, dark green mist behind him",
+			"notes": "framed like the captain; an empty stare straight at the viewer"
 		}
 	}
 }

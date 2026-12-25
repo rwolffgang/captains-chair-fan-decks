@@ -60,6 +60,7 @@
 			"source": "The Hive",
 			"game_box": "The Hive (fan-made)",
 			"card_number": "1BQN03/32",
+			"art": "spokesman",
 			"glory": 3,
 			"position_indicator": "Development",
 			"species_traits": [
@@ -144,12 +145,13 @@
 			"flavor": "He heard them long before they came."
 		},
 		{
-			"id": "hive-six-sided-ship-1",
-			"name": "Six-Sided Ship (1)",
+			"id": "hive-cube-1",
+			"name": "Cube",
 			"suit": "Ship",
 			"source": "The Hive",
 			"game_box": "The Hive (fan-made)",
 			"card_number": "1BQN06/32",
+			"art": "cube",
 			"glory": null,
 			"position_indicator": "Reserve",
 			"species_traits": [
@@ -175,12 +177,13 @@
 			"flavor": "No bow, no bridge, no hurry."
 		},
 		{
-			"id": "hive-six-sided-ship-2",
-			"name": "Six-Sided Ship (2)",
+			"id": "hive-cube-2",
+			"name": "Cube",
 			"suit": "Ship",
 			"source": "The Hive",
 			"game_box": "The Hive (fan-made)",
 			"card_number": "1BQN07/32",
+			"art": "cube",
 			"glory": null,
 			"position_indicator": "Available",
 			"species_traits": [
@@ -206,12 +209,13 @@
 			"flavor": "It does not turn to face you. It has no face."
 		},
 		{
-			"id": "hive-six-sided-ship-3",
-			"name": "Six-Sided Ship (3)",
+			"id": "hive-cube-3",
+			"name": "Cube",
 			"suit": "Ship",
 			"source": "The Hive",
 			"game_box": "The Hive (fan-made)",
 			"card_number": "1BQN08/32",
+			"art": "cube",
 			"glory": null,
 			"position_indicator": "Available",
 			"species_traits": [
