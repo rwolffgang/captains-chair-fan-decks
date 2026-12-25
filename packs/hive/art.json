@@ -1,3 +1,11 @@
 {
-	"art": {}
+	"universe": "a cybernetic hive mind (original characters, no actor's likeness)",
+	"palette": "near-black metal, cold blue-grey skin, acid-green light and mist, a few small amber points; no purple",
+	"art": {
+		"queen": {
+			"likeness": false,
+			"subject": "the queen of the hive, an original character: pale grey skin with faint dark veins, a bald head with ribbed black cables sweeping back, silver eyes, metal implants at the temple and jaw, a high-collared suit of black ribbed armour with thin green lights, a huge green-lit machine hall behind her",
+			"notes": "rule of thirds: her eyes where the left and the upper third lines cross, chin raised, turned to the right, open space in front of her"
+		}
+	}
 }
