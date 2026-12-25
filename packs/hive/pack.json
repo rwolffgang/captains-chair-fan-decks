@@ -327,6 +327,7 @@
 			"source": "The Hive",
 			"game_box": "The Hive (fan-made)",
 			"card_number": "1BQN12/32",
+			"art": "hub",
 			"glory": 2,
 			"position_indicator": "Development",
 			"species_traits": [
@@ -355,6 +356,7 @@
 			"source": "The Hive",
 			"game_box": "The Hive (fan-made)",
 			"card_number": "1BQN13/32",
+			"art": "hull-plates",
 			"glory": null,
 			"position_indicator": "Available",
 			"species_traits": [
@@ -381,6 +383,7 @@
 			"source": "The Hive",
 			"game_box": "The Hive (fan-made)",
 			"card_number": "1BQN14/32",
+			"art": "conduit",
 			"glory": null,
 			"position_indicator": "Reserve",
 			"species_traits": [
@@ -407,6 +410,7 @@
 			"source": "The Hive",
 			"game_box": "The Hive (fan-made)",
 			"card_number": "1BQN15/32",
+			"art": "tubules",
 			"glory": null,
 			"position_indicator": "Reserve",
 			"species_traits": [
@@ -433,6 +437,7 @@
 			"source": "The Hive",
 			"game_box": "The Hive (fan-made)",
 			"card_number": "1BQN16/32",
+			"art": "no-interest",
 			"glory": null,
 			"position_indicator": "Discard",
 			"species_traits": [
@@ -459,6 +464,7 @@
 			"source": "The Hive",
 			"game_box": "The Hive (fan-made)",
 			"card_number": "1BQN17/32",
+			"art": "colony",
 			"glory": null,
 			"position_indicator": "Available",
 			"species_traits": [
@@ -485,6 +491,7 @@
 			"source": "The Hive",
 			"game_box": "The Hive (fan-made)",
 			"card_number": "1BQN18/32",
+			"art": "traders",
 			"glory": null,
 			"position_indicator": "Reserve",
 			"species_traits": [
@@ -513,6 +520,7 @@
 			"source": "The Hive",
 			"game_box": "The Hive (fan-made)",
 			"card_number": "1BQN19/32",
+			"art": "wasted",
 			"glory": null,
 			"position_indicator": "Available",
 			"species_traits": [
@@ -540,6 +548,7 @@
 			"source": "The Hive",
 			"game_box": "The Hive (fan-made)",
 			"card_number": "1BQN20/32",
+			"art": "no-escape",
 			"glory": null,
 			"position_indicator": "Development",
 			"species_traits": [
@@ -572,6 +581,7 @@
 			"source": "The Hive",
 			"game_box": "The Hive (fan-made)",
 			"card_number": "1BQN21/32",
+			"art": "better-use",
 			"glory": null,
 			"position_indicator": "Available",
 			"species_traits": [
@@ -599,6 +609,7 @@
 			"source": "The Hive",
 			"game_box": "The Hive (fan-made)",
 			"card_number": "1BQN22/32",
+			"art": "world-ours",
 			"glory": null,
 			"position_indicator": "Development",
 			"species_traits": [
@@ -626,6 +637,7 @@
 			"source": "The Hive",
 			"game_box": "The Hive (fan-made)",
 			"card_number": "1BQN23/32",
+			"art": "parts",
 			"glory": null,
 			"position_indicator": "Available",
 			"species_traits": [
@@ -650,6 +662,7 @@
 			"source": "The Hive",
 			"game_box": "The Hive (fan-made)",
 			"card_number": "1BQN24/32",
+			"art": "useful",
 			"glory": null,
 			"position_indicator": "Available",
 			"species_traits": [
@@ -674,6 +687,7 @@
 			"source": "The Hive",
 			"game_box": "The Hive (fan-made)",
 			"card_number": "1BQN25/32",
+			"art": "swarm",
 			"glory": null,
 			"position_indicator": "Available",
 			"species_traits": [
@@ -698,6 +712,7 @@
 			"source": "The Hive",
 			"game_box": "The Hive (fan-made)",
 			"card_number": "1BQN26/32",
+			"art": "order",
 			"glory": null,
 			"position_indicator": "Reserve",
 			"species_traits": [
@@ -722,6 +737,7 @@
 			"source": "The Hive",
 			"game_box": "The Hive (fan-made)",
 			"card_number": "1BQN27/32",
+			"art": "nexus",
 			"glory": null,
 			"position_indicator": "Controlled Location",
 			"species_traits": [
@@ -746,6 +762,7 @@
 			"source": "The Hive",
 			"game_box": "The Hive (fan-made)",
 			"card_number": "1BQN28/32",
+			"art": "occupied",
 			"glory": 1,
 			"position_indicator": "Development",
 			"species_traits": [
@@ -772,6 +789,7 @@
 			"source": "The Hive",
 			"game_box": "The Hive (fan-made)",
 			"card_number": "1BQN29/32",
+			"art": "remade",
 			"glory": -2,
 			"position_indicator": "Rewards",
 			"species_traits": [
@@ -820,6 +838,7 @@
 			"source": "The Hive",
 			"game_box": "The Hive (fan-made)",
 			"card_number": "1BQN31/32",
+			"art": "drive-back",
 			"glory": null,
 			"position_indicator": "Discard",
 			"species_traits": [],
@@ -844,6 +863,7 @@
 			"source": "The Hive",
 			"game_box": "The Hive (fan-made)",
 			"card_number": "1BQN32/32",
+			"art": "gears",
 			"glory": null,
 			"position_indicator": "Development",
 			"species_traits": [],
@@ -870,6 +890,7 @@
 			"source": "The Hive",
 			"game_box": "The Hive (fan-made)",
 			"card_number": "1BQN/M1",
+			"art": "mission",
 			"vp": 0,
 			"text": {
 				"goal": "Goal: [[collective]] 40, 6 or more [[drone]] on your Captain, 10 different species assimilated, and the Queen's Own Vessel at a neutral [[location]] you have secured.",

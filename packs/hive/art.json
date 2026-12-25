@@ -46,6 +46,111 @@
 			"likeness": false,
 			"subject": "a repair and salvage ship: a long blunt block with an open bay and six mechanical arms pulling in torn hull plates that dissolve into green sparks",
 			"notes": "the whole ship in the upper half, about 70 % of the width, dark calm space below"
+		},
+		"hub": {
+			"likeness": false,
+			"subject": "an empty regeneration frame with a ring at head height",
+			"notes": "pale line drawing on our own dark grid"
+		},
+		"hull-plates": {
+			"likeness": false,
+			"subject": "a stack of torn hull plates with rivets and cut cables",
+			"notes": "pale line drawing on our own dark grid"
+		},
+		"conduit": {
+			"likeness": false,
+			"subject": "a six-sided conduit mouth with rings running into the distance",
+			"notes": "pale line drawing on our own dark grid"
+		},
+		"tubules": {
+			"likeness": false,
+			"subject": "a mechanical forearm and hand with two thin injection tubes",
+			"notes": "pale line drawing on our own dark grid"
+		},
+		"no-interest": {
+			"likeness": false,
+			"subject": "two green-skinned farmers looking up in puzzled relief",
+			"notes": "invented aliens in front of a dark background"
+		},
+		"colony": {
+			"likeness": false,
+			"subject": "the leader of a small colony with copper-coloured skin, horn ridges on the cheeks and a home-made rifle",
+			"notes": "invented aliens in front of a dark background"
+		},
+		"traders": {
+			"likeness": false,
+			"subject": "two frightened alien traders, one short and spiny, one tall and grey-violet",
+			"notes": "invented aliens in front of a dark background"
+		},
+		"wasted": {
+			"likeness": false,
+			"subject": "a starship hull cut into slices",
+			"notes": "yellow wireframe hologram in our own orange panel, the panel height follows the text"
+		},
+		"no-escape": {
+			"likeness": false,
+			"subject": "a cube ship holding a small ship in a beam",
+			"notes": "yellow wireframe hologram in our own orange panel, the panel height follows the text"
+		},
+		"better-use": {
+			"likeness": false,
+			"subject": "a bald head in profile, half of it turning into machine parts",
+			"notes": "yellow wireframe hologram in our own orange panel, the panel height follows the text"
+		},
+		"world-ours": {
+			"likeness": false,
+			"subject": "a planet turning into blocks inside a cube",
+			"notes": "yellow wireframe hologram in our own orange panel, the panel height follows the text"
+		},
+		"parts": {
+			"likeness": false,
+			"subject": "a claw taking apart gears and a bolt",
+			"notes": "yellow wireframe hologram in our own orange panel, the panel height follows the text"
+		},
+		"useful": {
+			"likeness": false,
+			"subject": "a mechanical hand holding a ship, a crystal and a figure",
+			"notes": "yellow wireframe hologram in our own orange panel, the panel height follows the text"
+		},
+		"swarm": {
+			"likeness": false,
+			"subject": "five identical bald soldiers with one eyepiece each, in a wedge",
+			"notes": "yellow wireframe hologram in our own orange panel, the panel height follows the text"
+		},
+		"order": {
+			"likeness": false,
+			"subject": "many loose strands becoming one straight cable",
+			"notes": "yellow wireframe hologram in our own orange panel, the panel height follows the text"
+		},
+		"drive-back": {
+			"likeness": false,
+			"subject": "two defenders firing over a barricade",
+			"notes": "yellow wireframe hologram in our own orange panel, the panel height follows the text"
+		},
+		"gears": {
+			"likeness": false,
+			"subject": "two gears jammed and cracking",
+			"notes": "yellow wireframe hologram in our own orange panel, the panel height follows the text"
+		},
+		"nexus": {
+			"likeness": false,
+			"subject": "a hub station with six branching arms in a green nebula",
+			"notes": "upper part of the card, dark below"
+		},
+		"occupied": {
+			"likeness": false,
+			"subject": "a blue planet whose night side is covered by a green grid",
+			"notes": "upper part of the card, dark below"
+		},
+		"remade": {
+			"likeness": false,
+			"subject": "a planet half turned into a cube",
+			"notes": "upper part of the card, dark below"
+		},
+		"mission": {
+			"likeness": false,
+			"subject": "the queen's ship before a green sun, above endless rows of cubes",
+			"notes": "upper part of the card, dark below"
 		}
 	}
 }
