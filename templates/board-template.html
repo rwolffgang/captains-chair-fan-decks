@@ -177,8 +177,8 @@
 			/* ---- name plate --------------------------------------------- */
 			.plate-name {
 				position: absolute;
-				left: 550px;
-				width: 400px;
+				left: 583px;
+				width: 334px;
 				top: 405px;
 				text-align: center;
 				font: 400 30px/34px var(--wide);
@@ -464,7 +464,7 @@
 				root.insertAdjacentHTML('beforeend', foot())
 				// a long name gets smaller, not wider than its plate
 				const name = root.querySelector('.plate-name')
-				for (let fs = 30; name.scrollWidth > 400 && fs > 16; ) {
+				for (let fs = 30; name.scrollWidth > 334 && fs > 16; ) {
 					fs -= 1
 					name.style.fontSize = `${fs}px`
 				}
