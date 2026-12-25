@@ -190,7 +190,41 @@ npm run cards -- <pack>     # fetch art into work/<pack>/art/, render faces into
 ```
 
 Check every face on a contact sheet. Fix crops and positions, then re-run.
-`--force` re-downloads the sources.
+`--force` re-downloads the sources; `--only=01,05` renders just those cards.
+
+### What the template draws
+
+`templates/card-template.html` follows the printed cards' measurements. All
+sizes are CSS px at half the 1170 × 1636 face:
+
+| Part | Size |
+| ---- | ---- |
+| Name and suit bars | 42.5 high, from 24 and 71.5 down; text 31, starting 29 from the left edge |
+| Skill tabs | 95 × 71, the first 133 down |
+| Trait icons | 66.5, one every 56.5, 28 from the right edge; ribbons 42 wide |
+| Rules strips | 22 from the right edge, 7 apart, ending 66 above the bottom; left stripe 21.5 |
+| Rules text | 27.5 on lines of 36.5, with 9 more between two operations |
+| Footer band | 59.5 high; number and position plates 24.5 |
+
+- **Fonts** (all SIL Open Font License, cached in `work/fonts/`): Antonio for
+  names, labels and chips, Archivo Narrow for the rules text, Archivo for OR,
+  Michroma for the wide digits.
+- **Text conventions:** "may" and "Requires" come out in italics by themselves;
+  put `_…_` around a card name you want in italics. A count stays on the line
+  of its icon.
+- **Long text** shrinks until the strips are at most 420 px high, and a long name
+  until it clears the traits.
+- **The footer band** depends on `position_indicator`; the captain's card names
+  no position. A card with a Focus icon gets the coloured corner, and "?" as its
+  value when `glory` is null.
+- **The crew portrait** in the footer is the captain cut out of
+  `override/<captain's art key>` with macOS Vision (`tools/portrait.swift`,
+  macOS 14+), kept in `work/<pack>/portrait.png`. To use your own cut-out, save it
+  as `override/portrait.png` (560 × 512, transparent). Without either, the footer
+  has no portrait.
+- **Ours, not the print's:** the flavor line, the "Fan-made card" credit on the
+  right edge, and the band drawings. Don't add the publisher's copyright line or
+  logos.
 
 ## 6. Painted art with Codex
 
@@ -262,8 +296,8 @@ Art direction learned the hard way:
   face rendered from a still.
 - **Usage limit:** a ChatGPT Plus account stopped after about 20 paintings and
   reset some 3.5 hours later. Paint the characters first.
-- **Stale headless Chrome** holding `work/<pack>/chrome-profile` makes the
-  renderer fail with status 2 or hang: `pkill -9 -f "<pack>/chrome-profile"`.
+- **Stale headless Chrome** holding `work/<pack>/chrome-profile` can make the
+  renderer hang (it retries with a second and third profile): `pkill -9 -f "<pack>/chrome-profile"`.
 - **Lighting:** hats and dark scenes shadow the eyes. Ask for an even key
   light in `notes`.
 - **Real-world stand-ins** (NASA craft for fictional ships) get copied

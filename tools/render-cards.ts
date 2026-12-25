@@ -3,11 +3,13 @@
 //
 //   npm run cards -- <pack>                    # the Firefly pack
 //   npm run cards -- firefly --force   # re-download art
+//   npm run cards -- firefly --only=01,05     # just these card numbers
 //
 // Art sources are listed in packs/<pack>/art.json. The art sources
 // art/ and likeness/ stay in work/ (never committed); override/ is; the
 // rendered faces and the face map stay local (gitignored), like the STCC data:
 //   work/<pack>/art/        downloaded source images (+ credits.json)
+//   work/<pack>/portrait.png  the captain, cut out of the captain's painting
 //   work/<pack>/likeness/   stills you saved yourself (`file:likeness/…`)
 //   packs/<pack>/override/   your own images, by art key — they win;
 //                                    override/faces/<1MAL01-25>.jpg = a whole face
@@ -16,7 +18,7 @@
 // The game icons come from the fetched STCC data (`npm run fetch-stcc`).
 
 import { execFileSync } from 'node:child_process'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync, rmSync, statSync } from 'node:fs'
 import {
 	copyFile,
 	mkdir,
@@ -25,12 +27,19 @@ import {
 	rm,
 	writeFile,
 } from 'node:fs/promises'
-import { join, resolve } from 'node:path'
-import { fileURLToPath, pathToFileURL } from 'node:url'
+import { basename, join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { localFontsCss } from './fonts'
 import { GAMEPLAY_TRAITS, SPECIES_TRAITS } from './traits'
-import { BUILD_DIR, IMAGE_MAP as MAP, PACK, PACK_DIR, STCC_DIR, TEMPLATES, WORK as WORK_DIR } from './paths'
+import { BUILD_DIR, IMAGE_MAP as MAP, PACK, PACK_DIR, ROOT, STCC_DIR, TEMPLATES, WORK as WORK_DIR } from './paths'
 
 const FORCE = process.argv.includes('--force')
+/** `--only=01,05`: the card numbers within the pack to render; all without it. */
+const ONLY = process.argv
+	.find((a) => a.startsWith('--only='))
+	?.slice('--only='.length)
+	.split(',')
+	.map(Number)
 
 const TEMPLATE = join(TEMPLATES, 'card-template.html')
 const ICONS = join(STCC_DIR, 'icons')
@@ -248,6 +257,46 @@ async function override(key: string): Promise<string | null> {
 	}
 }
 
+/** The captain cut out of the captain's painting (macOS), for the footer of
+ *  every card in the pack; null when that isn't possible. Your own cut-out,
+ *  packs/<pack>/override/portrait.png (560 × 512), wins. */
+async function crewPortrait(cards: PackCard[]): Promise<string | null> {
+	const own = await override('portrait')
+	if (own !== null) return own
+	const key = cards.find((c) => c.suit === 'Captain')?.art
+	const painting = key === undefined ? null : await override(key)
+	if (painting === null) return null
+	const out = join(WORK, 'portrait.png')
+	if (existsSync(out) && statSync(out).mtimeMs > statSync(painting).mtimeMs)
+		return out
+	await rm(out, { force: true })
+	try {
+		execFileSync('swift', [join(ROOT, 'tools', 'portrait.swift'), painting, out], {
+			stdio: 'ignore',
+			timeout: 180_000,
+		})
+		return out
+	} catch {
+		console.warn('  no crew portrait (needs macOS 14 and a painted captain)')
+		return null
+	}
+}
+
+/** The icons the template recolours or takes apart, as SVG source. */
+async function iconSources(): Promise<Record<string, string>> {
+	const names = [
+		'focus/research',
+		'focus/influence',
+		'focus/military',
+		'token/vp',
+		'token/away-team',
+	]
+	const out: Record<string, string> = {}
+	for (const name of names)
+		out[name] = await readFile(join(ICONS, `${name}.svg`), 'utf8')
+	return out
+}
+
 /** `TIME_TRAVEL` → `time travel`, the spelling of the text's `[[tokens]]`. */
 const traitKey = (id: string): string => id.toLowerCase().replace(/_/g, ' ')
 
@@ -260,15 +309,21 @@ const SPEC: Record<string, string> = {
 
 function screenshot(html: string, png: string, attempt = 0): void {
 	try {
-		chrome(html, png)
+		rmSync(png, { force: true })
+		chrome(html, png, attempt)
 	} catch (err) {
-		// a headless Chrome now and then never exits; kill it and try again
+		// on a busy machine Chrome's shutdown watchdog ends it with status 2
+		// after it has written the screenshot: that one is good
+		if (existsSync(png) && readFileSync(png).subarray(-8).includes('IEND'))
+			return
+		// a headless Chrome now and then never exits; kill it and try again, with
+		// another profile, because its helpers can keep the first one locked
 		if (attempt >= 2) throw err
 		screenshot(html, png, attempt + 1)
 	}
 }
 
-function chrome(html: string, png: string): void {
+function chrome(html: string, png: string, attempt: number): void {
 	execFileSync(
 		CHROME!,
 		[
@@ -281,10 +336,10 @@ function chrome(html: string, png: string): void {
 			'--virtual-time-budget=8000',
 			'--allow-file-access-from-files',
 			`--screenshot=${png}`,
-			`--user-data-dir=${join(WORK, 'chrome-profile')}`,
+			`--user-data-dir=${join(WORK, attempt ? `chrome-profile-${attempt + 1}` : 'chrome-profile')}`,
 			pathToFileURL(html).href,
 		],
-		{ stdio: 'ignore', timeout: 45_000, killSignal: 'SIGKILL' },
+		{ stdio: 'ignore', timeout: 60_000, killSignal: 'SIGKILL' },
 	)
 }
 
@@ -334,11 +389,19 @@ async function main(): Promise<void> {
 	for (const t of GAMEPLAY_TRAITS)
 		traitGroup[traitKey(t)] = t === 'WILDCARD' ? 'variable' : 'other'
 
-	const template = await readFile(TEMPLATE, 'utf8')
+	// Chrome takes its screenshot before a remote font arrives: use local copies
+	const fonts = await localFontsCss()
+	const template = (await readFile(TEMPLATE, 'utf8')).replace(
+		/https:\/\/fonts\.googleapis\.com[^"]*/,
+		() => fonts,
+	)
+	const icons = await iconSources()
+	const portraitFile = await crewPortrait(pack.cards)
+	const portrait = portraitFile && pathToFileURL(portraitFile).href
 	const render = async (data: unknown, name: string): Promise<string> => {
-		const inject = `<script>window.ICON_BASE=${JSON.stringify(pathToFileURL(ICONS).href)};window.TRAIT_GROUP=${JSON.stringify(traitGroup)};window.CARD=${JSON.stringify(data)}</script>`
+		const inject = `<script>window.ICON_BASE=${JSON.stringify(pathToFileURL(ICONS).href)};window.ICON_SVG=${JSON.stringify(icons)};window.TRAIT_GROUP=${JSON.stringify(traitGroup)};window.CARD=${JSON.stringify(data)}</script>`
 		const html = join(HTML_DIR, `${name}.html`)
-		await writeFile(html, template.replace('<body>', `<body>${inject}`))
+		await writeFile(html, template.replace('<body>', () => `<body>${inject}`))
 		const png = join(OUT_DIR, `${name}.png`)
 		screenshot(html, png)
 		const out = compress(png)
@@ -357,10 +420,12 @@ async function main(): Promise<void> {
 						string
 					>)
 				: {},
-		).filter(([key]) => key.includes('/BOARD-')),
+		).filter(([key]) => ONLY !== undefined || key.includes('/BOARD-')),
 	)
 	for (const card of pack.cards) {
 		if (card.suit === 'Mission') continue
+		if (ONLY && !ONLY.includes(Number(/(\d+)\//.exec(card.card_number)?.[1])))
+			continue
 		let art: string | null = null
 		let artFull = false
 		let backdrop: string | null = null
@@ -419,13 +484,14 @@ async function main(): Promise<void> {
 			art,
 			backdrop,
 			artFull,
+			portrait,
 			artPosition: artFull ? '50% 0%' : spec?.position,
 			artSize: artFull ? 'cover' : spec?.size,
 			credit: `Fan-made card · not affiliated with any rights holder${artFull ? ' · Art: generated with ChatGPT' : credit ? ` · ${credit}` : ''}`,
 		}
 		const name = card.card_number.replace('/', '-')
 		const out = (await finishedFace(name)) ?? (await render(data, name))
-		images[card.card_number] = `${PACK}/${out.split('/').pop()}`
+		images[card.card_number] = `${PACK}/${basename(out)}`
 		console.log(`  ${card.card_number} ${card.name}`)
 	}
 
