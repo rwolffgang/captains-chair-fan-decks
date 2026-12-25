@@ -1,6 +1,6 @@
 {
 	"universe": "a cybernetic hive mind (original characters, no actor's likeness)",
-	"palette": "near-black metal, cold blue-grey skin, acid-green light and mist, a few small amber points; no purple",
+	"palette": "near-black metal, cold blue-grey skin, acid-green light and mist, a few small amber points; no purple; every drone of the hive is completely bald",
 	"art": {
 		"queen": {
 			"likeness": false,
@@ -19,17 +19,17 @@
 		},
 		"machine": {
 			"likeness": false,
-			"subject": "an android, an original character: ivory synthetic skin with panel seams, short copper hair, touching a patch of living skin on one cheek, a grey-black suit with ribbed cables",
+			"subject": "an android, an original character: ivory synthetic skin with panel seams, completely bald, touching a patch of living skin on one cheek, a grey-black suit with ribbed cables",
 			"notes": "framed like the captain; an invented face"
 		},
 		"transmitter": {
 			"likeness": false,
-			"subject": "a young man, an original character: brown skin, curly black hair, a branching black implant along the temple, worried eyes as if hearing a far voice, ribbed dark armour",
+			"subject": "a young man, an original character: brown skin, completely bald, a branching black implant over the temple and scalp, worried eyes as if hearing a far voice, ribbed dark armour",
 			"notes": "framed like the captain; an invented face"
 		},
 		"sleepers": {
 			"likeness": false,
-			"subject": "drones asleep in tall upright alcoves, a glowing green ring above each head, more rows receding into green mist",
+			"subject": "bald drones asleep in tall upright alcoves, a glowing green ring above each head, more rows receding into green mist",
 			"notes": "three alcoves in front, small invented faces"
 		},
 		"scout": {

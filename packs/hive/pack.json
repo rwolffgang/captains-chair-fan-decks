@@ -244,8 +244,8 @@
 			"flavor": "Every side is the front."
 		},
 		{
-			"id": "hive-scout-globe",
-			"name": "Scout Globe",
+			"id": "hive-scout-sphere",
+			"name": "Scout Sphere",
 			"suit": "Ship",
 			"source": "The Hive",
 			"game_box": "The Hive (fan-made)",
