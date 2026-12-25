@@ -146,7 +146,7 @@
 		},
 		{
 			"id": "hive-cube-1",
-			"name": "Cube",
+			"name": "Cube (1)",
 			"suit": "Ship",
 			"source": "The Hive",
 			"game_box": "The Hive (fan-made)",
@@ -178,7 +178,7 @@
 		},
 		{
 			"id": "hive-cube-2",
-			"name": "Cube",
+			"name": "Cube (2)",
 			"suit": "Ship",
 			"source": "The Hive",
 			"game_box": "The Hive (fan-made)",
@@ -210,7 +210,7 @@
 		},
 		{
 			"id": "hive-cube-3",
-			"name": "Cube",
+			"name": "Cube (3)",
 			"suit": "Ship",
 			"source": "The Hive",
 			"game_box": "The Hive (fan-made)",
