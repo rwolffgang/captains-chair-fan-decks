@@ -327,6 +327,21 @@ function chrome(html: string, png: string, attempt: number): void {
 	)
 }
 
+/** Is the band along the bottom edge painted? Nothing there is transparent
+ *  but the rounded corners. True where ImageMagick isn't installed. */
+function hasFooter(png: string): boolean {
+	try {
+		const opacity = execFileSync(
+			'magick',
+			[png, '-alpha', 'set', '-gravity', 'South', '-crop', '900x40+0+20', '+repage', '-format', '%[fx:mean.a]', 'info:'],
+			{ encoding: 'utf8' },
+		)
+		return Number(opacity) > 0.99
+	} catch {
+		return true
+	}
+}
+
 /** PNG → JPEG with macOS `sips` when available (≈10× smaller); else keep PNG. */
 function compress(png: string): string {
 	const jpg = png.replace(/\.png$/, '.jpg')
@@ -383,7 +398,12 @@ async function main(): Promise<void> {
 		const html = join(HTML_DIR, `${name}.html`)
 		await writeFile(html, template.replace('<body>', () => `<body>${inject}`))
 		const png = join(OUT_DIR, `${name}.png`)
-		screenshot(html, png)
+		// on a busy machine Chrome now and then paints the page only in part
+		for (let attempt = 0; ; attempt++) {
+			screenshot(html, png)
+			if (hasFooter(png)) break
+			if (attempt >= 2) throw new Error(`${name}: the footer stays blank`)
+		}
 		const out = compress(png)
 		if (out !== png) await rm(png, { force: true })
 		return out
