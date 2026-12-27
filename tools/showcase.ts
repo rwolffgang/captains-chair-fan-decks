@@ -204,7 +204,7 @@ function hero(
 ): string {
 	const chips = [
 		`<span class="chip"><b>${count}</b> cards</span>`,
-		`<span class="chip"><b>${missions.length}</b> missions</span>`,
+		`<span class="chip"><b>${missions.length}</b> mission${missions.length === 1 ? '' : 's'}</span>`,
 		...(sc.stat === undefined
 			? []
 			: [
@@ -251,12 +251,14 @@ function crew(
 	faces: string[],
 ): string {
 	const w = 2400
-	const cw = 228
-	const ch = cw * RATIO
 	const gap = 22
 	// three rows, the longer ones first (25 → 9, 8, 8)
 	const base = Math.floor(faces.length / 3)
 	const sizes = [0, 1, 2].map((r) => base + (r < faces.length % 3 ? 1 : 0))
+	// 228 px cards for a 25-card deck; a bigger deck (the Hive's 32) gets
+	// smaller ones, so its longest row still fits with 80 px either side
+	const cw = Math.min(228, Math.floor((w - 160 - (sizes[0] - 1) * gap) / sizes[0]))
+	const ch = cw * RATIO
 	const rows = sizes.map((n, r) => {
 		const start = sizes.slice(0, r).reduce((a, b) => a + b, 0)
 		return faces.slice(start, start + n)

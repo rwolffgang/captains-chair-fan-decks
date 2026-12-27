@@ -12,6 +12,14 @@ graphics, the crew boards, a showcase site and the scripts that make them.
 | SHE  | Babylon 5 (_Babylon 5_)              | Captain John Sheridan  | 25    |
 | ADA  | Galactica (_Battlestar Galactica_)   | Commander William Adama | 25   |
 | ACA  | Academy (_Star Trek_, a learning deck) | Academy Commandant    | 25    |
+| BQN  | The Hive (a hive-mind crew, house rules) | Queen of the Hive    | 32    |
+
+The Hive (BQN) is the exception to "only the game's rules": it plays with
+drones instead of actions, one Collective track instead of the three
+Specialties and an Assimilated pile instead of a Log. Those are our own house
+rules, made after the publisher's preview of an official deck that isn't out
+yet; they are written up, and played, in Ready Room. Two-player games only, and
+the Hive always goes second.
 
 ## A note on balance
 
