@@ -157,5 +157,29 @@
 			"subject": "a grid of identical round heads, one in the middle turned away and shining brighter",
 			"notes": "glowing red-white symbol on our own red machinery background"
 		}
+	},
+	"showcase": {
+		"eyebrow": "A fan-made hive-mind crew",
+		"title": "Hive",
+		"subtitle": "Queen of the Hive",
+		"pitch": "One mind, many drones. Expend drones instead of taking actions, climb the Collective and assimilate the opponent&rsquo;s cards &mdash; whatever she takes becomes hers.",
+		"fan": [
+			"09",
+			"03",
+			"06",
+			"01",
+			"27",
+			"25",
+			"04"
+		],
+		"accent": "#8dff5a",
+		"accent2": "#2f9e4f",
+		"shade": "4,12,7",
+		"stat": "50.3% vs. the other crews",
+		"background": "a vast cube-shaped cybernetic starship made of dark interlocking machinery and conduits drifting out of a cold green-lit nebula, acid-green light leaking through its lattice hull, a small sphere-shaped escort ship nearby, near-black metal and blue-grey shadows, a few tiny amber lights, no people, no text, no logos"
+	},
+	"boards": {
+		"position": "50% 40%",
+		"captain": "QUEEN"
 	}
 }

@@ -231,6 +231,38 @@
 				left: 0;
 				top: 0;
 			}
+			.band .num.start {
+				z-index: 1;
+				color: #0b1a0d;
+				-webkit-text-stroke: 1.2px #0b1a0d;
+				text-shadow: none;
+			}
+			.band .num.start::before {
+				/* the marker's starting space */
+				content: '';
+				position: absolute;
+				inset: -1px 20px -3px;
+				z-index: -1;
+				border-radius: 11px;
+				background: #c9ff9a;
+				box-shadow: 0 0 10px rgba(170, 255, 120, 0.8);
+			}
+			.band svg.bonus {
+				position: absolute;
+				top: 28px;
+				width: 44px;
+				height: 44px;
+			}
+			.band .more {
+				position: absolute;
+				top: 108px;
+				width: 160px;
+				font: 400 15px/19px var(--wide);
+				letter-spacing: 0.04em;
+				color: #d9ffc8;
+				text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+				white-space: pre-line;
+			}
 			.band svg.mult {
 				position: absolute;
 				top: 32px;
@@ -313,20 +345,27 @@
 					haze: 'rgba(226,24,30,.56)',
 					base: ['#571011', '#3a0000', '#300001', '#240000', '#730101', '#260000', '#330001', '#3d0201', '#5c0a08'],
 				},
+				// one track in the hive's acid green (a COLLECTIVE crew, BQN)
+				COLLECTIVE: {
+					key: 'collective',
+					lit: [104, 236, 74],
+					haze: 'rgba(84,214,70,.42)',
+					base: ['#1c5a1c', '#0b3a0c', '#041f06', '#041f06', '#106a16', '#041f06', '#052207', '#0b3a0c', '#185a1a'],
+				},
 			}
 			const BASE_AT = [0, 14, 52, 84, 110, 138, 176, 205, 225]
 
 			/** The hole a track's slider sits in: a bar with notches up over every
 			 *  other column and down between them. One cut goes through both sides
 			 *  of a board, so the Basic side has the mirror image. */
-			function slotPath() {
+			function slotPath(n = 16) {
 				const [top, tabTop, bot, tabBot] = [103, 85, 165, 183]
 				const edge = (i) => 85.5 + i * 83.125
 				const up = (i) => i % 2 === (B.side === 'BASIC' ? 0 : 1)
 				let d = `M${edge(0)} ${up(0) ? tabTop : top}`
-				for (let i = 0; i < 16; i++)
+				for (let i = 0; i < n; i++)
 					d += ` V${up(i) ? tabTop : top} H${edge(i + 1)}`
-				for (let i = 15; i >= 0; i--)
+				for (let i = n - 1; i >= 0; i--)
 					d += ` V${up(i) ? bot : tabBot} H${edge(i)}`
 				return d + ' Z'
 			}
@@ -336,15 +375,25 @@
 				return `<svg class="mult" viewBox="0 0 38 34" style="overflow:visible"><g stroke="#fff" stroke-width="1.5" stroke-linejoin="round"><ellipse cx="19" cy="18" rx="17.2" ry="12.6" fill="#fff" stroke="#3c93b8" stroke-width="1"/><path d="M8 24 L6 33.5 L18 29 Z" fill="#fff" stroke="none"/><path d="M19 0 L24.5 10 H13.5 Z" fill="#7cc4dc" stroke-width="1"/></g><text x="19" y="25.6" text-anchor="middle" font-family="Archivo Narrow" font-weight="700" font-size="21.5" letter-spacing="-.6">X${esc(n)}</text></svg>`
 			}
 
+			/** A Collective bonus: the token it gives, in a dark disc. */
+			function bonus(kind) {
+				const src = kind === 'action' ? 'token/action.svg' : RES[kind]
+				return `<svg class="bonus" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20.5" fill="#06140a" stroke="#b9f7a0" stroke-width="2"/><image href="${ICONS}/${src}" x="7" y="7" width="30" height="30"/></svg>`
+			}
+
+			/** `track.steps`: the spaces this band shows, from the left (0–15 for a
+			 *  Specialty; a Collective crew's 0–40 runs over three bands). */
 			function band(track, top) {
 				const T = TRACK[track.specialty]
+				const steps = track.steps ?? Array.from({ length: 16 }, (_, i) => i)
+				const n = steps.length
 				const el = document.createElement('div')
 				el.className = 'band'
 				el.style.top = `${top}px`
 				const stops = T.base.map((c, i) => `${c} ${BASE_AT[i]}px`).join(',')
 				let html = `<i style="background:linear-gradient(180deg,${stops})"></i>
 					<i style="background:linear-gradient(90deg,transparent 8%,${T.haze} 46%,${T.haze} 54%,transparent 92%)"></i>`
-				for (let i = 0; i < 16; i++) {
+				for (let i = 0; i < n; i++) {
 					const lit = FALLOFF.map(([y, p]) => {
 						const k = LIGHT[i] ** p
 						return `rgb(${T.lit.map((v) => Math.round(v * k)).join(',')}) ${y}px`
@@ -355,20 +404,31 @@
 				if (T.key !== 'research')
 					html += `<i style="background:radial-gradient(ellipse 520px 26px at 50% ${T.key === 'military' ? 80 : 56}px,rgba(255,236,170,${T.key === 'military' ? 0.24 : 0.36}),transparent)"></i>`
 				const g = GLYPH[T.key]
-				html += g
+				html += T.key === 'collective'
+					? `<img class="glyph" src="${ICONS}/${RES.collective}" alt="" style="object-fit:contain">`
+					: g
 					? `<svg class="glyph" viewBox="${viewBox(g.box)}"><g fill="${SPEC_COLOR[T.key].edge}">${g.bg.replace(/fill="[^"]*"/g, '')}</g>${g.fg}</svg>`
 					: `<img class="glyph" src="${ICONS}/focus/${T.key}.svg" alt="">`
-				html += `<svg class="slot" width="1500" height="225"><path d="${slotPath()}" fill="#080c17" stroke="#000" stroke-width="3"/>
+				html += `<svg class="slot" width="1500" height="225"><path d="${slotPath(n)}" fill="#080c17" stroke="#000" stroke-width="3"/>
 					<g fill="none"><path d="M0 1.5 H1500" stroke="rgba(255,250,215,.55)" stroke-width="3"/><path d="M0 4 H1500" stroke="rgba(0,0,0,.5)" stroke-width="1.5"/><path d="M0 221 H1500" stroke="rgba(200,240,250,.4)" stroke-width="2.5"/><path d="M0 218.8 H1500 M0 224 H1500" stroke="rgba(0,0,0,.6)" stroke-width="1.8"/></g></svg>`
-				for (let i = 0; i < 16; i++) {
-					html += `<div class="num" style="left:${colX(i) - PITCH / 2}px">${i}</div>`
-					const m = track.multipliers[i]
+				steps.forEach((step, i) => {
+					const start = step === track.start
+					html += `<div class="num${start ? ' start' : ''}" style="left:${colX(i) - PITCH / 2}px">${step}</div>`
+					const m = track.multipliers[step]
 					if (m !== undefined)
 						html += multiplier(m).replace(
 							'style="',
 							`style="left:${colX(i) - 17}px;`,
 						)
-				}
+					const b = track.bonuses?.[step]
+					if (b !== undefined)
+						html += bonus(b).replace(
+							'class="bonus"',
+							`class="bonus" style="left:${colX(i) - 22}px"`,
+						)
+				})
+				if (track.more)
+					html += `<div class="more" style="left:${colX(n) - 30}px">${track.more}</div>`
 				el.innerHTML = html
 				return el
 			}
@@ -434,6 +494,26 @@
 				</div>`
 			}
 
+			/** The bands to draw: the three Specialty tracks, or a Collective
+			 *  crew's one track split over three rows of 14 spaces. */
+			function collectiveRows(b) {
+				const c = b.collective
+				if (!c) return b.tracks
+				const per = Math.ceil((c.max + 1) / 3)
+				return [0, 1, 2].map((r) => {
+					const from = r * per
+					const to = Math.min(c.max, from + per - 1)
+					return {
+						specialty: 'COLLECTIVE',
+						steps: Array.from({ length: to - from + 1 }, (_, i) => from + i),
+						start: c.start,
+						multipliers: c.multipliers,
+						bonuses: c.bonuses,
+						more: r < 2 ? `${to + 1} ▶\nnext row` : 'COLLECTIVE\nmax ' + c.max,
+					}
+				})
+			}
+
 			function build() {
 				const root = document.getElementById('board')
 				const art = (cls, position) =>
@@ -446,7 +526,7 @@
 					html += `<div class="phases">
 						<div>1. Resupply</div>
 						<div>2. Control (max: 1)</div>
-						<div>3. Actions (3)</div>
+						<div>3. Actions (${B.collective ? '1 + drones' : 3})</div>
 						<div>4. Clean-up</div>
 						<div class="sub">A. Resolve Stardate</div>
 						<div class="sub">B. Place Glory</div>
@@ -460,7 +540,7 @@
 				html += plate()
 				html += `<div class="plate-name">${esc(B.captain)}</div>`
 				root.innerHTML = html
-				B.tracks.forEach((t, i) => root.appendChild(band(t, 452 + i * 225)))
+				collectiveRows(B).forEach((t, i) => root.appendChild(band(t, 452 + i * 225)))
 				root.insertAdjacentHTML('beforeend', foot())
 				// a long name gets smaller, not wider than its plate
 				const name = root.querySelector('.plate-name')

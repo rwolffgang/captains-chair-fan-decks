@@ -333,7 +333,12 @@ Advanced), so keep those too.
 (mission names and text). The art is `override/board-basic.*` /
 `board-advanced.*` if you made one, else the showcase backgrounds. The optional
 `boards` block of `art.json` sets `position` (CSS background-position, one
-value or `{ "basic", "advanced" }`) and `accent`. For printing:
+value or `{ "basic", "advanced" }`), `accent` and `captain` (the name plate,
+when the captain's surname isn't the right word: the Hive's says QUEEN). A
+board with a `collective` block (the Hive) has one track from 0 to its `max`
+instead of the three Specialties: it runs over the three bands, 14 spaces a
+row, with the starting space lit and each bonus (a drone, Glory, an action) as
+its token on its space. Such a crew has only a Basic side. For printing:
 `work/<pack>/print/board-<side>.pdf` at 11 in wide (fits US Letter;
 `--width=10.6in` for A4). Print at 100 %.
 

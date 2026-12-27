@@ -59,6 +59,23 @@ interface BoardDef {
 		multipliers: { step: number; value: number }[]
 	}[]
 	missions: { index: number; cardId: string; vp: number }[]
+	/** a crew with one Collective track instead of the three (BQN) */
+	collective?: {
+		start: number
+		max: number
+		multipliers: { step: number; value: number }[]
+		bonuses: { at: number; effect: { k: string; res?: string } }[]
+	}
+}
+
+/** What a Collective bonus gives, as the icon key the template draws. */
+function bonusIcon(effect: { k: string; res?: string }): string {
+	if (effect.k === 'DRONE') return 'drone'
+	if (effect.k === 'GAIN_ACTION') return 'action'
+	if (effect.k === 'GAIN_RESOURCE' && effect.res === 'GLO') return 'glory'
+	if (effect.k === 'GAIN_RESOURCE' && effect.res === 'DIL') return 'dilithium'
+	if (effect.k === 'GAIN_RESOURCE' && effect.res === 'LAT') return 'latinum'
+	throw new Error(`no board icon for a Collective bonus ${JSON.stringify(effect)}`)
 }
 
 interface PackCard {
@@ -73,6 +90,8 @@ interface BoardsSpec {
 	position?: string | Partial<Record<'basic' | 'advanced', string>>
 	/** colour of the frame lines over the art */
 	accent?: string
+	/** the name plate, when the captain's surname isn't the right word */
+	captain?: string
 }
 
 const traitKey = (id: string): string => id.toLowerCase().replace(/_/g, ' ')
@@ -190,6 +209,7 @@ async function main(): Promise<void> {
 		traitGroup[traitKey(t)] = t === 'WILDCARD' ? 'variable' : 'other'
 
 	const spec = manifest.boards ?? {}
+	const plate = spec.captain ?? surname
 	const accent = spec.accent ?? manifest.showcase?.accent ?? '#f29a3a'
 	const position = (side: Side): string =>
 		typeof spec.position === 'string'
@@ -220,7 +240,7 @@ async function main(): Promise<void> {
 			})
 		const data = {
 			side: board.side,
-			captain: surname,
+			captain: plate,
 			art: await artFor(board.side),
 			artPosition: position(board.side),
 			accent,
@@ -231,6 +251,19 @@ async function main(): Promise<void> {
 					t.multipliers.map((m) => [m.step, m.value]),
 				),
 			})),
+			collective:
+				board.collective === undefined
+					? null
+					: {
+							start: board.collective.start,
+							max: board.collective.max,
+							multipliers: Object.fromEntries(
+								board.collective.multipliers.map((m) => [m.step, m.value]),
+							),
+							bonuses: Object.fromEntries(
+								board.collective.bonuses.map((b) => [b.at, bonusIcon(b.effect)]),
+							),
+						},
 		}
 		const name = `board-${board.side.toLowerCase()}`
 		const inject = `<script>window.ICON_BASE=${JSON.stringify(pathToFileURL(ICONS).href)};window.ICON_SVG=${JSON.stringify(icons)};window.TRAIT_GROUP=${JSON.stringify(traitGroup)};window.BOARD=${JSON.stringify(data)}</script>`

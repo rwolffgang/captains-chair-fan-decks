@@ -1,0 +1,196 @@
+[
+	{
+		"deck": "BQN",
+		"side": "BASIC",
+		"progress": {
+			"k": "COLLECTIVE"
+		},
+		"collective": {
+			"start": 3,
+			"max": 40,
+			"multipliers": [
+				{
+					"step": 12,
+					"value": 1
+				},
+				{
+					"step": 22,
+					"value": 2
+				},
+				{
+					"step": 28,
+					"value": 3
+				},
+				{
+					"step": 33,
+					"value": 4
+				}
+			],
+			"bonuses": [
+				{
+					"at": 7,
+					"effect": {
+						"k": "DRONE",
+						"verb": "GAIN",
+						"count": 1
+					}
+				},
+				{
+					"at": 15,
+					"effect": {
+						"k": "GAIN_RESOURCE",
+						"res": "GLO",
+						"amount": 1
+					}
+				},
+				{
+					"at": 20,
+					"effect": {
+						"k": "DRONE",
+						"verb": "GAIN",
+						"count": 1
+					}
+				},
+				{
+					"at": 25,
+					"effect": {
+						"k": "GAIN_RESOURCE",
+						"res": "GLO",
+						"amount": 1
+					}
+				},
+				{
+					"at": 30,
+					"effect": {
+						"k": "DRONE",
+						"verb": "GAIN",
+						"count": 1
+					}
+				},
+				{
+					"at": 31,
+					"effect": {
+						"k": "GAIN_ACTION",
+						"amount": 1
+					}
+				},
+				{
+					"at": 35,
+					"effect": {
+						"k": "GAIN_RESOURCE",
+						"res": "GLO",
+						"amount": 1
+					}
+				}
+			]
+		},
+		"twoPlayerOnly": true,
+		"playsSecond": true,
+		"tracks": [],
+		"missions": [
+			{
+				"index": 0,
+				"cardId": "1BQN/M1",
+				"goal": {
+					"k": "AND",
+					"terms": [
+						{
+							"k": "COLLECTIVE_AT_LEAST",
+							"value": 40
+						},
+						{
+							"k": "COMPARE",
+							"op": "GE",
+							"a": {
+								"k": "DRONES"
+							},
+							"b": 6
+						},
+						{
+							"k": "COMPARE",
+							"op": "GE",
+							"a": {
+								"k": "SPECIES_ASSIMILATED"
+							},
+							"b": 10
+						},
+						{
+							"k": "COUNT_AT_LEAST",
+							"query": {
+								"zones": ["NEUTRAL_LOCATIONS"],
+								"filter": {
+									"suits": ["LOCATION"]
+								},
+								"secured": "NEUTRAL",
+								"withShip": {
+									"ids": ["1BQN10-32"]
+								}
+							},
+							"value": 1
+						}
+					]
+				},
+				"reward": {
+					"k": "SEQ",
+					"steps": [
+						{
+							"k": "TAKE_CONTROL",
+							"target": {
+								"zones": ["NEUTRAL_LOCATIONS"],
+								"filter": {
+									"suits": ["LOCATION"]
+								},
+								"secured": "NEUTRAL",
+								"withShip": {
+									"ids": ["1BQN10-32"]
+								}
+							}
+						},
+						{
+							"k": "ASSIMILATE",
+							"target": {
+								"zones": [
+									{
+										"k": "CAPTAIN",
+										"seat": 1
+									}
+								]
+							}
+						},
+						{
+							"k": "ASSIMILATE",
+							"target": {
+								"zones": [
+									{
+										"k": "FLEET",
+										"seat": 1
+									},
+									{
+										"k": "DUTY_OFFICER",
+										"seat": 1
+									},
+									{
+										"k": "STAGING",
+										"seat": 1
+									},
+									{
+										"k": "LOCATION_AREA",
+										"seat": 0
+									}
+								]
+							},
+							"count": {
+								"k": "UP_TO",
+								"max": 2
+							}
+						},
+						{
+							"k": "END_GAME"
+						}
+					]
+				},
+				"vp": 0
+			}
+		]
+	}
+]
