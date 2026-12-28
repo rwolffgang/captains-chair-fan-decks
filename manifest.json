@@ -1,7 +1,7 @@
 {
 	"repo": "rwolffgang/captains-chair-fan-decks",
 	"baseUrl": "https://rwolffgang.github.io/captains-chair-fan-decks/",
-	"updatedAt": "2026-12-27T22:03:31.868Z",
+	"updatedAt": "2026-12-28T08:48:10.883Z",
 	"packs": [
 		{
 			"pack": "academy",
@@ -121,6 +121,44 @@
 			]
 		},
 		{
+			"pack": "borg",
+			"deck": "BQN",
+			"title": "The Hive (fan-made crew deck)",
+			"universe": "A hive mind",
+			"crew": "Hive",
+			"captain": {
+				"id": "borg-queen-of-the-hive",
+				"name": "Queen of the Hive",
+				"slug": "the-hive"
+			},
+			"subtitle": "Queen of the Hive",
+			"pitch": "One mind, many drones. Expend drones instead of taking actions, climb the Collective and assimilate the opponent’s cards — whatever she takes becomes hers.",
+			"accent": "#8dff5a",
+			"accent2": "#2f9e4f",
+			"cards": 32,
+			"missions": 1,
+			"json": "borg.json",
+			"img": "img/borg/",
+			"boards": {
+				"basic": "img/guides/the-hive/the-hive-board-basic.jpg"
+			},
+			"showcase": {
+				"hero": "img/misc/borg-hero.jpg",
+				"crew": "img/misc/borg-crew.jpg",
+				"social": "img/misc/borg-social.jpg",
+				"background": "img/misc/borg-background.jpg"
+			},
+			"fan": [
+				"borg-scout-sphere",
+				"borg-the-spokesman",
+				"borg-cube-1",
+				"borg-queen-of-the-hive",
+				"borg-hive-nexus",
+				"borg-spread-the-swarm",
+				"borg-the-tempted-machine"
+			]
+		},
+		{
 			"pack": "firefly",
 			"deck": "MAL",
 			"title": "Firefly (fan-made crew deck)",
@@ -196,44 +234,6 @@
 				"galactica-apollo",
 				"galactica-athena",
 				"galactica-viper"
-			]
-		},
-		{
-			"pack": "hive",
-			"deck": "BQN",
-			"title": "The Hive (fan-made crew deck)",
-			"universe": "A hive mind",
-			"crew": "Hive",
-			"captain": {
-				"id": "hive-queen-of-the-hive",
-				"name": "Queen of the Hive",
-				"slug": "the-hive"
-			},
-			"subtitle": "Queen of the Hive",
-			"pitch": "One mind, many drones. Expend drones instead of taking actions, climb the Collective and assimilate the opponent’s cards — whatever she takes becomes hers.",
-			"accent": "#8dff5a",
-			"accent2": "#2f9e4f",
-			"cards": 32,
-			"missions": 1,
-			"json": "hive.json",
-			"img": "img/hive/",
-			"boards": {
-				"basic": "img/guides/the-hive/the-hive-board-basic.jpg"
-			},
-			"showcase": {
-				"hero": "img/misc/hive-hero.jpg",
-				"crew": "img/misc/hive-crew.jpg",
-				"social": "img/misc/hive-social.jpg",
-				"background": "img/misc/hive-background.jpg"
-			},
-			"fan": [
-				"hive-scout-sphere",
-				"hive-the-spokesman",
-				"hive-cube-1",
-				"hive-queen-of-the-hive",
-				"hive-hive-nexus",
-				"hive-spread-the-swarm",
-				"hive-the-tempted-machine"
 			]
 		}
 	]

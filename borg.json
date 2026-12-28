@@ -1,6 +1,6 @@
 [
 	{
-		"id": "hive-queen-of-the-hive",
+		"id": "borg-queen-of-the-hive",
 		"name": "Queen of the Hive",
 		"suit": "Captain",
 		"source": "The Hive",
@@ -25,10 +25,10 @@
 		"away_team": "4+",
 		"drones": true,
 		"flavor": "One mind speaks. The rest is hands.",
-		"filename": "hive-queen-of-the-hive.jpg"
+		"filename": "borg-queen-of-the-hive.jpg"
 	},
 	{
-		"id": "hive-sleeping-drones",
+		"id": "borg-sleeping-drones",
 		"name": "Sleeping Drones",
 		"suit": "Status",
 		"source": "The Hive",
@@ -48,10 +48,10 @@
 			"reward": ""
 		},
 		"flavor": "Row upon row, all of them waiting.",
-		"filename": "hive-sleeping-drones.jpg"
+		"filename": "borg-sleeping-drones.jpg"
 	},
 	{
-		"id": "hive-the-spokesman",
+		"id": "borg-the-spokesman",
 		"name": "The Spokesman",
 		"suit": "Person",
 		"source": "The Hive",
@@ -79,10 +79,10 @@
 			"reward": ""
 		},
 		"flavor": "The face you knew, with somebody else's words.",
-		"filename": "hive-the-spokesman.jpg"
+		"filename": "borg-the-spokesman.jpg"
 	},
 	{
-		"id": "hive-the-tempted-machine",
+		"id": "borg-the-tempted-machine",
 		"name": "The Tempted Machine",
 		"suit": "Person",
 		"source": "The Hive",
@@ -110,10 +110,10 @@
 			"reward": ""
 		},
 		"flavor": "A patch of living skin, and a very good offer.",
-		"filename": "hive-the-tempted-machine.jpg"
+		"filename": "borg-the-tempted-machine.jpg"
 	},
 	{
-		"id": "hive-the-young-transmitter",
+		"id": "borg-the-young-transmitter",
 		"name": "The Young Transmitter",
 		"suit": "Person",
 		"source": "The Hive",
@@ -141,10 +141,10 @@
 			"reward": ""
 		},
 		"flavor": "He heard them long before they came.",
-		"filename": "hive-the-young-transmitter.jpg"
+		"filename": "borg-the-young-transmitter.jpg"
 	},
 	{
-		"id": "hive-cube-1",
+		"id": "borg-cube-1",
 		"name": "Cube (1)",
 		"suit": "Ship",
 		"source": "The Hive",
@@ -173,10 +173,10 @@
 			"reward": ""
 		},
 		"flavor": "No bow, no bridge, no hurry.",
-		"filename": "hive-cube-1.jpg"
+		"filename": "borg-cube-1.jpg"
 	},
 	{
-		"id": "hive-cube-2",
+		"id": "borg-cube-2",
 		"name": "Cube (2)",
 		"suit": "Ship",
 		"source": "The Hive",
@@ -205,10 +205,10 @@
 			"reward": ""
 		},
 		"flavor": "It does not turn to face you. It has no face.",
-		"filename": "hive-cube-2.jpg"
+		"filename": "borg-cube-2.jpg"
 	},
 	{
-		"id": "hive-cube-3",
+		"id": "borg-cube-3",
 		"name": "Cube (3)",
 		"suit": "Ship",
 		"source": "The Hive",
@@ -237,10 +237,10 @@
 			"reward": ""
 		},
 		"flavor": "Every side is the front.",
-		"filename": "hive-cube-3.jpg"
+		"filename": "borg-cube-3.jpg"
 	},
 	{
-		"id": "hive-scout-sphere",
+		"id": "borg-scout-sphere",
 		"name": "Scout Sphere",
 		"suit": "Ship",
 		"source": "The Hive",
@@ -262,10 +262,10 @@
 			"reward": ""
 		},
 		"flavor": "It rolls ahead and reports back.",
-		"filename": "hive-scout-sphere.jpg"
+		"filename": "borg-scout-sphere.jpg"
 	},
 	{
-		"id": "hive-queen-s-own-vessel",
+		"id": "borg-queen-s-own-vessel",
 		"name": "Queen's Own Vessel",
 		"suit": "Ship",
 		"source": "The Hive",
@@ -287,10 +287,10 @@
 			"reward": ""
 		},
 		"flavor": "Smaller than the others. Follow it anyway.",
-		"filename": "hive-queen-s-own-vessel.jpg"
+		"filename": "borg-queen-s-own-vessel.jpg"
 	},
 	{
-		"id": "hive-tending-vessel",
+		"id": "borg-tending-vessel",
 		"name": "Tending Vessel",
 		"suit": "Ship",
 		"source": "The Hive",
@@ -314,10 +314,10 @@
 			"reward": ""
 		},
 		"flavor": "Damage is a kind of appetite.",
-		"filename": "hive-tending-vessel.jpg"
+		"filename": "borg-tending-vessel.jpg"
 	},
 	{
-		"id": "hive-wake-up-hub",
+		"id": "borg-wake-up-hub",
 		"name": "Wake-Up Hub",
 		"suit": "Cargo",
 		"source": "The Hive",
@@ -343,10 +343,10 @@
 			"reward": ""
 		},
 		"flavor": "The hum changes pitch, and eyes open.",
-		"filename": "hive-wake-up-hub.jpg"
+		"filename": "borg-wake-up-hub.jpg"
 	},
 	{
-		"id": "hive-stripped-hull-plates",
+		"id": "borg-stripped-hull-plates",
 		"name": "Stripped Hull Plates",
 		"suit": "Cargo",
 		"source": "The Hive",
@@ -370,10 +370,10 @@
 			"reward": ""
 		},
 		"flavor": "Somebody's ship, until this morning.",
-		"filename": "hive-stripped-hull-plates.jpg"
+		"filename": "borg-stripped-hull-plates.jpg"
 	},
 	{
-		"id": "hive-conduit-mouth",
+		"id": "borg-conduit-mouth",
 		"name": "Conduit Mouth",
 		"suit": "Cargo",
 		"source": "The Hive",
@@ -397,10 +397,10 @@
 			"reward": ""
 		},
 		"flavor": "Green light, and then they are here.",
-		"filename": "hive-conduit-mouth.jpg"
+		"filename": "borg-conduit-mouth.jpg"
 	},
 	{
-		"id": "hive-injection-tubules",
+		"id": "borg-injection-tubules",
 		"name": "Injection Tubules",
 		"suit": "Cargo",
 		"source": "The Hive",
@@ -424,10 +424,10 @@
 			"reward": ""
 		},
 		"flavor": "It only hurts while you are still you.",
-		"filename": "hive-injection-tubules.jpg"
+		"filename": "borg-injection-tubules.jpg"
 	},
 	{
-		"id": "hive-species-of-no-interest",
+		"id": "borg-species-of-no-interest",
 		"name": "Species of No Interest",
 		"suit": "Ally",
 		"source": "The Hive",
@@ -451,10 +451,10 @@
 			"reward": ""
 		},
 		"flavor": "Assessed, catalogued, and flown past.",
-		"filename": "hive-species-of-no-interest.jpg"
+		"filename": "borg-species-of-no-interest.jpg"
 	},
 	{
-		"id": "hive-outmatched-colony",
+		"id": "borg-outmatched-colony",
 		"name": "Outmatched Colony",
 		"suit": "Ally",
 		"source": "The Hive",
@@ -478,10 +478,10 @@
 			"reward": ""
 		},
 		"flavor": "They voted to fight. It took an afternoon.",
-		"filename": "hive-outmatched-colony.jpg"
+		"filename": "borg-outmatched-colony.jpg"
 	},
 	{
-		"id": "hive-stray-traders",
+		"id": "borg-stray-traders",
 		"name": "Stray Traders",
 		"suit": "Ally",
 		"source": "The Hive",
@@ -507,10 +507,10 @@
 			"reward": ""
 		},
 		"flavor": "Wrong corridor, wrong day.",
-		"filename": "hive-stray-traders.jpg"
+		"filename": "borg-stray-traders.jpg"
 	},
 	{
-		"id": "hive-nothing-is-wasted",
+		"id": "borg-nothing-is-wasted",
 		"name": "Nothing Is Wasted",
 		"suit": "Directive",
 		"source": "The Hive",
@@ -535,10 +535,10 @@
 			"reward": ""
 		},
 		"flavor": "Not even the parts you would throw away.",
-		"filename": "hive-nothing-is-wasted.jpg"
+		"filename": "borg-nothing-is-wasted.jpg"
 	},
 	{
-		"id": "hive-there-is-no-escape",
+		"id": "borg-there-is-no-escape",
 		"name": "There Is No Escape",
 		"suit": "Directive",
 		"source": "The Hive",
@@ -568,10 +568,10 @@
 			"reward": ""
 		},
 		"flavor": "Run, if it helps you to feel something.",
-		"filename": "hive-there-is-no-escape.jpg"
+		"filename": "borg-there-is-no-escape.jpg"
 	},
 	{
-		"id": "hive-put-to-better-use",
+		"id": "borg-put-to-better-use",
 		"name": "Put to Better Use",
 		"suit": "Directive",
 		"source": "The Hive",
@@ -596,10 +596,10 @@
 			"reward": ""
 		},
 		"flavor": "Whatever you were good at, you will do for us.",
-		"filename": "hive-put-to-better-use.jpg"
+		"filename": "borg-put-to-better-use.jpg"
 	},
 	{
-		"id": "hive-your-world-is-ours",
+		"id": "borg-your-world-is-ours",
 		"name": "Your World Is Ours",
 		"suit": "Directive",
 		"source": "The Hive",
@@ -624,10 +624,10 @@
 			"reward": ""
 		},
 		"flavor": "Nobody asked you to leave. Nobody will.",
-		"filename": "hive-your-world-is-ours.jpg"
+		"filename": "borg-your-world-is-ours.jpg"
 	},
 	{
-		"id": "hive-stripped-for-parts",
+		"id": "borg-stripped-for-parts",
 		"name": "Stripped for Parts",
 		"suit": "Directive",
 		"source": "The Hive",
@@ -649,10 +649,10 @@
 			"reward": ""
 		},
 		"flavor": "Take it down to the bolts, then keep the bolts.",
-		"filename": "hive-stripped-for-parts.jpg"
+		"filename": "borg-stripped-for-parts.jpg"
 	},
 	{
-		"id": "hive-take-what-is-useful",
+		"id": "borg-take-what-is-useful",
 		"name": "Take What Is Useful",
 		"suit": "Directive",
 		"source": "The Hive",
@@ -674,10 +674,10 @@
 			"reward": ""
 		},
 		"flavor": "The rest can go on being whatever it was.",
-		"filename": "hive-take-what-is-useful.jpg"
+		"filename": "borg-take-what-is-useful.jpg"
 	},
 	{
-		"id": "hive-spread-the-swarm",
+		"id": "borg-spread-the-swarm",
 		"name": "Spread the Swarm",
 		"suit": "Directive",
 		"source": "The Hive",
@@ -699,10 +699,10 @@
 			"reward": ""
 		},
 		"flavor": "Two in the doorway. The rest in the walls.",
-		"filename": "hive-spread-the-swarm.jpg"
+		"filename": "borg-spread-the-swarm.jpg"
 	},
 	{
-		"id": "hive-order-out-of-many",
+		"id": "borg-order-out-of-many",
 		"name": "Order Out of Many",
 		"suit": "Directive",
 		"source": "The Hive",
@@ -724,10 +724,10 @@
 			"reward": ""
 		},
 		"flavor": "Every voice kept. No voice heard.",
-		"filename": "hive-order-out-of-many.jpg"
+		"filename": "borg-order-out-of-many.jpg"
 	},
 	{
-		"id": "hive-hive-nexus",
+		"id": "borg-hive-nexus",
 		"name": "Hive Nexus",
 		"suit": "Location",
 		"source": "The Hive",
@@ -749,10 +749,10 @@
 			"reward": ""
 		},
 		"flavor": "Six corridors in, and six more after that.",
-		"filename": "hive-hive-nexus.jpg"
+		"filename": "borg-hive-nexus.jpg"
 	},
 	{
-		"id": "hive-occupied-world",
+		"id": "borg-occupied-world",
 		"name": "Occupied World",
 		"suit": "Location",
 		"source": "The Hive",
@@ -776,10 +776,10 @@
 			"reward": ""
 		},
 		"flavor": "The lights are on. Nobody lives here.",
-		"filename": "hive-occupied-world.jpg"
+		"filename": "borg-occupied-world.jpg"
 	},
 	{
-		"id": "hive-remade-planet",
+		"id": "borg-remade-planet",
 		"name": "Remade Planet",
 		"suit": "Location",
 		"source": "The Hive",
@@ -803,10 +803,10 @@
 			"reward": ""
 		},
 		"flavor": "Home, with the corners squared off.",
-		"filename": "hive-remade-planet.jpg"
+		"filename": "borg-remade-planet.jpg"
 	},
 	{
-		"id": "hive-a-voice-breaks-away",
+		"id": "borg-a-voice-breaks-away",
 		"name": "A Voice Breaks Away",
 		"suit": "Incident",
 		"source": "The Hive",
@@ -826,10 +826,10 @@
 			"reward": ""
 		},
 		"flavor": "Somewhere in the choir, one drone said \"I\".",
-		"filename": "hive-a-voice-breaks-away.jpg"
+		"filename": "borg-a-voice-breaks-away.jpg"
 	},
 	{
-		"id": "hive-drive-them-back",
+		"id": "borg-drive-them-back",
 		"name": "Drive Them Back",
 		"suit": "Directive",
 		"source": "The Hive",
@@ -851,10 +851,10 @@
 			"reward": ""
 		},
 		"flavor": "Not one more deck.",
-		"filename": "hive-drive-them-back.jpg"
+		"filename": "borg-drive-them-back.jpg"
 	},
 	{
-		"id": "hive-sand-in-the-gears",
+		"id": "borg-sand-in-the-gears",
 		"name": "Sand in the Gears",
 		"suit": "Directive",
 		"source": "The Hive",
@@ -878,10 +878,10 @@
 			"reward": ""
 		},
 		"flavor": "They think as one, so confuse one.",
-		"filename": "hive-sand-in-the-gears.jpg"
+		"filename": "borg-sand-in-the-gears.jpg"
 	},
 	{
-		"id": "hive-mission-1",
+		"id": "borg-mission-1",
 		"name": "Nothing Left to Improve",
 		"suit": "Mission",
 		"source": "The Hive",
