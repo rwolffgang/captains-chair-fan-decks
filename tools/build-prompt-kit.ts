@@ -14,6 +14,7 @@ import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { faceX } from './face-target'
 import { BUILD_DIR, PACK, PACK_DIR, STCC_DIR, WORK as WORK_DIR } from './paths'
 import { DEFAULT_LOOK, styleRefsOf } from './build-prompt-kit-refs'
 
@@ -93,12 +94,35 @@ function cardText(c: PackCard): string {
 
 /** Where the subject goes: the card frame covers the top-left (name plates),
  *  the top-right (trait badges) and the bottom 40 % (rules text). */
-function framing(c: PackCard): string {
+const PORTRAIT_SUITS = ['Person', 'Captain', 'Ally']
+
+
+function framing(c: PackCard, faces?: FaceTarget): string {
 	const zones =
 		'The card frame covers the top-left corner (name plates), the top-right quarter (trait badges) and the bottom 40 % (rules text); keep important detail out of all three.'
+	if (['Person', 'Captain', 'Ally'].includes(c.suit) && faces !== undefined) {
+		// paint the face a little smaller and lower than the target: fit-faces
+		// can only crop in, which enlarges it and moves it up
+		const height = Math.round(faces.height * 100 - 3)
+		const centre = Math.round(faces.centre * 100 + 2)
+		const x = Math.round(faceX(c) * 100)
+		const across =
+			x === 50
+				? 'centred horizontally'
+				: `with the centre of the face about ${x} % from the left edge (the trait badges cover the top right, so keep the head and hair clear of the right ${100 - x - 18} %)`
+		return `Framing: a head-and-upper-body portrait like the printed PERSON cards, not a close-up and not a full-body shot. The head sits near the top of the image, with about ${Math.max(4, Math.round(centre - height / 2 - 12))} % background above the hair. The face (brow to chin) is about ${height} % of the image height, ${across}, and the centre of the face about ${centre} % down from the top. Below the chin show the shoulders, the whole upper torso and the arms down to about the waist, filling the lower 60 % of the image. Leave a little room on the sides: the painting is cropped in afterwards to place the face exactly. ${zones} Format: portrait, 1170 × 1635 px (5:7).`
+	}
 	if (['Person', 'Captain', 'Ally'].includes(c.suit))
 		return `Framing: a close chest-up portrait like the printed PERSON cards, not a full-body shot. The face (brow to chin) is about 20 % of the image height, centred horizontally, with the eyes at about 40 % of the image height from the top; the top 22 % is background only, so the head never reaches the top edge. Leave some room around the head and shoulders on every side: the painting is cropped in afterwards to place the face exactly. ${zones} Below the chin show only shoulders, torso and background. Format: portrait, 1170 × 1635 px (5:7).`
 	return `Framing: the subject sits in the middle band of the image, between about 20 % and 60 % of its height, with a margin of background around it on every side (never touching an edge), so the painting can be cropped and repositioned afterwards. ${zones} Format: portrait, 1170 × 1635 px (5:7).`
+}
+
+/** Where a portrait's face goes on the card (fractions of its height, as
+ *  macOS Vision measures the face box): art.json's `faces` block. fit-faces
+ *  uses the same numbers. */
+interface FaceTarget {
+	centre: number
+	height: number
 }
 
 interface ArtDirection {
@@ -108,6 +132,12 @@ interface ArtDirection {
 	likeness?: boolean
 	/** extra direction for this card ("light the face evenly …") */
 	notes?: string
+	/** more likeness references, attached as likeness.ref<n>.*: paths under
+	 *  work/<pack>/, or `override:<key>` for another card's approved painting
+	 *  (so every scene shows the flagship the same way) */
+	refs?: string[]
+	/** what the refs show, for the prompt ("the U.S.S. Voyager") */
+	refsShow?: string
 }
 
 /** Pack-wide art direction from the manifest's top level. */
@@ -122,7 +152,19 @@ interface PackStyle {
 	/** printed cards (STCC card numbers) whose look the art must match
 	 *  (default STYLE_REFS) */
 	styleRefs: string[]
+	/** the pack's own face target (default: the close Firefly framing) */
+	faces?: FaceTarget
+	/** a suit drawn in its own style (Voyager's CARGO cards are blueprints):
+	 *  replaces look and palette for that suit's cards */
+	suitLooks?: Record<string, { look: string; palette: string }>
+	/** one background for every PERSON, CAPTAIN and ALLY card, as on the
+	 *  printed crews (art.json's `portraitBackground`) */
+	portraitBackground?: string
 }
+
+/** The look and palette for one card: its suit's own, else the pack's. */
+const styleOf = (c: PackCard, style: PackStyle): { look: string; palette: string } =>
+	style.suitLooks?.[c.suit] ?? style
 
 function artPrompt(
 	c: PackCard,
@@ -130,23 +172,30 @@ function artPrompt(
 	dir: ArtDirection,
 	style: PackStyle,
 ): string {
+	const { look, palette } = styleOf(c, style)
 	return [
-		`Paint the card illustration for a fan-made "${c.name}" card (${c.suit.toUpperCase()}) in the style of the attached Star Trek: Captain's Chair cards (style-*.jpg): ${style.look}.`,
+		`Paint the card illustration for a fan-made "${c.name}" card (${c.suit.toUpperCase()}) in the style of the attached Star Trek: Captain's Chair cards (style-*.jpg): ${look}.`,
 		`Subject: ${subject}.`,
-		dir.likeness === false
+		dir.refs !== undefined
+			? `The attached likeness images show ${dir.refsShow ?? 'the subject'} as in the series: copy its shape, proportions, colours and details exactly from them, only repainted in the card style, and do not copy their backgrounds or framing. Design everything else from the description.`
+			: dir.likeness === false
 			? `There is no likeness reference for this one: design it from the description, true to the look of ${style.universe} — do not borrow real-world spacecraft or stations.`
 			: `Use likeness.jpg (a still from the series) for the face, hair, costume and props, but repaint it in the card style — do not copy the photo's background.`,
 		...(dir.notes !== undefined ? [`Also: ${dir.notes}`] : []),
-		`Palette: ${style.palette}.`,
-		framing(c),
+		...(style.portraitBackground !== undefined && PORTRAIT_SUITS.includes(c.suit)
+			? [`Background: ${style.portraitBackground}. Every PERSON card of this crew has this same background; ignore any setting in the subject or the likeness still.`]
+			: []),
+		`Palette: ${palette}.`,
+		framing(c, style.faces),
 		`No text, letters, logos, frames, borders or card elements — art only.`,
 	].join('\n\n')
 }
 
 function cardPrompt(c: PackCard, subject: string, style: PackStyle): string {
+	const { look, palette } = styleOf(c, style)
 	return [
 		`Make a complete playing card for a fan-made Star Trek: Captain's Chair expansion, matching the printed cards attached as style-*.jpg in layout, typography, colours and finish. layout.jpg shows this card's exact content and arrangement; repaint the art in the style of the attached cards (likeness.jpg is a still from the series for the likeness).`,
-		`Art style: ${style.look}. Art subject: ${subject}. Palette: ${style.palette}.`,
+		`Art style: ${look}. Art subject: ${subject}. Palette: ${palette}.`,
 		`Use exactly this text and nothing else — spell it exactly; square brackets stand for the game's icons (as drawn in layout.jpg and the style cards):`,
 		cardText(c),
 		`Portrait 1170 × 1635 px. Small print in the right margin: "Fan-made card. Not affiliated with WizKids, CBS or 20th Television."`,
@@ -160,7 +209,7 @@ async function main(): Promise<void> {
 	const manifest = JSON.parse(
 		await readFile(join(PACK_DIR, 'art.json'), 'utf8'),
 	) as { art: Record<string, ArtDirection> } & Partial<
-		Pick<PackStyle, 'universe' | 'palette' | 'look'>
+		Pick<PackStyle, 'universe' | 'palette' | 'look' | 'faces' | 'suitLooks' | 'portraitBackground'>
 	>
 	const arts = manifest.art
 	const style: PackStyle = {
@@ -168,6 +217,9 @@ async function main(): Promise<void> {
 		palette: manifest.palette ?? 'cinematic, matching the style cards',
 		look: manifest.look ?? DEFAULT_LOOK,
 		styleRefs: styleRefsOf(PACK),
+		faces: manifest.faces,
+		suitLooks: manifest.suitLooks,
+		portraitBackground: manifest.portraitBackground,
 	}
 	const credits: Record<string, { file: string }> = existsSync(
 		join(WORK, 'art', 'credits.json'),
@@ -197,7 +249,7 @@ async function main(): Promise<void> {
 	const all: string[] = [`# ${pack.title}: image prompts\n`]
 	let n = 0
 	for (const c of pack.cards) {
-		if (c.suit === 'Mission' || c.art === undefined) continue
+		if (c.art === undefined) continue // board missions have no art; Journey missions do
 		n++
 		const subject = arts[c.art]?.subject ?? c.name
 		const dir = join(
@@ -216,6 +268,18 @@ async function main(): Promise<void> {
 				join(WORK, 'art', still),
 				join(dir, `likeness.${still.split('.').pop()}`),
 			)
+		for (const [i, ref] of (direction.refs ?? []).entries()) {
+			const src = ref.startsWith('override:')
+				? ['jpg', 'png', 'webp']
+						.map((e) => join(PACK_DIR, 'override', `${ref.slice(9)}.${e}`))
+						.find((f) => existsSync(f))
+				: join(WORK, ref)
+			if (src === undefined || !existsSync(src)) {
+				console.warn(`${c.art}: reference ${ref} is missing`)
+				continue
+			}
+			await copyFile(src, join(dir, `likeness.ref${i + 1}.${src.split('.').pop()}`))
+		}
 		const art = artPrompt(c, subject, direction, style)
 		const full = cardPrompt(c, subject, style)
 		await writeFile(

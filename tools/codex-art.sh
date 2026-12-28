@@ -36,7 +36,8 @@ for num in "$@"; do
 	styles=("$KIT"/style/style-*.jpg)
 	refs="The attached images are references: style-1..${#styles[@]} are printed cards whose look you must match."
 	likeness=("$dir"/likeness.*)
-	[ ${#likeness[@]} -gt 0 ] && refs="$refs The last one (likeness) is a still from the series for the subject's likeness."
+	[ ${#likeness[@]} -eq 1 ] && refs="$refs The last one (likeness) is a still from the series for the subject's likeness."
+	[ ${#likeness[@]} -gt 1 ] && refs="$refs The last ${#likeness[@]} (likeness*) are references for the subject's likeness."
 	printf '%s' "$refs
 
 Use your image generation tool to create exactly one image for this brief:

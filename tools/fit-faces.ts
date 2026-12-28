@@ -21,8 +21,9 @@
 // left alone. Re-render the faces afterwards; git keeps the previous paintings.
 
 import { execFileSync } from 'node:child_process'
-import { readdirSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
+import { faceX } from './face-target'
 import { PACK, PACK_DIR, ROOT } from './paths'
 
 const args = process.argv.slice(2)
@@ -30,12 +31,19 @@ const KEYS = args.filter((a) => !a.startsWith('--')).slice(1)
 const CHECK = args.includes('--check')
 const OVERRIDE = join(PACK_DIR, 'override')
 
+/** A pack's own target, art.json's `faces` block (e.g. Voyager, measured on
+ *  the publisher's preview cards). */
+const faces = (
+	JSON.parse(readFileSync(join(PACK_DIR, 'art.json'), 'utf8')) as {
+		faces?: { centre: number; height: number; centreSlack?: number; heightSlack?: number }
+	}
+).faces
 /** Where a face sits on the Firefly cards, as fractions of the image height. */
-const TARGET_CENTRE = 0.38
-const TARGET_HEIGHT = 0.245
+const TARGET_CENTRE = faces?.centre ?? 0.38
+const TARGET_HEIGHT = faces?.height ?? 0.245
 /** The spread of the Firefly paintings: inside it a painting is left alone. */
-const CENTRE_SLACK = 0.08
-const HEIGHT_SLACK = 0.045
+const CENTRE_SLACK = faces?.centreSlack ?? 0.08
+const HEIGHT_SLACK = faces?.heightSlack ?? 0.045
 /** Width of the rendered card (585 CSS px at 2×): a crop narrower than this is upscaled. */
 const CARD_WIDTH = 1170
 /** How far a painting may be cropped in. A card-sized painting allows 1.45×
@@ -45,6 +53,19 @@ const maxZoom = (width: number): number =>
 	Math.max(1.45, Math.min(2, width / CARD_WIDTH))
 /** Smaller faces are crowds or bystanders, not the card's subject. */
 const SUBJECT_HEIGHT = 0.12
+
+/** Where each portrait's face goes across the card (art key → fraction). */
+const ACROSS = new Map(
+	(
+		JSON.parse(readFileSync(join(PACK_DIR, 'pack.json'), 'utf8')) as {
+			cards: ({ art?: string } & Parameters<typeof faceX>[0])[]
+		}
+	).cards
+		.filter((c) => c.art !== undefined)
+		.map((c) => [c.art as string, faceX(c)]),
+)
+/** How far off across a face may be before it is cropped or repainted. */
+const ACROSS_SLACK = 0.04
 
 const IMAGE = /^([a-z0-9-]+)\.(png|jpe?g|webp)$/
 const files = readdirSync(OVERRIDE)
@@ -65,10 +86,12 @@ for (const line of out.trim().split('\n')) {
 	if (rest[0] === 'none') continue
 	const [w = 0, h = 0, , bottom = 0, cy = 0, fh = 0, cx = 0] = rest.map(Number)
 	if (fh < SUBJECT_HEIGHT) continue
-	const report = `${file.padEnd(22)} centre ${cy.toFixed(2)}  height ${fh.toFixed(2)}  chin ${bottom.toFixed(2)}`
+	const tx = ACROSS.get(file.replace(IMAGE, '$1')) ?? 0.5
+	const report = `${file.padEnd(22)} centre ${cy.toFixed(2)}  height ${fh.toFixed(2)}  chin ${bottom.toFixed(2)}  across ${cx.toFixed(2)}/${tx.toFixed(2)}`
 	if (
 		Math.abs(cy - TARGET_CENTRE) <= CENTRE_SLACK &&
-		Math.abs(fh - TARGET_HEIGHT) <= HEIGHT_SLACK
+		Math.abs(fh - TARGET_HEIGHT) <= HEIGHT_SLACK &&
+		Math.abs(cx - tx) <= ACROSS_SLACK
 	) {
 		console.log(`${report}  ok`)
 		continue
@@ -79,12 +102,14 @@ for (const line of out.trim().split('\n')) {
 	const zoom = Math.min(maxZoom(w), Math.max(1, TARGET_HEIGHT / fh))
 	const ch = 1 / zoom
 	const top = Math.min(Math.max(cy - TARGET_CENTRE * ch, 0), 1 - ch)
-	const left = Math.min(Math.max(cx - ch / 2, 0), 1 - ch)
+	const left = Math.min(Math.max(cx - tx * ch, 0), 1 - ch)
 	const centre = (cy - top) / ch
 	const height = fh / ch
+	const across = (cx - left) / ch
 	if (
 		height > TARGET_HEIGHT + HEIGHT_SLACK ||
-		Math.abs(centre - TARGET_CENTRE) > CENTRE_SLACK
+		Math.abs(centre - TARGET_CENTRE) > CENTRE_SLACK ||
+		Math.abs(across - tx) > ACROSS_SLACK
 	) {
 		console.log(`${report}  → repaint wider (a crop gets it to centre ${centre.toFixed(2)}, height ${height.toFixed(2)})`)
 		repaint++

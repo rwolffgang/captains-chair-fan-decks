@@ -158,6 +158,20 @@ showcase `stat`.
   show the `look`, such as box 3's Lower Decks cards for a cartoon deck.
   `npm run fetch-stcc` downloads every pack's references, so run it again
   after changing them.
+- `faces` (optional) is where portraits put the face on the card, as macOS
+  Vision measures it: `{ "centre": 0.25, "height": 0.2, "centreSlack": 0.03,
+  "heightSlack": 0.025 }`. The kit asks PERSON, CAPTAIN and ALLY paintings for
+  a head-and-upper-body shot a little smaller and lower than that, and
+  fit-faces crops them to it. Without it, both use the close Firefly framing
+  (centre 0.38, height 0.245). Voyager's numbers come from the publisher's
+  preview cards of Janeway and Seven.
+- `suitLooks` (optional) gives one suit its own `look` and `palette`, e.g.
+  Voyager's CARGO cards, which are pale-blue line drawings on a dark panel
+  wall instead of paintings.
+- `portraitBackground` (optional) is one background for every PERSON,
+  CAPTAIN and ALLY painting, as on the printed crews (Voyager's: a blue
+  starfield with a violet-magenta glow behind the head). Leave the setting
+  out of those cards' subjects.
 - `crop` pre-crops the download (fractions), so the likeness shows just the
   face.
 - `position` and `size` place the photo in the art window of an unpainted face.
@@ -255,6 +269,40 @@ npm run cards -- <pack>                   # re-render with the painted art
 - **If Codex points at another provider** in `~/.codex/config.toml`, park that
   file and set `model_provider = "openai"` while you paint.
 - **Order:** paint three cards, review, adjust, then run the rest.
+- **Match a previewed crew's proportions.** When the publisher has shown
+  cards of the crew, measure them instead of guessing: run
+  `swift tools/faces.swift preview.png` on a screenshot of a card (the
+  columns are width, height, face top, chin, centre, height, x). Voyager's
+  Janeway and Seven gave a face centred 25 % down and 20 % tall: a
+  head-and-upper-body shot, much wider than the Firefly framing. Put the
+  numbers in `art.json`'s `faces`, with a tight slack (0.03), and copy the
+  shared portrait background (`portraitBackground`) and any suit drawn in its
+  own style (`suitLooks`) from the previews too.
+- **Fixing a finished portrait in two Codex passes** keeps the likeness: give
+  it the painting with `-i` and ask for the same painting zoomed out ("the
+  camera pulled back; same face, hair, clothing and style; face about 17 % of
+  the height, centred about 25 % down; fill the new area with natural painted
+  content, never mirror or repeat"), then, if needed, the same painting with
+  only the background replaced. Codex tends to pull back further than asked
+  (Janeway came back to the hips); fit-faces crops in on that.
+- **Keep faces clear of the trait badges.** They hang from the top right,
+  so a portrait with three traits puts the face 47 % across and one with four
+  or more 40 % across (`tools/face-target.ts`). The kit asks for that and
+  fit-faces checks it (`across` in its report). Voyager's Torres, Tuvok and
+  Kim were painted centred and had badges over their faces.
+- **Every scene with the flagship gets the flagship as a reference.** A card's
+  `refs` in `art.json` attaches more likeness images (`likeness.ref<n>.*`):
+  paths under `work/<pack>/`, or `override:<key>` for another card's approved
+  painting; `refsShow` says what they show. Voyager's scenes use
+  `override:voyager` plus the series still. Without it, *Far from Every
+  Port* painted a ship that wasn't Voyager. A ship with no series still needs
+  one too: the Delta Flyer from its description alone came out generic.
+- **A small nudge is a crop, not a repaint.** "Move the face up a little"
+  means trimming a few percent off the top of the master (`magick … -gravity
+  south -crop 94%x94%+0+0`), which also enlarges the face a little.
+- **Journey missions** (Mission cards with a position, e.g. Voyager's
+  Rewards) are in the kit and render with `npm run cards -- <pack>
+  --missions`; board missions have no `art` and stay out of both.
 - **Painted art fills the whole card** behind the text boxes, like the print.
 
 Art direction learned the hard way:
