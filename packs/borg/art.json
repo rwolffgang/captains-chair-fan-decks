@@ -1,167 +1,214 @@
 {
-	"universe": "a cybernetic hive mind (original characters, no actor's likeness)",
-	"palette": "near-black metal, cold blue-grey skin, acid-green light and mist, a few small amber points; no purple; every drone of the hive is completely bald",
+	"$comment": "Card art for the BQN fan deck (pack borg): the Borg of Star Trek. Likeness art from labeled stills in work/borg/art/ and the publisher's preview (work/borg/reference/resistance-is-futile-2.jpg), switched from original characters on 2026-12-29; the old paintings are in work/borg/v1-originals/.",
+	"universe": "the Star Trek series and films (the Borg of The Next Generation, First Contact, Voyager and Picard)",
+	"palette": "Borg greens: near-black metal, dark grey-green machinery, acid-green light and haze, pale drone skin, a few small red implant lights",
+	"faces": {
+		"$comment": "Measured with macOS Vision on the publisher's preview cards of Janeway and Seven (2026-12-28): head near the top, uniform down to the rules text. fit-faces and the prompt kit use these for PERSON, CAPTAIN and ALLY cards.",
+		"centre": 0.25,
+		"height": 0.2,
+		"centreSlack": 0.03,
+		"heightSlack": 0.025
+	},
+	"suitLooks": {
+		"$comment": "From the publisher's previews (work/borg/reference/resistance-is-futile-2.jpg and -5.jpg): CARGO is a pale-blue line drawing, DIRECTIVES are amber-gold monochrome holograms (We Are the Borg), INCIDENTS red glowing hologram outlines (Disconnected Borg Drones). The INCIDENT style image (styleRef) is cropped from -5.jpg.",
+		"Cargo": {
+			"look": "a crisp technical line drawing, not a painting: the object drawn in thin, clean, even pale ice-blue vector outlines (a faint glow at most), with fine inner detail lines, panel seams and dashed lines for hidden edges, in a slight three-quarter or isometric view; no shading or gradients, at most a few flat pale-blue filled panels; set on a near-black navy background of rectangular wall panels laid in staggered brick-like rows, separated by thin dark-grey seams, a few panels a slightly lighter slate grey; the object large and centred in the upper 60 % of the image, it may run off one edge",
+			"palette": "near-black navy panels, dark-grey seams, a few slate-grey panels, pale ice-blue lines and flat pale-blue fills only",
+			"styleRef": "reference/cargo-style.jpg"
+		},
+		"Directive": {
+			"look": "a monochrome amber-gold holographic image, as if on a Borg display: everything drawn in shades of golden yellow and dark amber only, with fine diagonal scan lines and a soft glow, detailed but flat like a hologram; dark olive-black around the edges",
+			"palette": "golden yellow, amber and dark olive-brown only",
+			"styleRef": "art/preview-directive.jpg"
+		},
+		"Incident": {
+			"look": "a red hologram made from a film still, not a painting: the subject is the still turned into a high-contrast red monochrome, its edges traced in glowing white outlines, its light areas a pale pink-white with a grainy, stippled, threshold-like texture and its dark areas dropped out to the red behind, translucent like a projection; the background is the same on every INCIDENT card: a wall of angular dark-red and crimson panels, bars and chevrons with a faint hexagon grid pattern, glowing brighter red toward the middle and dark maroon at the edges",
+			"palette": "reds only: deep maroon, crimson, bright red, and pale pink-white for the outlines and highlights",
+			"styleRef": "reference/incident-style.jpg"
+		}
+	},
+	"portraitBackground": "a bright green Borg data grid: dense vertical streams of glowing green circuitry, cables and light points, bright acid-green in the middle behind the head and shoulders, darker green toward the edges; no interior, no furniture, no props",
 	"art": {
 		"queen": {
-			"likeness": false,
-			"subject": "the queen of the hive, an original character: pale grey skin with faint dark veins, a bald head with ribbed black cables sweeping back, silver eyes, metal implants at the temple and jaw, a high-collared suit of black ribbed armour with thin green lights, a luminous green mist with a faint circuit pattern behind her",
-			"notes": "framed like the printed captains: the face near the horizontal centre and about 29 % from the top, about a fifth of the card high, almost frontal, broad shoulders across the full width, bright even light, a simple background"
-		},
-		"cube": {
-			"likeness": false,
-			"subject": "an enormous cube-shaped starship, an original design: a hull of densely layered pipes, trenches and stacked plates, green light glowing out of the gaps, a luminous green nebula behind it",
-			"notes": "used by all three Cubes; the whole ship visible at a three-quarter angle, about 72 % of the width, dark calm space below"
+			"source": "enwiki:File:Borg_Queen_2372.jpg",
+			"subject": "the Borg Queen as in Star Trek: First Contact: a bone-white, hairless head and face with faint grey veins, piercing dark eyes and dark red lips, a few small metal implants at the temple and behind the ear, black cables and a mechanical spine at the back of the neck, her shoulders and chest in a glossy black biomechanical suit of ribbed tubes and plates",
+			"notes": "faces the viewer, well lit with an even key light and in sharp focus",
+			"refs": [
+				"art/preview-queen.jpg"
+			],
+			"refsShow": "the Borg Queen as on the publisher's card"
 		},
 		"spokesman": {
-			"likeness": false,
-			"subject": "a drone, an original character: a lean, bald man of about fifty clean-shaven, with a gaunt face, a round black eyepiece with a red beam over one eye, hoses from the head to the collar, asymmetric black armour, green mist behind him",
-			"notes": "framed like the captain; an invented face, an empty stare"
+			"source": "enwiki:File:Picard_as_Locutus.jpg",
+			"subject": "Locutus of Borg, Captain Jean-Luc Picard assimilated, as in The Next Generation's The Best of Both Worlds: a bald man in his fifties with pale grey skin, a black cybernetic eyepiece over his left eye with a small red light, metal implants and black tubes on the left side of his head, a black ribbed bodysuit with dark armour plates on the left shoulder and arm",
+			"notes": "faces the viewer, well lit with an even key light and in sharp focus",
+			"refs": [
+				"art/preview-locutus.jpg"
+			],
+			"refsShow": "Locutus as on the publisher's card"
 		},
 		"machine": {
-			"likeness": false,
-			"subject": "an android, an original character: ivory synthetic skin with panel seams, completely bald, touching a patch of living skin on one cheek, a grey-black suit with ribbed cables",
-			"notes": "framed like the captain; an invented face"
+			"source": "commons:File:Data_ST.jpg",
+			"subject": "the android Data as in Star Trek: First Contact, captured by the Borg Queen: pale gold-white synthetic skin, yellow eyes, slicked-back dark brown hair, a patch of grafted human skin over the left side of his face and on his left forearm, a Starfleet uniform of the First Contact era (black with grey quilted shoulders and a gold undershirt, a combadge), a few thin Borg cables at his collar",
+			"notes": "faces the viewer, well lit with an even key light and in sharp focus"
 		},
 		"transmitter": {
-			"likeness": false,
-			"subject": "a young man, an original character: brown skin, completely bald, a branching black implant over the temple and scalp, worried eyes as if hearing a far voice, ribbed dark armour",
-			"notes": "framed like the captain; an invented face"
-		},
-		"sleepers": {
-			"likeness": false,
-			"subject": "bald drones asleep in tall upright alcoves, a glowing green ring above each head, more rows receding into green mist",
-			"notes": "three alcoves in front, small invented faces"
-		},
-		"scout": {
-			"likeness": false,
-			"subject": "a small spherical scout ship of dark hexagonal plates, a glowing green equator trench and one round sensor aperture",
-			"notes": "the whole ship in the upper half, about 70 % of the width, dark calm space below"
-		},
-		"vessel": {
-			"likeness": false,
-			"subject": "the queen's private ship: a slender black spindle, pointed at both ends, thin curved ribs around a bright green heart",
-			"notes": "the whole ship in the upper half, about 70 % of the width, dark calm space below"
-		},
-		"tender": {
-			"likeness": false,
-			"subject": "a repair and salvage ship: a long blunt block with an open bay and six mechanical arms pulling in torn hull plates that dissolve into green sparks",
-			"notes": "the whole ship in the upper half, about 70 % of the width, dark calm space below"
-		},
-		"hub": {
-			"likeness": false,
-			"subject": "an empty regeneration frame with a ring at head height",
-			"notes": "pale line drawing on our own dark grid"
-		},
-		"hull-plates": {
-			"likeness": false,
-			"subject": "a stack of torn hull plates with rivets and cut cables",
-			"notes": "pale line drawing on our own dark grid"
-		},
-		"conduit": {
-			"likeness": false,
-			"subject": "a six-sided conduit mouth with rings running into the distance",
-			"notes": "pale line drawing on our own dark grid"
-		},
-		"tubules": {
-			"likeness": false,
-			"subject": "a mechanical forearm and hand with two thin injection tubes",
-			"notes": "pale line drawing on our own dark grid"
+			"source": "commons:File:Ed_Speleers_Photo_Op_GalaxyCon_San_Jose_2024.jpg",
+			"subject": "Vox, Jack Crusher under the Borg Queen's call, as in Star Trek: Picard season 3: a young man of about 25 with short dark brown hair and light stubble, pale skin with dark Borg veins spreading across one side of his face and neck, a glowing red light at one eye, black clothing with a high collar",
+			"notes": "faces the viewer, well lit with an even key light and in sharp focus"
 		},
 		"no-interest": {
-			"likeness": false,
-			"subject": "two green-skinned farmers looking up in puzzled relief",
-			"notes": "invented aliens in front of a dark background"
+			"subject": "a member of Species 521, a minor species the Borg catalogued and passed by: a plain humanoid with mottled grey-green skin and a low forehead ridge, plain brown homespun clothes, looking up with a puzzled, harmless expression",
+			"notes": "faces the viewer, well lit with an even key light and in sharp focus",
+			"likeness": false
 		},
 		"colony": {
-			"likeness": false,
-			"subject": "the leader of a small colony with copper-coloured skin, horn ridges on the cheeks and a home-made rifle",
-			"notes": "invented aliens in front of a dark background"
+			"subject": "a Brunali colonist from Star Trek: Voyager: a humanoid with a row of small ridges running from the bridge of the nose up the forehead, tan skin, short dark hair, rough agricultural work clothes, holding a home-made rifle, defiant",
+			"notes": "faces the viewer, well lit with an even key light and in sharp focus",
+			"likeness": false
 		},
 		"traders": {
+			"source": "enwiki:File:JalCulluhKazon.jpg",
+			"subject": "a Kazon raider as in Star Trek: Voyager: reddish-brown skin with heavy ridges over the brow and nose, a mass of thick, matted dark hair piled up like a mane, a padded leather tunic with a shaggy fur collar",
+			"notes": "faces the viewer, well lit with an even key light and in sharp focus"
+		},
+		"sleepers": {
+			"subject": "Borg regeneration alcoves inside a Borg cube: rows of tall upright alcoves in dark machinery, a Borg drone in black armour standing upright in each, regenerating, seen from a distance as dark armoured silhouettes lit from below, green light and haze, conduits and pipes, the rows receding into darkness",
 			"likeness": false,
-			"subject": "two frightened alien traders, one short and spiny, one tall and grey-violet",
-			"notes": "invented aliens in front of a dark background"
+			"notes": "as in the Star Trek series and films"
+		},
+		"cube": {
+			"subject": "a Borg cube: an enormous cube-shaped starship whose hull is a dense chaotic lattice of dark grey-green machinery, pipes, trenches and conduits with a faint green glow from within, seen at a steep three-quarter angle against green-tinted space",
+			"notes": "as in the Star Trek series and films",
+			"refs": [
+				"art/preview-cube.jpg"
+			],
+			"refsShow": "a Borg cube as painted on the publisher's card"
+		},
+		"scout": {
+			"subject": "a Borg sphere: a spherical Borg ship of dark grey-green machinery and conduits, a lattice hull glowing faint green from inside, against deep space",
+			"notes": "as in the Star Trek series and films",
+			"refs": [
+				"art/preview-cube.jpg"
+			],
+			"refsShow": "a Borg cube as painted on the publisher's card"
+		},
+		"vessel": {
+			"subject": "the Queenship, a Borg diamond: an octahedral Borg ship (two square pyramids joined base to base) of dark interlocking machinery and conduits, glowing green from within, against deep space",
+			"notes": "as in the Star Trek series and films",
+			"refs": [
+				"art/preview-cube.jpg"
+			],
+			"refsShow": "a Borg cube as painted on the publisher's card"
+		},
+		"tender": {
+			"subject": "a Borg probe: a compact, long, box-shaped Borg ship of dark grey-green machinery and conduits, glowing green from within, a green tractor beam pulling in a piece of torn hull plating",
+			"notes": "as in the Star Trek series and films",
+			"refs": [
+				"art/preview-cube.jpg"
+			],
+			"refsShow": "a Borg cube as painted on the publisher's card"
+		},
+		"hub": {
+			"subject": "a Borg central regeneration alcove, drawn small and whole: an upright frame with a head ring, conduits and cables running into the wall behind it, empty. This card has long rules text, so the whole alcove fits between 14 % and 36 % of the image height, with nothing of it below 38 %",
+			"likeness": false,
+			"notes": "the object alone, no person"
+		},
+		"hull-plates": {
+			"subject": "a stack of salvaged starship hull plates torn from other species' ships, with rivets, cut cables and Borg clamps",
+			"likeness": false,
+			"notes": "the object alone"
+		},
+		"conduit": {
+			"subject": "a Borg transwarp conduit aperture: a hexagonal mouth of machinery with rings receding into the distance",
+			"likeness": false,
+			"notes": "the object alone"
+		},
+		"tubules": {
+			"subject": "a Borg drone's mechanical forearm and hand with two thin assimilation tubules extended from the knuckles",
+			"likeness": false,
+			"notes": "the object alone, no person"
 		},
 		"wasted": {
+			"subject": "the Borg hail 'We are the Borg': three drones' faces side by side, each with a cybernetic eyepiece and implants, staring out",
 			"likeness": false,
-			"subject": "a starship hull cut into slices",
-			"notes": "yellow wireframe hologram in our own orange panel, the panel height follows the text"
+			"notes": "as in the Star Trek series and films"
 		},
 		"no-escape": {
+			"subject": "a Borg cube holding a small starship in a tractor beam",
 			"likeness": false,
-			"subject": "a cube ship holding a small ship in a beam",
-			"notes": "yellow wireframe hologram in our own orange panel, the panel height follows the text"
+			"notes": "as in the Star Trek series and films"
 		},
 		"better-use": {
+			"subject": "a human face in profile, half of it turning into Borg implants and cables",
 			"likeness": false,
-			"subject": "a bald head in profile, half of it turning into machine parts",
-			"notes": "yellow wireframe hologram in our own orange panel, the panel height follows the text"
+			"notes": "as in the Star Trek series and films"
 		},
 		"world-ours": {
+			"subject": "a planet seen from orbit, its surface being covered by a grid of Borg structures, a Borg cube above it",
 			"likeness": false,
-			"subject": "a planet turning into blocks inside a cube",
-			"notes": "yellow wireframe hologram in our own orange panel, the panel height follows the text"
+			"notes": "as in the Star Trek series and films"
 		},
 		"parts": {
+			"subject": "a Borg drone's mechanical claw taking a starship's shield generator apart into parts, as an amber-gold hologram on a dark near-black background with faint scan lines, like the other Directive cards (no bright or flat yellow panel behind it)",
 			"likeness": false,
-			"subject": "a claw taking apart gears and a bolt",
-			"notes": "yellow wireframe hologram in our own orange panel, the panel height follows the text"
+			"notes": "as in the Star Trek series and films"
 		},
 		"useful": {
+			"subject": "a giant Borg hand of machinery closing around a small starship",
 			"likeness": false,
-			"subject": "a mechanical hand holding a ship, a crystal and a figure",
-			"notes": "yellow wireframe hologram in our own orange panel, the panel height follows the text"
+			"notes": "as in the Star Trek series and films"
 		},
 		"swarm": {
+			"subject": "five Borg tactical drones in a wedge, each with an eyepiece and armour plates, advancing down a corridor",
 			"likeness": false,
-			"subject": "five identical bald soldiers with one eyepiece each, in a wedge",
-			"notes": "yellow wireframe hologram in our own orange panel, the panel height follows the text"
+			"notes": "as in the Star Trek series and films"
 		},
 		"order": {
+			"subject": "many different faces of many species merging into one Borg drone's face",
 			"likeness": false,
-			"subject": "many loose strands becoming one straight cable",
-			"notes": "yellow wireframe hologram in our own orange panel, the panel height follows the text"
-		},
-		"drive-back": {
-			"likeness": false,
-			"subject": "two defenders firing over a barricade",
-			"notes": "yellow wireframe hologram in our own orange panel, the panel height follows the text"
-		},
-		"gears": {
-			"likeness": false,
-			"subject": "two gears jammed and cracking",
-			"notes": "yellow wireframe hologram in our own orange panel, the panel height follows the text"
+			"notes": "as in the Star Trek series and films"
 		},
 		"nexus": {
+			"subject": "the Borg Unicomplex from Star Trek: Voyager: a vast structure of many linked cube-like and branching Borg modules, conduits and hubs, glowing green, inside a green nebula with transwarp conduits opening around it",
 			"likeness": false,
-			"subject": "a hub station with six branching arms in a green nebula",
-			"notes": "upper part of the card, dark below"
+			"notes": "as in the Star Trek series and films"
 		},
 		"occupied": {
+			"subject": "Unimatrix 01, the Borg Queen's domain: a cavernous Borg chamber of dark machinery and green light, catwalks and conduits receding into the haze, a raised central platform",
 			"likeness": false,
-			"subject": "a blue planet whose night side is covered by a green grid",
-			"notes": "upper part of the card, dark below"
+			"notes": "as in the Star Trek series and films"
 		},
 		"remade": {
+			"subject": "an assimilated planet: a world half covered by Borg machinery and grids of dark structures glowing green, the other half still blue and green with clouds",
 			"likeness": false,
-			"subject": "a planet half turned into a cube",
-			"notes": "upper part of the card, dark below"
-		},
-		"mission": {
-			"likeness": false,
-			"subject": "the queen's ship before a green sun, above endless rows of cubes",
-			"notes": "upper part of the card, dark below"
+			"notes": "as in the Star Trek series and films"
 		},
 		"voice": {
+			"subject": "Third of Five (Hugh), a young Borg drone who found his own name: a young pale drone with a cybernetic implant over one eye and black tubes at his head, looking up with a first sign of self",
 			"likeness": false,
-			"subject": "a grid of identical round heads, one in the middle turned away and shining brighter",
-			"notes": "glowing red-white symbol on our own red machinery background"
+			"notes": "as in the Star Trek series and films"
+		},
+		"drive-back": {
+			"subject": "This far, no further: Captain Jean-Luc Picard in the First Contact uniform (black with grey quilted shoulders and a red undershirt) standing his ground in a smoky corridor of the Enterprise-E, a phaser rifle held across his chest, jaw set in defiance; dim Borg drone silhouettes far behind him in the haze",
+			"likeness": false,
+			"notes": "as in the Star Trek series and films"
+		},
+		"gears": {
+			"subject": "Borg systems failing: a corridor of a Borg cube with conduits sparking and green lights failing, drones collapsing",
+			"likeness": false,
+			"notes": "as in the Star Trek series and films"
+		},
+		"mission": {
+			"subject": "the Borg Queenship before a green star, above endless rows of Borg cubes",
+			"likeness": false,
+			"notes": "as in the Star Trek series and films"
 		}
 	},
 	"showcase": {
-		"eyebrow": "A hive mind",
-		"title": "Hive",
-		"subtitle": "Queen of the Hive",
+		"eyebrow": "Star Trek",
+		"title": "Borg",
+		"subtitle": "Borg Queen",
 		"pitch": "One mind, many drones. Expend drones instead of taking actions, climb the Collective and assimilate the opponent’s cards — whatever she takes becomes hers.",
 		"fan": [
 			"09",

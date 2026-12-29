@@ -26,6 +26,17 @@ const NOTES = `<div class="notes">
 	<aside class="note ai"><b>${SPARKLES}AI-generated art</b>The artwork on these cards, the crew boards and the backgrounds was generated with AI (ChatGPT's image generation), guided by stills from the series. The portraits are AI interpretations of the characters, not photographs or official art, and may contain inaccuracies. The card layout, rules text and deck designs are our own work.</aside>
 </div>`
 
+// Alternate faces for printed cards: same rules, new art.
+const EXTRAS = [
+	{
+		id: 'santa-claus',
+		name: 'Santa Claus',
+		src: 'img/extras/santa-claus.jpg',
+		thumb: 'img/extras/thumb/santa-claus.jpg',
+		meta: 'Incident · a holiday face for Red Alert (1INC04/6), same rules',
+	},
+]
+
 let manifest
 const packs = new Map()
 
@@ -77,6 +88,15 @@ function renderHome() {
 		)
 		.join('')
 
+	gallery = EXTRAS.map((x) => ({ id: x.id, src: x.src, title: x.name, meta: x.meta }))
+	const extras = EXTRAS.map(
+		(x, i) => `
+		<button class="card" data-open="${i}" data-suit="Incident">
+			<div class="face"><img src="${x.thumb}" alt="${esc(x.name)}" loading="lazy" width="480" height="671" /></div>
+			<div class="cap"><b>${esc(x.name)}</b><span>Red Alert</span></div>
+		</button>`,
+	).join('')
+
 	const sample = manifest.packs[0]
 	const firstCard = sample ? `img/${sample.pack}/${sample.captain?.id ?? sample.pack}.jpg` : ''
 	app.innerHTML = `
@@ -95,6 +115,14 @@ function renderHome() {
 			<div class="wrap">
 				<h2>The decks</h2>
 				<div class="decks">${tiles}</div>
+			</div>
+		</section>
+
+		<section class="section extras" style="padding-top:0">
+			<div class="wrap">
+				<h2>Holiday card</h2>
+				<p class="lede">A new face for a card from the box, with the same rules: shuffle it in for the holidays.</p>
+				<div class="grid">${extras}</div>
 				${NOTES}
 			</div>
 		</section>`

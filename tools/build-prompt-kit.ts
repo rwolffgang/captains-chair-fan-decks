@@ -160,14 +160,22 @@ interface PackStyle {
 	faces?: FaceTarget
 	/** a suit drawn in its own style (Voyager's CARGO cards are blueprints):
 	 *  replaces look and palette for that suit's cards */
-	suitLooks?: Record<string, { look: string; palette: string }>
+	suitLooks?: Record<string, SuitLook>
 	/** one background for every PERSON, CAPTAIN and ALLY card, as on the
 	 *  printed crews (art.json's `portraitBackground`) */
 	portraitBackground?: string
 }
 
+/** A suit's own style. `styleRef` is an image of that suit's printed art (a
+ *  path under work/<pack>/), attached to each of its cards as style-suit.* */
+interface SuitLook {
+	look: string
+	palette: string
+	styleRef?: string
+}
+
 /** The look and palette for one card: its suit's own, else the pack's. */
-const styleOf = (c: PackCard, style: PackStyle): { look: string; palette: string } =>
+const styleOf = (c: PackCard, style: PackStyle): SuitLook =>
 	style.suitLooks?.[c.suit] ?? style
 
 function artPrompt(
@@ -180,6 +188,9 @@ function artPrompt(
 	return [
 		`Paint the card illustration for a fan-made "${c.name}" card (${c.suit.toUpperCase()}) in the style of the attached Star Trek: Captain's Chair cards (style-*.jpg): ${look}.`,
 		`Subject: ${subject}.`,
+		...(style.suitLooks?.[c.suit]?.styleRef !== undefined
+			? [`The attached style-suit image shows the art of printed ${c.suit.toUpperCase()} cards: imitate its treatment exactly (how the subject is drawn, the colours, the background pattern and the finish), with this card's own subject. Ignore the card text, icons and frame in it.`]
+			: []),
 		dir.refs !== undefined
 			? `The attached likeness images show ${dir.refsShow ?? 'the subject'} as in the series: copy its shape, proportions, colours and details exactly from them, only repainted in the card style, and do not copy their backgrounds or framing. Design everything else from the description.`
 			: dir.likeness === false
@@ -272,6 +283,12 @@ async function main(): Promise<void> {
 				join(WORK, 'art', still),
 				join(dir, `likeness.${still.split('.').pop()}`),
 			)
+		const suitRef = style.suitLooks?.[c.suit]?.styleRef
+		if (suitRef !== undefined) {
+			if (existsSync(join(WORK, suitRef)))
+				await copyFile(join(WORK, suitRef), join(dir, `style-suit.${suitRef.split('.').pop()}`))
+			else console.warn(`${c.suit}: style reference ${suitRef} is missing`)
+		}
 		for (const [i, ref] of (direction.refs ?? []).entries()) {
 			const src = ref.startsWith('override:')
 				? ['jpg', 'png', 'webp']
@@ -288,7 +305,7 @@ async function main(): Promise<void> {
 		const full = cardPrompt(c, subject, style)
 		await writeFile(
 			join(dir, 'prompt.md'),
-			`# ${c.name} (${c.card_number})\n\nAttach: style/*.jpg, likeness.*, layout.jpg (for the full card).\nSave the art as \`packs/${PACK}/override/${c.art}.png\`.\n\n## A. Art only (recommended)\n\n${art}\n\n## B. Whole card\n\n${full}\n`,
+			`# ${c.name} (${c.card_number})\n\nAttach: style/*.jpg, style-suit.* (if any), likeness.*, layout.jpg (for the full card).\nSave the art as \`packs/${PACK}/override/${c.art}.png\`.\n\n## A. Art only (recommended)\n\n${art}\n\n## B. Whole card\n\n${full}\n`,
 		)
 		await writeFile(join(dir, 'card-text.txt'), `${cardText(c)}\n`)
 		all.push(

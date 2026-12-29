@@ -168,6 +168,16 @@ showcase `stat`.
 - `suitLooks` (optional) gives one suit its own `look` and `palette`, e.g.
   Voyager's CARGO cards, which are pale-blue line drawings on a dark panel
   wall instead of paintings.
+- A suit look can carry `styleRef`, an image of that suit's printed art (a
+  path under `work/<pack>/`). The kit copies it into each card folder of that
+  suit as `style-suit.*`, Codex gets it, and the prompt says to imitate its
+  treatment with the card's own subject. **INCIDENT cards always imitate the
+  printed ones:** a film still turned into a red hologram (white glowing
+  outlines, a grainy pale fill, dark areas dropped out) in front of the same
+  wall of angular dark-red panels with a faint hexagon grid. The Borg pack's
+  `suitLooks.Incident` has the wording and `work/borg/reference/incident-style.jpg`
+  the reference, cropped from the publisher's preview; copy both into a new
+  pack. Its DIRECTIVES are amber-gold holograms (We Are the Borg).
 - `portraitBackground` (optional) is one background for every PERSON,
   CAPTAIN and ALLY painting, as on the printed crews (Voyager's: a blue
   starfield with a violet-magenta glow behind the head). Leave the setting

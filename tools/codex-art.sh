@@ -30,11 +30,13 @@ for num in "$@"; do
 	prompt=$(awk '/^## A\. Art only/{a=1;next} /^## B\./{a=0} a' "$dir/prompt.md")
 	out="$OVERRIDE/$key.png"
 	images=()
-	for f in "$KIT"/style/style-*.jpg "$dir"/likeness.*; do images+=(-i "$f"); done
+	for f in "$KIT"/style/style-*.jpg "$dir"/style-suit.* "$dir"/likeness.*; do images+=(-i "$f"); done
 	echo "== $num $key → $out"
 	# the prompt goes in on stdin: `-i` takes several files and would swallow it
 	styles=("$KIT"/style/style-*.jpg)
 	refs="The attached images are references: style-1..${#styles[@]} are printed cards whose look you must match."
+	suit=("$dir"/style-suit.*)
+	[ ${#suit[@]} -gt 0 ] && refs="$refs The next one (style-suit) shows the printed art of this card's suit: imitate its treatment."
 	likeness=("$dir"/likeness.*)
 	[ ${#likeness[@]} -eq 1 ] && refs="$refs The last one (likeness) is a still from the series for the subject's likeness."
 	[ ${#likeness[@]} -gt 1 ] && refs="$refs The last ${#likeness[@]} (likeness*) are references for the subject's likeness."
