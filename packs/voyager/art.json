@@ -1,0 +1,207 @@
+{
+	"$comment": "Card art for the JAN fan deck (pack voyager): Star Trek: Voyager. Likeness art painted from the series stills in work/voyager/art/ (2026-12-28). Published 2026-12-29.",
+	"universe": "the Star Trek: Voyager series",
+	"palette": "Voyager's look: deep space blacks, Delta Quadrant nebula violets and teals, the warm amber and grey of the ship's interiors, Starfleet command red, operations gold and sciences teal",
+	"faces": {
+		"$comment": "Measured with macOS Vision on the publisher's preview cards of Janeway and Seven (2026-12-28): head near the top, uniform down to the rules text. fit-faces and the prompt kit use these for PERSON, CAPTAIN and ALLY cards.",
+		"centre": 0.25,
+		"height": 0.2,
+		"centreSlack": 0.03,
+		"heightSlack": 0.025
+	},
+	"suitLooks": {
+		"$comment": "From the publisher's previews of CARGO cards (2026-12-28; work/voyager/reference/cargo-*.{png,jpg}: Transphasic Torpedoes, Agimus, Borg Temporal Transmitter, Drednok, Holodeck): CARGO cards are technical line drawings, not paintings.",
+		"Cargo": {
+			"look": "a crisp technical line drawing, not a painting: the object drawn in thin, clean, even pale ice-blue vector outlines (a faint glow at most), with fine inner detail lines, panel seams and dashed lines for hidden edges, in a slight three-quarter or isometric view; no shading or gradients, at most a few flat pale-blue filled panels; set on a near-black navy background of rectangular wall panels laid in staggered brick-like rows, separated by thin dark-grey seams, a few panels a slightly lighter slate grey; the object large and centred in the upper 60 % of the image, it may run off one edge",
+			"palette": "near-black navy panels, dark-grey seams, a few slate-grey panels, pale ice-blue lines and flat pale-blue fills only"
+		}
+	},
+	"portraitBackground": "a deep blue starfield with a soft violet-magenta nebula glow behind the head and shoulders, a few bright white stars with small four-point sparkles, darker toward the edges; no interior, no furniture, no props",
+	"art": {
+		"janeway": {
+			"source": "enwiki:File:Kathryn_Janeway_season_7_publicity_photo.jpg",
+			"subject": "Captain Kathryn Janeway of the U.S.S. Voyager: auburn hair in a shoulder-length bob, a determined, steady gaze with the hint of a wry smile, a Starfleet command uniform of the late 2370s (black with red shoulders and a grey undershirt, four gold rank pips on the collar, the delta combadge)",
+			"notes": "faces the viewer, well lit with an even key light and in sharp focus"
+		},
+		"voyager": {
+			"source": "tmdb:bXiY5C2LkAO6om6bjV4Pkg0VZTW.jpg",
+			"subject": "the Intrepid-class starship U.S.S. Voyager (NCC-74656), exactly as in the series: a long, flat, elongated arrowhead-shaped primary hull that flows straight into a sloping secondary hull with no neck, a raised bridge module on top, a large glowing blue oval navigational deflector set into the underside of the secondary hull, two slim warp nacelles on short pylons swept upward from the rear of the hull, each nacelle with a red Bussard collector at the front and long glowing blue warp-field grilles along its sides, pale grey-white hull plating with panel lines, rows of small lit windows and the registry on the hull; seen in three-quarter view from the front and slightly below, cruising past a violet Delta Quadrant nebula, the whole ship in frame with room around it",
+			"notes": "the ship must be instantly recognisable as Voyager: copy its shape, proportions and details from the two likeness images (likeness.jpg the whole ship, likeness.png a close view), only repainted in the card style; brightly lit by a nearby star, hull detail clearly visible",
+			"refs": [
+				"art/voyager-close.jpg"
+			],
+			"refsShow": "the U.S.S. Voyager up close"
+		},
+		"delta-flyer": {
+			"subject": "the Delta Flyer, the shuttle Tom Paris designed: a sleek wedge-shaped arrowhead hull of brushed silver-grey plating, a large dark bronze-tinted cockpit canopy set into the top, glowing red-orange pods on the swept sides and a glowing blue panel near the stern, thin red pinstripes along the hull, the registry 74656, seen in three-quarter view from the front and slightly above, banking through a field of glowing debris and stars, the whole craft in frame with room around it",
+			"refs": [
+				"art/delta-flyer.jpg"
+			],
+			"refsShow": "the Delta Flyer (three views of the same craft)",
+			"notes": "brightly lit, hull detail clearly visible; no lettering other than the small registry number, no logos"
+		},
+		"mobile-emitter": {
+			"subject": "the Doctor's mobile emitter from the 29th century: a small, slim, rounded oblong device worn on the upper arm, with a ribbed top face, a small emitter lens and panel seams, shown on its own, large and slightly from above",
+			"likeness": false,
+			"notes": "the object alone, no person, no scenery"
+		},
+		"command-hologram": {
+			"subject": "the Doctor as the Emergency Command Hologram: a balding middle-aged man with a stern, self-important expression, wearing a Starfleet uniform of the 2370s, black with red shoulders and a grey undershirt, rank pips on the collar and the delta combadge with captain's pips instead of his medical teal, holding the captain's chair on the bridge of Voyager under red alert lighting",
+			"notes": "faces the viewer, well lit with an even key light and in sharp focus"
+		},
+		"astrometrics": {
+			"subject": "Voyager's astrometrics lab: a large dark room dominated by a huge curved wall display of green and blue star charts with a bright red course line traced across the galaxy toward home, a raised console in the foreground, no people",
+			"likeness": false,
+			"notes": "as in the Star Trek: Voyager series"
+		},
+		"transwarp-coil": {
+			"subject": "a Borg transwarp coil: a large cylindrical drive coil of interlocking angular Borg machinery, ribbed segments, conduits and tubing wrapped around a central core, shown on its own in three-quarter view",
+			"likeness": false,
+			"notes": "the object alone, no people, no scenery"
+		},
+		"transphasic-torpedoes": {
+			"subject": "a transphasic torpedo: a long, sleek, streamlined torpedo casing with a tapered nose, layered armour plates, slots along its body and small fins at the tail, shown on its own in three-quarter view from the side",
+			"likeness": false,
+			"notes": "the object alone, no ships, no scenery"
+		},
+		"seven-of-nine": {
+			"source": "enwiki:File:SevenofNine.jpg",
+			"subject": "Seven of Nine, a former Borg drone: blonde hair pinned up, cool blue eyes, a composed, poised expression, the silver Borg implant above her left eyebrow and the small one beside her ear, a form-fitting silver-grey catsuit, her Borg-implanted left hand raised",
+			"notes": "faces the viewer, well lit with an even key light and in sharp focus"
+		},
+		"kes": {
+			"subject": "Kes, the young Ocampa: short cropped blonde hair, delicate pointed ears, large calm blue eyes and a gentle, serene expression, a soft pastel-coloured tunic",
+			"notes": "faces the viewer, well lit with an even key light and in sharp focus"
+		},
+		"tom-paris": {
+			"subject": "Lieutenant Tom Paris, Voyager's helmsman: short sandy-blond hair, a confident crooked grin, a Starfleet uniform of the 2370s, black with red shoulders and a grey undershirt, rank pips on the collar and the delta combadge",
+			"notes": "faces the viewer, well lit with an even key light and in sharp focus"
+		},
+		"warp-ten": {
+			"subject": "crossing the transwarp threshold: a small sleek Starfleet shuttle dissolving into an overwhelming tunnel of brilliant white and blue light, the hull glowing and distorting, streaks of light everywhere, a sense of impossible speed, no people",
+			"likeness": false,
+			"notes": "as in the Star Trek: Voyager series"
+		},
+		"torres": {
+			"subject": "Lieutenant B'Elanna Torres, Voyager's half-Klingon chief engineer: dark shoulder-length hair, Klingon forehead ridges, a fierce, determined look, a Starfleet uniform of the 2370s, black with gold shoulders and a grey undershirt, rank pips on the collar and the delta combadge",
+			"notes": "faces the viewer, well lit with an even key light and in sharp focus"
+		},
+		"neelix": {
+			"subject": "Neelix, Voyager's Talaxian cook and guide: mottled spotted skin, ginger side-whiskers and a tuft of ginger hair, a beaming smile, a flamboyant patterned jacket in clashing warm colours",
+			"notes": "faces the viewer, well lit with an even key light and in sharp focus"
+		},
+		"ration-dilithium": {
+			"subject": "rationing aboard Voyager: a single steaming cup of black coffee on a console beside a glowing violet dilithium crystal, a dimmed replicator alcove with an amber warning light, Voyager's warm mess hall softly blurred behind, no people",
+			"likeness": false,
+			"notes": "as in the Star Trek: Voyager series"
+		},
+		"detour-for-science": {
+			"subject": "a scientific detour: a Starfleet Type-9 shuttle hovering near a breathtaking spatial anomaly, a swirling iridescent nebula with a glowing spiral core, sensor beams sweeping across it, the shuttle small against the vast phenomenon",
+			"likeness": false,
+			"notes": "as in the Star Trek: Voyager series"
+		},
+		"barter-for-parts": {
+			"subject": "a bustling alien trading post: crowded market stalls of salvaged starship parts, crates and glowing components under strings of coloured lights, many original alien species haggling, a docked small shuttle in the background",
+			"likeness": false,
+			"notes": "the aliens and buildings are original designs; as in the Star Trek: Voyager series in mood"
+		},
+		"far-from-port": {
+			"subject": "a lone starship far from home: the Intrepid-class starship U.S.S. Voyager (the sleek arrowhead saucer, slim blue-glowing nacelles on swing-up pylons, red Bussard collectors), tiny in the lower third against an immense empty black void dotted with sparse distant stars, a feeling of vast isolation",
+			"notes": "Voyager as in the series, brightly lit, hull detail clearly visible; other ships and aliens are original designs",
+			"refs": [
+				"override:voyager",
+				"art/voyager.jpg"
+			],
+			"refsShow": "the U.S.S. Voyager (the first image is our approved painting of it: match it)"
+		},
+		"friendly-port": {
+			"subject": "a friendly alien port: a sunlit alien harbour city of curved pale towers and terraces above a calm turquoise sea, colourful banners, small ships docking, warm welcoming light",
+			"likeness": false,
+			"notes": "the aliens and buildings are original designs; as in the Star Trek: Voyager series in mood"
+		},
+		"chakotay": {
+			"subject": "Commander Chakotay, Voyager's first officer and a former Maquis captain: short black hair, the dark tribal tattoo above his left eyebrow, a calm, steady gaze, a Starfleet uniform of the 2370s, black with red shoulders and a grey undershirt, rank pips on the collar and the delta combadge",
+			"notes": "faces the viewer, well lit with an even key light and in sharp focus"
+		},
+		"tuvok": {
+			"subject": "Lieutenant Commander Tuvok, Voyager's Vulcan security chief: dark skin, short black hair, pointed ears, upswept eyebrows, a composed, impassive expression, a Starfleet uniform of the 2370s, black with gold shoulders and a grey undershirt, rank pips on the collar and the delta combadge",
+			"notes": "faces the viewer, well lit with an even key light and in sharp focus"
+		},
+		"harry-kim": {
+			"subject": "Ensign Harry Kim, Voyager's young operations officer: short black hair, an eager, earnest expression, a Starfleet uniform of the 2370s, black with gold shoulders and a grey undershirt, rank pips on the collar and the delta combadge",
+			"notes": "faces the viewer, well lit with an even key light and in sharp focus"
+		},
+		"the-doctor": {
+			"subject": "the Doctor, Voyager's Emergency Medical Hologram: a balding middle-aged man with an arch, slightly impatient expression, a Starfleet uniform of the 2370s, black with teal shoulders and a grey undershirt, rank pips on the collar and the delta combadge",
+			"notes": "faces the viewer, well lit with an even key light and in sharp focus"
+		},
+		"type-9-shuttle": {
+			"subject": "an overworked Starfleet Type-9 shuttle: small, sleek and wedge-shaped with short warp nacelles along its flanks, its pale grey hull scorched and patched, one panel sparking, flying low over a rocky alien planet under a purple sky, the whole craft in frame with room around it",
+			"likeness": false,
+			"notes": "as in the Star Trek: Voyager series"
+		},
+		"two-crews": {
+			"subject": "two crews becoming one: on the bridge of Voyager, Starfleet officers in black uniforms with red, gold and teal shoulders and Maquis rebels in mismatched civilian leather and patched coats stand side by side facing the main viewscreen full of unknown stars, seen from behind as silhouettes, no faces visible",
+			"likeness": false,
+			"notes": "as in the Star Trek: Voyager series"
+		},
+		"long-road": {
+			"subject": "the long road home: the Intrepid-class starship U.S.S. Voyager (the sleek arrowhead saucer, slim blue-glowing nacelles on swing-up pylons, red Bussard collectors), seen from behind heading toward a far-off glowing spiral galaxy core, a faint dotted course line stretching across countless stars ahead of it",
+			"notes": "Voyager as in the series, brightly lit, hull detail clearly visible; other ships and aliens are original designs",
+			"refs": [
+				"override:voyager",
+				"art/voyager.jpg"
+			],
+			"refsShow": "the U.S.S. Voyager (the first image is our approved painting of it: match it)"
+		},
+		"year-of-hell": {
+			"subject": "a starship barely holding together: the Intrepid-class starship U.S.S. Voyager (the sleek arrowhead saucer, slim blue-glowing nacelles on swing-up pylons, red Bussard collectors), badly battle-damaged with hull breaches, burning decks venting plasma and missing hull plates, limping through space past a menacing dark Krenim warship of rust-red angular blades, fire and smoke",
+			"notes": "Voyager as in the series, brightly lit, hull detail clearly visible; other ships and aliens are original designs",
+			"refs": [
+				"override:voyager",
+				"art/voyager.jpg"
+			],
+			"refsShow": "the U.S.S. Voyager (the first image is our approved painting of it: match it)"
+		},
+		"the-void": {
+			"subject": "a starless region of space: the Intrepid-class starship U.S.S. Voyager (the sleek arrowhead saucer, slim blue-glowing nacelles on swing-up pylons, red Bussard collectors) cruising alone through deep, empty darkness with no stars around it, lit only by its own navigation lights and the warm glow of its windows, calm and quiet, the whole ship in frame with room around it",
+			"notes": "Voyager as in the series, brightly lit, hull detail clearly visible; other ships and aliens are original designs",
+			"refs": [
+				"override:voyager",
+				"art/voyager.jpg"
+			],
+			"refsShow": "the U.S.S. Voyager (the first image is our approved painting of it: match it)"
+		},
+		"endgame": {
+			"subject": "the final door home: the Intrepid-class starship U.S.S. Voyager (the sleek arrowhead saucer, slim blue-glowing nacelles on swing-up pylons, red Bussard collectors), armoured with extra plating, bursting out of a glowing violet tunnel of light into normal space near a blue home planet, a Borg sphere breaking apart behind it, a friendly fleet waiting in the distance",
+			"notes": "Voyager as in the series, brightly lit, hull detail clearly visible; other ships and aliens are original designs",
+			"refs": [
+				"override:voyager",
+				"art/voyager.jpg"
+			],
+			"refsShow": "the U.S.S. Voyager (the first image is our approved painting of it: match it)"
+		}
+	},
+	"crewBackground": "showcase/crew-background.png",
+	"crewBackgroundBlur": 3,
+	"showcase": {
+		"eyebrow": "Star Trek: Voyager",
+		"title": "Voyager",
+		"subtitle": "Captain Kathryn Janeway",
+		"pitch": "Seventy thousand light-years from home, two crews become one. Take on the Journey’s missions one by one, trade and explore your way across the Delta Quadrant, and bring everyone home.",
+		"fan": [
+			"02",
+			"09",
+			"20",
+			"01",
+			"21",
+			"13",
+			"23"
+		],
+		"accent": "#9fd8ff",
+		"accent2": "#b0472f",
+		"shade": "6,8,22",
+		"stat": "48.5% vs. the box decks",
+		"background": "a vast Delta Quadrant nebula in deep violet and teal, glowing dust lanes and a bright cluster of young stars, a ringed gas giant and a small moon far off to one side, deep space blacks, no ships, no people, no text, no logos"
+	}
+}

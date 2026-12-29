@@ -66,6 +66,8 @@ for (const name of readdirSync(join(root, 'packs')).sort()) {
 		overrides.some((f) => new RegExp(`^${card.art}\\.(jpe?g|png|webp)$`, 'i').test(f)) ||
 		existsSync(join(overrideDir, 'faces', `${card.card_number.replace('/', '-')}.jpg`))
 	const unpainted = []
+	// a crew board's mission (1JAN/M1); a Journey's mission cards are deck cards
+	const boardMission = (c) => c.suit === 'Mission' && /\/M\d+$/.test(c.card_number)
 	const art = existsSync(join(root, 'packs', name, 'art.json')) ? read(join(root, 'packs', name, 'art.json')) : {}
 	const show = art.showcase ?? {}
 
@@ -86,7 +88,7 @@ for (const name of readdirSync(join(root, 'packs')).sort()) {
 			jpeg(src, join(root, 'img', name, 'thumb', filename), 480)
 			records.push({ ...record, filename })
 		} else {
-			if (card.suit !== 'Mission') missing++
+			if (!boardMission(card)) missing++
 			records.push({ ...record, filename: null })
 		}
 	}
@@ -138,8 +140,8 @@ for (const name of readdirSync(join(root, 'packs')).sort()) {
 		pitch: plain(show.pitch) || null,
 		accent: show.accent ?? '#8ab4ff',
 		accent2: show.accent2 ?? show.accent ?? '#4a6cff',
-		cards: records.filter((r) => r.suit !== 'Mission').length,
-		missions: records.filter((r) => r.suit === 'Mission').length,
+		cards: records.filter((r) => !boardMission(r)).length,
+		missions: records.filter(boardMission).length,
 		json: `${name}.json`,
 		img: `img/${name}/`,
 		boards,
@@ -147,7 +149,7 @@ for (const name of readdirSync(join(root, 'packs')).sort()) {
 		fan,
 	})
 	if (unpainted.length) console.log(`  ! ${name}: not published, art not painted yet (still only): ${unpainted.join(', ')}`)
-	console.log(`✓ ${name}: ${records.length - missing - records.filter((r) => r.suit === 'Mission').length} faces, ${missing} missing, ${Object.keys(boards).length} boards, ${Object.keys(showcase).length} showcase images`)
+	console.log(`✓ ${name}: ${records.length - missing - records.filter(boardMission).length} faces, ${missing} missing, ${Object.keys(boards).length} boards, ${Object.keys(showcase).length} showcase images`)
 }
 
 write(join(root, 'manifest.json'), {

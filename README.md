@@ -13,6 +13,7 @@ graphics, the crew boards, a showcase site and the scripts that make them.
 | ADA  | Galactica (_Battlestar Galactica_)   | Commander William Adama | 25   |
 | ACA  | Academy (_Star Trek_, a learning deck) | Academy Commandant    | 25    |
 | BQN  | The Hive (a hive-mind crew, house rules) | Queen of the Hive    | 32    |
+| JAN  | Voyager (_Star Trek: Voyager_)       | Captain Kathryn Janeway | 29    |
 
 The Hive (BQN) is the exception to "only the game's rules": it plays with
 drones instead of actions, one Collective track instead of the three

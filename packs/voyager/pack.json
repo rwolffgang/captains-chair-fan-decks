@@ -1,0 +1,883 @@
+{
+	"pack": "voyager",
+	"deck": "JAN",
+	"title": "Star Trek: Voyager (fan-made crew deck)",
+	"cards": [
+		{
+			"id": "voyager-captain-of-the-lost-ship",
+			"name": "Kathryn Janeway",
+			"suit": "Captain",
+			"source": "Janeway",
+			"game_box": "Star Trek: Voyager (fan-made)",
+			"card_number": "1JAN01/28",
+			"glory": null,
+			"position_indicator": "Captain",
+			"species_traits": [
+				"Human"
+			],
+			"regular_traits": [
+				"Starfleet"
+			],
+			"other_traits": [],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "",
+				"table": "Reaction: When your starting [[ship]] would be dismissed, you may take an [[incident]]. If you do, recall it instead. Reaction: After you put a [[scientist]] into play, draw a card.",
+				"goal": "Endgame: Score [[1vp]] for every 2 [[person]] and [[ship]] you own without [[starfleet]].",
+				"reward": ""
+			},
+			"away_team": "4",
+			"flavor": "She set one course and never changed it.",
+			"art": "janeway"
+		},
+		{
+			"id": "voyager-long-lost-ship",
+			"name": "U.S.S. Voyager",
+			"suit": "Ship",
+			"source": "Janeway",
+			"game_box": "Star Trek: Voyager (fan-made)",
+			"card_number": "1JAN02/28",
+			"glory": null,
+			"position_indicator": "Deployed",
+			"species_traits": [],
+			"regular_traits": [
+				"Scientist",
+				"Starfleet"
+			],
+			"other_traits": [],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Any"
+				}
+			],
+			"text": {
+				"cost": "",
+				"hand": "[[action]] Play: Deploy this ship into your Fleet.",
+				"table": "Activation: Warp this ship for 1 [[dilithium]]. Activation: Discard one card and beam another one here. Activation: Promote one [[person]] in your hand. Special: This card can't be logged.",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Built for short trips.",
+			"art": "voyager"
+		},
+		{
+			"id": "voyager-homebuilt-shuttle",
+			"name": "Delta Flyer",
+			"suit": "Ship",
+			"source": "Janeway",
+			"game_box": "Star Trek: Voyager (fan-made)",
+			"card_number": "1JAN03/28",
+			"glory": 2,
+			"position_indicator": "Development",
+			"species_traits": [],
+			"regular_traits": [
+				"Starfleet"
+			],
+			"other_traits": [],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Military"
+				}
+			],
+			"text": {
+				"cost": "[[dilithium]] x4",
+				"hand": "Play: Deploy this ship into your Fleet, then you may refresh one of your [[ship]].",
+				"table": "Activation: Warp this ship for 1 [[dilithium]]. Activation: Discard one card and beam another one here.",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "They drew her up in the mess hall and flew her the same month.",
+			"art": "delta-flyer"
+		},
+		{
+			"id": "voyager-emitter-from-tomorrow",
+			"name": "Mobile Emitter",
+			"suit": "Cargo",
+			"source": "Janeway",
+			"game_box": "Star Trek: Voyager (fan-made)",
+			"card_number": "1JAN04/28",
+			"glory": 1,
+			"position_indicator": "Development",
+			"species_traits": [],
+			"regular_traits": [],
+			"other_traits": [
+				"Hologram",
+				"Time Travel"
+			],
+			"icons": [
+				{
+					"type": "Focus",
+					"specialty": "Research"
+				}
+			],
+			"text": {
+				"cost": "[[dilithium]] x2, [[latinum]] x1",
+				"hand": "[[action]] Play: Send an [[away team]] to any [[location]] and gain 1 [[research]]. Play: Beam this card to a deployed [[ship]] of yours.",
+				"table": "",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "It lets a man made of light step outside.",
+			"art": "mobile-emitter"
+		},
+		{
+			"id": "voyager-out-of-sickbay",
+			"name": "Emergency Command Hologram",
+			"suit": "Directive",
+			"source": "Janeway",
+			"game_box": "Star Trek: Voyager (fan-made)",
+			"card_number": "1JAN05/28",
+			"glory": 2,
+			"position_indicator": "Development",
+			"species_traits": [],
+			"regular_traits": [
+				"Starfleet"
+			],
+			"other_traits": [
+				"Hologram"
+			],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Any"
+				}
+			],
+			"text": {
+				"cost": "[[dilithium]] x2, [[latinum]] x2",
+				"hand": "Play: Discard a [[directive]] to find the ship's hologram doctor. Then you may spend 2 [[dilithium]] to trigger the Control operation of a [[location]] you control where you have an [[away team]]. [[action]] Play: Send up to 2 [[away team]] to a neutral [[location]].",
+				"table": "Special: While this card is in your Staging Area, your hologram doctor also counts as [[wildcard]]. Special: While this card is in your Staging Area, you may have one more [[person]] on duty.",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "First a program, then a colleague, then a commander for an afternoon.",
+			"art": "command-hologram"
+		},
+		{
+			"id": "voyager-room-of-star-charts",
+			"name": "Astrometrics",
+			"suit": "Location",
+			"source": "Janeway",
+			"game_box": "Star Trek: Voyager (fan-made)",
+			"card_number": "1JAN06/28",
+			"glory": 2,
+			"position_indicator": "Development",
+			"species_traits": [
+				"Borg"
+			],
+			"regular_traits": [
+				"Starfleet"
+			],
+			"other_traits": [],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Research"
+				},
+				{
+					"type": "Skill",
+					"specialty": "Research"
+				}
+			],
+			"text": {
+				"cost": "[[dilithium]] x3, [[latinum]] x1",
+				"hand": "[[action]] Play: You take control of this [[location]].",
+				"table": "Control: Gain 1 [[research]], then you may warp one of your [[ship]]. Activation: Draw a card. Activation: Warp one of your [[ship]] for 1 [[dilithium]].",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Green light, a wall of stars, and one red line through all of it.",
+			"art": "astrometrics"
+		},
+		{
+			"id": "voyager-borrowed-drive-coil",
+			"name": "Transwarp Coil",
+			"suit": "Cargo",
+			"source": "Janeway",
+			"game_box": "Star Trek: Voyager (fan-made)",
+			"card_number": "1JAN07/28",
+			"glory": 3,
+			"position_indicator": "Development",
+			"species_traits": [
+				"Borg"
+			],
+			"regular_traits": [],
+			"other_traits": [
+				"Ongoing"
+			],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Military"
+				}
+			],
+			"text": {
+				"cost": "[[dilithium]] x5, dismiss a [[ship]]",
+				"hand": "Play [[res8]]: Deploy this card. You may exhaust it to find a [[borg]] or an [[engineer]].",
+				"table": "Resupply: You may discard a card to warp a [[ship]]. Activation: Exhaust 3 [[ship]] to gain an [[action]].",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Borrowed is the word the captain used.",
+			"art": "transwarp-coil"
+		},
+		{
+			"id": "voyager-warheads-from-another-time",
+			"name": "Transphasic Torpedoes",
+			"suit": "Cargo",
+			"source": "Janeway",
+			"game_box": "Star Trek: Voyager (fan-made)",
+			"card_number": "1JAN08/28",
+			"glory": 1,
+			"position_indicator": "Development",
+			"species_traits": [],
+			"regular_traits": [
+				"Weapon"
+			],
+			"other_traits": [
+				"Attack"
+			],
+			"icons": [],
+			"text": {
+				"cost": "[[dilithium]] x3",
+				"hand": "[[action]] Play: Gain 1 [[glory]] and 2 [[military]]. Attack Play [[mil7]]: Dismiss a deployed [[ship]] to dismiss every opposing [[ship]] at the same [[location]], and your opponent takes an [[incident]]. Log this card.",
+				"table": "",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Nobody asked who would have to invent them.",
+			"art": "transphasic-torpedoes"
+		},
+		{
+			"id": "voyager-the-disconnected-drone",
+			"name": "Seven of Nine",
+			"suit": "Person",
+			"source": "Janeway",
+			"game_box": "Star Trek: Voyager (fan-made)",
+			"card_number": "1JAN09/28",
+			"glory": 2,
+			"position_indicator": "Development",
+			"species_traits": [
+				"XB",
+				"Borg",
+				"Human"
+			],
+			"regular_traits": [],
+			"other_traits": [],
+			"icons": [],
+			"text": {
+				"cost": "[[dilithium]] x4",
+				"hand": "Play: Dismiss a card to find a different card of the same suit. If your opponent has a [[borg]] in play, gain 1 of any one Specialty.",
+				"table": "Activation: Log a card from your hand to gain 1 of any one Specialty for every 4 cards in your Log. If you logged an [[incident]], draw a card.",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "She asked for a purpose and got a crew.",
+			"art": "seven-of-nine"
+		},
+		{
+			"id": "voyager-healer-with-a-short-life",
+			"name": "Kes",
+			"suit": "Person",
+			"source": "Janeway",
+			"game_box": "Star Trek: Voyager (fan-made)",
+			"card_number": "1JAN10/28",
+			"glory": null,
+			"position_indicator": "Reserve",
+			"species_traits": [
+				"Alien"
+			],
+			"regular_traits": [
+				"Telepath"
+			],
+			"other_traits": [
+				"Time Travel"
+			],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Influence"
+				}
+			],
+			"text": {
+				"cost": "",
+				"hand": "[[action]] Play: Return an [[incident]] out of your hand or your Discard pile, and gain 1 [[research]].",
+				"table": "",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Nine years, and not one of them wasted.",
+			"art": "kes"
+		},
+		{
+			"id": "voyager-pilot-on-parole",
+			"name": "Tom Paris",
+			"suit": "Person",
+			"source": "Janeway",
+			"game_box": "Star Trek: Voyager (fan-made)",
+			"card_number": "1JAN11/28",
+			"glory": null,
+			"position_indicator": "Reserve",
+			"species_traits": [
+				"Human"
+			],
+			"regular_traits": [
+				"Pilot",
+				"Starfleet"
+			],
+			"other_traits": [],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Military"
+				}
+			],
+			"text": {
+				"cost": "",
+				"hand": "[[action]] Play: Gain 1 [[military]], then you may warp one of your [[ship]].",
+				"table": "Activation: Warp one of your [[ship]] for 1 [[dilithium]].",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "He can fly anything. He has crashed most of it.",
+			"art": "tom-paris"
+		},
+		{
+			"id": "voyager-faster-than-you-should",
+			"name": "Threshold",
+			"suit": "Incident",
+			"source": "Janeway",
+			"game_box": "Star Trek: Voyager (fan-made)",
+			"card_number": "1JAN12/28",
+			"glory": -2,
+			"position_indicator": "Reserve",
+			"species_traits": [],
+			"regular_traits": [
+				"Anomaly",
+				"Surprise",
+				"Creature"
+			],
+			"other_traits": [],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "Play: Take an [[incident]] to free play a [[ship]]. You may warp it. [[action]] Play: Log a [[person]] from your hand or Discard pile to return this card. If it was a [[pilot]], gain 1 [[glory]].",
+				"table": "Surprise (Bot only): Log the top card of the Bot's deck. If there is a [[ship]] in the Bot's Discard pile, resolve it. Otherwise it gains 1 [[glory]] and returns this card.",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "The flight was perfect. What came after was not.",
+			"art": "warp-ten"
+		},
+		{
+			"id": "voyager-engineer-with-a-temper",
+			"name": "B'Elanna Torres",
+			"suit": "Person",
+			"source": "Janeway",
+			"game_box": "Star Trek: Voyager (fan-made)",
+			"card_number": "1JAN13/28",
+			"glory": null,
+			"position_indicator": "Reserve",
+			"species_traits": [
+				"Klingon",
+				"Human"
+			],
+			"regular_traits": [
+				"Engineer",
+				"Maquis"
+			],
+			"other_traits": [],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Research"
+				}
+			],
+			"text": {
+				"cost": "",
+				"hand": "[[action]] Play: Gain 1 [[research]] and 1 [[dilithium]].",
+				"table": "Activation: Spend 1 [[latinum]] to refresh a [[ship]] and draw a card.",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "She fixes it first and apologises later.",
+			"art": "torres"
+		},
+		{
+			"id": "voyager-cook-guide-and-trader",
+			"name": "Neelix",
+			"suit": "Person",
+			"source": "Janeway",
+			"game_box": "Star Trek: Voyager (fan-made)",
+			"card_number": "1JAN14/28",
+			"glory": null,
+			"position_indicator": "Reserve",
+			"species_traits": [
+				"Alien"
+			],
+			"regular_traits": [
+				"Business",
+				"Ambassador"
+			],
+			"other_traits": [],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Influence"
+				}
+			],
+			"text": {
+				"cost": "",
+				"hand": "Play: Choose one: gain 2 [[latinum]], or gain 1 [[influence]].",
+				"table": "Activation: Spend 2 [[latinum]] to gain 1 [[glory]] and 1 [[influence]].",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "He knows a man on every moon, and owes most of them money.",
+			"art": "neelix"
+		},
+		{
+			"id": "voyager-ration-the-dilithium",
+			"name": "Replicator Rations",
+			"suit": "Directive",
+			"source": "Janeway",
+			"game_box": "Star Trek: Voyager (fan-made)",
+			"card_number": "1JAN15/28",
+			"glory": null,
+			"position_indicator": "Available",
+			"species_traits": [],
+			"regular_traits": [],
+			"other_traits": [],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "[[action]] Play: Gain 1 [[dilithium]], plus 2 more per [[location]] under your control. [[action]] Play: Choose [[research]], [[influence]] or [[military]] and gain 1 of it per Skill icon of that kind among your cards in play. Beamed cards don't count.",
+				"table": "",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Replicators are for emergencies. Coffee is an emergency.",
+			"art": "ration-dilithium"
+		},
+		{
+			"id": "voyager-detour-for-science",
+			"name": "Detour for Science",
+			"suit": "Directive",
+			"source": "Janeway",
+			"game_box": "Star Trek: Voyager (fan-made)",
+			"card_number": "1JAN16/28",
+			"glory": null,
+			"position_indicator": "Available",
+			"species_traits": [],
+			"regular_traits": [],
+			"other_traits": [],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "[[action]] Play: Choose a [[location]] you control. If you have an [[away team]] and a [[ship]] there, look at 2 [[encounter]], take one and return the other. Log that [[location]] and gain 1 [[research]]. [[action]] Play: Gain a [[person]] by putting a card from your hand on top of your deck.",
+				"table": "",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Two days, she promised. It is never two days.",
+			"art": "detour-for-science"
+		},
+		{
+			"id": "voyager-barter-for-parts",
+			"name": "Barter for Parts",
+			"suit": "Directive",
+			"source": "Janeway",
+			"game_box": "Star Trek: Voyager (fan-made)",
+			"card_number": "1JAN17/28",
+			"glory": null,
+			"position_indicator": "Available",
+			"species_traits": [],
+			"regular_traits": [],
+			"other_traits": [],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "[[action]] Play: Gain a [[ship]] for 4 [[dilithium]]. [[action]] Play: Gain a [[cargo]] or an [[ally]] by taking an [[incident]]. Play: Gain 1 [[latinum]].",
+				"table": "",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Everything out here has a price, and none of it is money.",
+			"art": "barter-for-parts"
+		},
+		{
+			"id": "voyager-far-from-every-port",
+			"name": "Far from Every Port",
+			"suit": "Incident",
+			"source": "Janeway",
+			"game_box": "Star Trek: Voyager (fan-made)",
+			"card_number": "1JAN18/28",
+			"glory": -2,
+			"position_indicator": "Available",
+			"species_traits": [],
+			"regular_traits": [],
+			"other_traits": [],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "[[action]] Play: Return this card by putting one from your hand on top of your deck.",
+				"table": "",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "No starbase, no relief, no one to call.",
+			"art": "far-from-port"
+		},
+		{
+			"id": "voyager-first-friendly-port",
+			"name": "Talax",
+			"suit": "Location",
+			"source": "Janeway",
+			"game_box": "Star Trek: Voyager (fan-made)",
+			"card_number": "1JAN19/28",
+			"glory": null,
+			"position_indicator": "Available",
+			"species_traits": [],
+			"regular_traits": [],
+			"other_traits": [],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Influence"
+				}
+			],
+			"text": {
+				"cost": "",
+				"hand": "[[action]] Play: You take control of this [[location]].",
+				"table": "Control: Gain 2 [[latinum]]. Activation: Draw a card if you have an [[away team]] here. Draw a card if you have 3 or more [[away team]] across all the [[location]] you control.",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "They waved. After the month we had, that was plenty.",
+			"art": "friendly-port"
+		},
+		{
+			"id": "voyager-the-other-crews-captain",
+			"name": "Chakotay",
+			"suit": "Person",
+			"source": "Janeway",
+			"game_box": "Star Trek: Voyager (fan-made)",
+			"card_number": "1JAN20/28",
+			"glory": null,
+			"position_indicator": "Available",
+			"species_traits": [
+				"Human"
+			],
+			"regular_traits": [
+				"Maquis"
+			],
+			"other_traits": [],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Influence"
+				}
+			],
+			"text": {
+				"cost": "",
+				"hand": "[[action]] Play: Send an [[away team]] to the [[location]] of one of your [[ship]], and gain 1 [[influence]].",
+				"table": "Activation: Discard a [[person]] to send an [[away team]] to a [[location]].",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "He had his own ship, once. He gave it up for this one.",
+			"art": "chakotay"
+		},
+		{
+			"id": "voyager-keeper-of-the-watch",
+			"name": "Tuvok",
+			"suit": "Person",
+			"source": "Janeway",
+			"game_box": "Star Trek: Voyager (fan-made)",
+			"card_number": "1JAN21/28",
+			"glory": null,
+			"position_indicator": "Available",
+			"species_traits": [
+				"Vulcan"
+			],
+			"regular_traits": [
+				"Security",
+				"Telepath",
+				"Starfleet"
+			],
+			"other_traits": [],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Military"
+				}
+			],
+			"text": {
+				"cost": "",
+				"hand": "[[action]] Play: Gain 2 [[military]].",
+				"table": "",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "He has never once raised his voice. He has never had to.",
+			"art": "tuvok"
+		},
+		{
+			"id": "voyager-eager-at-ops",
+			"name": "Harry Kim",
+			"suit": "Person",
+			"source": "Janeway",
+			"game_box": "Star Trek: Voyager (fan-made)",
+			"card_number": "1JAN22/28",
+			"glory": null,
+			"position_indicator": "Available",
+			"species_traits": [
+				"Human"
+			],
+			"regular_traits": [
+				"Ops",
+				"Scientist",
+				"Starfleet"
+			],
+			"other_traits": [],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Research"
+				}
+			],
+			"text": {
+				"cost": "",
+				"hand": "[[action]] Play: Gain 2 [[research]].",
+				"table": "",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Every new nebula is his favourite.",
+			"art": "harry-kim"
+		},
+		{
+			"id": "voyager-doctor-nobody-switched-off",
+			"name": "The Doctor",
+			"suit": "Person",
+			"source": "Janeway",
+			"game_box": "Star Trek: Voyager (fan-made)",
+			"card_number": "1JAN23/28",
+			"glory": null,
+			"position_indicator": "Available",
+			"species_traits": [],
+			"regular_traits": [
+				"Doctor",
+				"Starfleet"
+			],
+			"other_traits": [
+				"Hologram"
+			],
+			"icons": [
+				{
+					"type": "Skill",
+					"specialty": "Research"
+				}
+			],
+			"text": {
+				"cost": "",
+				"hand": "[[action]] Play: Gain 1 [[research]]. You may discard a card to return an [[incident]] from your Discard pile.",
+				"table": "",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Meant for an hour or two. That was years ago.",
+			"art": "the-doctor"
+		},
+		{
+			"id": "voyager-overworked-shuttle",
+			"name": "Type-9 Shuttle",
+			"suit": "Ship",
+			"source": "Janeway",
+			"game_box": "Star Trek: Voyager (fan-made)",
+			"card_number": "1JAN24/28",
+			"glory": null,
+			"position_indicator": "Available",
+			"species_traits": [],
+			"regular_traits": [
+				"Starfleet"
+			],
+			"other_traits": [],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "[[action]] Play: Deploy this ship into your Fleet. You may warp it.",
+				"table": "Activation: Warp this ship for 1 [[dilithium]]. Activation: Discard one card and beam another one here.",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "They have lost more of these than they started with.",
+			"art": "type-9-shuttle"
+		},
+		{
+			"id": "voyager-two-crews-one-ship",
+			"name": "Two Crews, One Ship",
+			"suit": "Status",
+			"source": "Janeway",
+			"game_box": "Star Trek: Voyager (fan-made)",
+			"card_number": "1JAN25A/28",
+			"glory": null,
+			"position_indicator": "Status",
+			"species_traits": [],
+			"regular_traits": [],
+			"other_traits": [],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "",
+				"table": "Resupply: If you have 3 or more deployed [[ship]], gain 1 [[dilithium]]. Passive: Ignore face-up [[starfleet]] cards in the Market and the Junk when you gain cards. This includes scans.",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Half of them wore the uniform. The other half were wanted by it.",
+			"art": "two-crews"
+		},
+		{
+			"id": "voyager-the-long-road",
+			"name": "The Long Road",
+			"suit": "Status",
+			"source": "Janeway",
+			"game_box": "Star Trek: Voyager (fan-made)",
+			"card_number": "1JAN25B/28",
+			"glory": null,
+			"position_indicator": "Status",
+			"species_traits": [],
+			"regular_traits": [],
+			"other_traits": [
+				"Journey"
+			],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "",
+				"table": "Special: At the start of the game, accept the first mission of the Journey. Cleanup: If you have completed 5 [[mission]] with JOURNEY, accept its last mission and destroy this card. Passive: Ignore face-up [[starfleet]] cards in the Market and the Junk when you gain cards. This includes scans.",
+				"goal": "",
+				"reward": ""
+			},
+			"flavor": "Seventy years at full speed. They set off anyway.",
+			"art": "long-road"
+		},
+		{
+			"id": "voyager-held-together-with-rope",
+			"name": "Year of Hell",
+			"suit": "Mission",
+			"source": "Janeway",
+			"game_box": "Star Trek: Voyager (fan-made)",
+			"card_number": "1JAN26/28",
+			"glory": 4,
+			"position_indicator": "Rewards",
+			"species_traits": [],
+			"regular_traits": [],
+			"other_traits": [
+				"Journey",
+				"Time Travel"
+			],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "",
+				"table": "Accept: Dismiss 2 deployed [[ship]] or take an [[incident]]. Passive: You can't return an [[incident]].",
+				"goal": "Goal: 3 deployed and exhausted [[ship]] here, your starting [[ship]] among them.",
+				"reward": "Reward: Log a deployed [[ship]] to do one: enlist a Development and draw 2 cards; or warp your starting [[ship]] and gain 2 of any one Specialty. Then accept the next mission of the Journey."
+			},
+			"flavor": "Deck by deck, they gave the ship away to keep her.",
+			"art": "year-of-hell"
+		},
+		{
+			"id": "voyager-no-stars-no-signals",
+			"name": "The Void",
+			"suit": "Mission",
+			"source": "Janeway",
+			"game_box": "Star Trek: Voyager (fan-made)",
+			"card_number": "1JAN27/28",
+			"glory": 2,
+			"position_indicator": "Rewards",
+			"species_traits": [],
+			"regular_traits": [],
+			"other_traits": [
+				"Journey"
+			],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "",
+				"table": "Passive: You can't use the Resupply, Cleanup, Reaction or Activation operations of [[location]] you control.",
+				"goal": "Goal: 2 deployed [[ship]] here, your starting [[ship]] among them, [[res8]] and [[mil5]].",
+				"reward": "Reward: Warp your starting [[ship]] to a [[location]] you control, if you can. Then find and free play your directive for exploring, or return up to 2 [[incident]] from your hand or Discard pile."
+			},
+			"flavor": "Outside the windows there was nothing at all.",
+			"art": "the-void"
+		},
+		{
+			"id": "voyager-the-last-door",
+			"name": "Endgame",
+			"suit": "Mission",
+			"source": "Janeway",
+			"game_box": "Star Trek: Voyager (fan-made)",
+			"card_number": "1JAN28/28",
+			"glory": null,
+			"position_indicator": "Rewards",
+			"species_traits": [],
+			"regular_traits": [],
+			"other_traits": [
+				"Journey"
+			],
+			"icons": [],
+			"text": {
+				"cost": "",
+				"hand": "",
+				"table": "",
+				"goal": "Goal: An [[action]] left to spend, and an [[incident]], a [[cargo]], a [[borg]] and a [[time travel]] beamed to your starting [[ship]]. Each card counts for up to 2 of these.",
+				"reward": "Reward: Spend an [[action]]. Take 2 [[glory]] off the Stardate card. Gain 1 [[glory]] for every 2 [[starfleet]] you have in play. Refresh any card. You may enlist a Development for free. Draw 3 cards."
+			},
+			"flavor": "Home is on the other side. So is everything that built it.",
+			"art": "endgame"
+		},
+		{
+			"id": "voyager-mission-1",
+			"name": "Find Your Bearings",
+			"suit": "Mission",
+			"source": "Janeway",
+			"game_box": "Star Trek: Voyager (fan-made)",
+			"card_number": "1JAN/M1",
+			"vp": 3,
+			"text": {
+				"goal": "Goal: 2+ deployed [[ship]], and [[res5]].",
+				"reward": "Reward: Gain 2 [[dilithium]]. Draw 2 cards."
+			}
+		},
+		{
+			"id": "voyager-mission-2",
+			"name": "One Crew",
+			"suit": "Mission",
+			"source": "Janeway",
+			"game_box": "Star Trek: Voyager (fan-made)",
+			"card_number": "1JAN/M2",
+			"vp": 3,
+			"text": {
+				"goal": "Goal: A [[maquis]] [[person]] and another [[person]] beamed to the same [[ship]], and [[inf3]].",
+				"reward": "Reward: Gain 2 [[glory]]."
+			}
+		},
+		{
+			"id": "voyager-mission-3",
+			"name": "Friends Out Here",
+			"suit": "Mission",
+			"source": "Janeway",
+			"game_box": "Star Trek: Voyager (fan-made)",
+			"card_number": "1JAN/M3",
+			"vp": 3,
+			"text": {
+				"goal": "Goal: 2+ controlled [[location]] in play, and [[mil4]].",
+				"reward": "Reward: Gain an [[action]]. Send up to 2 [[away team]] to a [[location]]."
+			}
+		}
+	]
+}

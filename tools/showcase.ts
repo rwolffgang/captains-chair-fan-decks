@@ -349,16 +349,21 @@ async function main(): Promise<void> {
 		await readFile(join(PACK_DIR, 'pack.json'), 'utf8'),
 	) as { deck: string; cards: PackCard[] }
 	const numbered = pack.cards.filter((c) => /\/\d+$/.test(c.card_number))
-	const total = numbered.length
+	// the printed total (`/28`), not the count: a two-sided card (25A, 25B)
+	// is one number with two faces
+	const total = Number(numbered[0]?.card_number.split('/')[1] ?? 0)
 	const face = (n: string): string => {
 		const f = join(FACES, `1${pack.deck}${n}-${total}.jpg`)
 		if (!existsSync(f))
 			throw new Error(`${f} missing — run npm run cards -- ${PACK}`)
 		return pathToFileURL(f).href
 	}
-	const faces = numbered.map((_c, i) => face(String(i + 1).padStart(2, '0')))
+	const faces = numbered.map((c) =>
+		face(c.card_number.slice(1 + pack.deck.length).split('/')[0]),
+	)
+	// the crew board's missions (1JAN/M1); a Journey's mission cards are deck cards
 	const missions = pack.cards
-		.filter((c) => c.suit === 'Mission')
+		.filter((c) => c.suit === 'Mission' && /\/M\d+$/.test(c.card_number))
 		.map((c) => c.name)
 	const fonts = await localFontsCss()
 	const bg = await backgroundCss()

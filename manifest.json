@@ -1,7 +1,7 @@
 {
 	"repo": "rwolffgang/captains-chair-fan-decks",
 	"baseUrl": "https://rwolffgang.github.io/captains-chair-fan-decks/",
-	"updatedAt": "2026-12-28T08:48:10.883Z",
+	"updatedAt": "2026-12-29T09:00:10.265Z",
 	"packs": [
 		{
 			"pack": "academy",
@@ -234,6 +234,45 @@
 				"galactica-apollo",
 				"galactica-athena",
 				"galactica-viper"
+			]
+		},
+		{
+			"pack": "voyager",
+			"deck": "JAN",
+			"title": "Star Trek: Voyager (fan-made crew deck)",
+			"universe": "Star Trek: Voyager",
+			"crew": "Voyager",
+			"captain": {
+				"id": "voyager-captain-of-the-lost-ship",
+				"name": "Kathryn Janeway",
+				"slug": "janeway"
+			},
+			"subtitle": "Captain Kathryn Janeway",
+			"pitch": "Seventy thousand light-years from home, two crews become one. Take on the Journey’s missions one by one, trade and explore your way across the Delta Quadrant, and bring everyone home.",
+			"accent": "#9fd8ff",
+			"accent2": "#b0472f",
+			"cards": 29,
+			"missions": 3,
+			"json": "voyager.json",
+			"img": "img/voyager/",
+			"boards": {
+				"basic": "img/guides/janeway/janeway-board-basic.jpg",
+				"advanced": "img/guides/janeway/janeway-board-advanced.jpg"
+			},
+			"showcase": {
+				"hero": "img/misc/voyager-hero.jpg",
+				"crew": "img/misc/voyager-crew.jpg",
+				"social": "img/misc/voyager-social.jpg",
+				"background": "img/misc/voyager-background.jpg"
+			},
+			"fan": [
+				"voyager-long-lost-ship",
+				"voyager-the-disconnected-drone",
+				"voyager-the-other-crews-captain",
+				"voyager-captain-of-the-lost-ship",
+				"voyager-keeper-of-the-watch",
+				"voyager-engineer-with-a-temper",
+				"voyager-doctor-nobody-switched-off"
 			]
 		}
 	]

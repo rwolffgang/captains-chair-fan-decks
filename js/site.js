@@ -15,7 +15,8 @@ const rich = (s) =>
 	esc(s).replace(/\[\[([^\]]+)\]\]/g, (_, t) => `<span class="tok">${esc(TOKEN_WORDS[t] ?? t)}</span>`)
 
 const SUIT_ORDER = ['Captain', 'Ship', 'Person', 'Ally', 'Location', 'Cargo', 'Directive', 'Incident', 'Encounter']
-const number = (c) => Number(/(\d+)\//.exec(c.card_number)?.[1] ?? 0)
+// 25A and 25B are the two sides of card 25
+const number = (c) => Number(/(\d+)[A-Z]?\//.exec(c.card_number)?.[1] ?? 0)
 
 // Four-point sparkles, the mark that is becoming the usual sign for AI-made content.
 const SPARKLES = `<svg class="sparkles" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2.5c.5 4.3 2.7 6.5 7 7-4.3.5-6.5 2.7-7 7-.5-4.3-2.7-6.5-7-7 4.3-.5 6.5-2.7 7-7Z"/><path d="M18.5 13.5c.3 2.2 1.3 3.2 3.5 3.5-2.2.3-3.2 1.3-3.5 3.5-.3-2.2-1.3-3.2-3.5-3.5 2.2-.3 3.2-1.3 3.5-3.5Z"/><path d="M18 1.5c.2 1.4.9 2.1 2.3 2.3-1.4.2-2.1.9-2.3 2.3-.2-1.4-.9-2.1-2.3-2.3 1.4-.2 2.1-.9 2.3-2.3Z"/></svg>`
@@ -113,7 +114,7 @@ async function renderDeck(name) {
 	app.innerHTML = `<p class="loading">Loading ${esc(p.crew)}…</p>`
 
 	const records = await loadPack(name)
-	const cards = records.filter((c) => c.filename).sort((a, b) => number(a) - number(b))
+	const cards = records.filter((c) => c.filename).sort((a, b) => number(a) - number(b) || a.card_number.localeCompare(b.card_number))
 	const missions = records.filter((c) => c.suit === 'Mission')
 	const byId = new Map(cards.map((c) => [c.id, c]))
 	const fan = p.fan.map((id) => byId.get(id)).filter(Boolean)

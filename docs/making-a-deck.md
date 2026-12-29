@@ -301,8 +301,10 @@ npm run cards -- <pack>                   # re-render with the painted art
   means trimming a few percent off the top of the master (`magick … -gravity
   south -crop 94%x94%+0+0`), which also enlarges the face a little.
 - **Journey missions** (Mission cards with a position, e.g. Voyager's
-  Rewards) are in the kit and render with `npm run cards -- <pack>
-  --missions`; board missions have no `art` and stay out of both.
+  Rewards) are deck cards: they are in the kit, render and publish like any
+  other card. Board missions (`1JAN/M1`) have no `art`; `npm run cards --
+  <pack> --missions` draws them for an overview only, and they are never
+  published.
 - **Painted art fills the whole card** behind the text boxes, like the print.
 - **Look at every rendered card yourself before showing it.** Render
   (`npm run cards -- <pack> --missions`), make a contact sheet of the cards,
