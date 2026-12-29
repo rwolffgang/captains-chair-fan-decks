@@ -99,7 +99,7 @@
 			"source": "Janeway",
 			"game_box": "Star Trek: Voyager (fan-made)",
 			"card_number": "1JAN04/28",
-			"glory": 1,
+			"glory": null,
 			"position_indicator": "Development",
 			"species_traits": [],
 			"regular_traits": [],
