@@ -304,6 +304,22 @@ npm run cards -- <pack>                   # re-render with the painted art
   Rewards) are in the kit and render with `npm run cards -- <pack>
   --missions`; board missions have no `art` and stay out of both.
 - **Painted art fills the whole card** behind the text boxes, like the print.
+- **Look at every rendered card yourself before showing it.** Render
+  (`npm run cards -- <pack> --missions`), make a contact sheet of the cards,
+  not the bare paintings, and read it: is the subject (a face, a ship, the
+  object) hidden behind the rules text, the name plates or the trait badges?
+  Is it cut off by the card's edge? fit-faces only measures faces; ships,
+  objects and scenes need your eyes. Fix what you find before the user sees
+  it. Missions and statuses carry three or four text boxes, so their text
+  starts at about 45 % of the height, not 60 %: the kit now asks scenes to
+  stay above that (`textCover` in `tools/build-prompt-kit.ts`), but Voyager's
+  Delta Flyer, The Void and Endgame were painted before and had their ships
+  under the text.
+- **A scene that sits too low moves up, it isn't repainted.** Shift the master
+  up (`magick … -virtual-pixel mirror -distort SRT "0,0 1 0 0,-<px>"`). The
+  strip this fills at the bottom lies under the rules text; check that it is
+  plain background there. Don't scale a scene down with a mirror fill: the
+  mirrored edges show copies of the ship at the sides.
 
 Art direction learned the hard way:
 
@@ -429,6 +445,7 @@ first: nothing from `work/` or `build/` should be staged.
 - [ ] Balance run, figure in `showcase.stat`
 - [ ] Faces rendered and reviewed; crops fixed
 - [ ] Prompt kit; first three painted and reviewed; the rest painted
+- [ ] Every rendered card looked at: no face, ship or object behind the text, plates or badges
 - [ ] `showcase` block; background painted and picked; hero, crew and social reviewed
 - [ ] Crew boards rendered (both sides), print PDF checked
 - [ ] `npm run publish`, site checked, README table updated, pushed

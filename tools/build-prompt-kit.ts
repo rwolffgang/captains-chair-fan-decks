@@ -97,9 +97,13 @@ function cardText(c: PackCard): string {
 const PORTRAIT_SUITS = ['Person', 'Captain', 'Ally']
 
 
+/** How much of the card's bottom the rules text covers: missions and
+ *  statuses carry three or four boxes, so their text starts near the middle. */
+const textCover = (c: PackCard) => (['Mission', 'Status'].includes(c.suit) ? 55 : 42)
+
 function framing(c: PackCard, faces?: FaceTarget): string {
-	const zones =
-		'The card frame covers the top-left corner (name plates), the top-right quarter (trait badges) and the bottom 40 % (rules text); keep important detail out of all three.'
+	const text = textCover(c)
+	const zones = `The card frame covers the top-left corner (name plates), the top-right quarter (trait badges) and the bottom ${text} % (rules text); keep important detail out of all three.`
 	if (['Person', 'Captain', 'Ally'].includes(c.suit) && faces !== undefined) {
 		// paint the face a little smaller and lower than the target: fit-faces
 		// can only crop in, which enlarges it and moves it up
@@ -114,7 +118,7 @@ function framing(c: PackCard, faces?: FaceTarget): string {
 	}
 	if (['Person', 'Captain', 'Ally'].includes(c.suit))
 		return `Framing: a close chest-up portrait like the printed PERSON cards, not a full-body shot. The face (brow to chin) is about 20 % of the image height, centred horizontally, with the eyes at about 40 % of the image height from the top; the top 22 % is background only, so the head never reaches the top edge. Leave some room around the head and shoulders on every side: the painting is cropped in afterwards to place the face exactly. ${zones} Below the chin show only shoulders, torso and background. Format: portrait, 1170 × 1635 px (5:7).`
-	return `Framing: the subject sits in the middle band of the image, between about 20 % and 60 % of its height, with a margin of background around it on every side (never touching an edge), so the painting can be cropped and repositioned afterwards. ${zones} Format: portrait, 1170 × 1635 px (5:7).`
+	return `Framing: the subject sits in the upper middle of the image, between about ${text > 50 ? 12 : 16} % and ${100 - text - 4} % of its height, and no part of it reaches below ${100 - text - 2} % (the rules text covers everything below), with a margin of background around it on every side (never touching an edge), so the painting can be cropped and repositioned afterwards. ${zones} Format: portrait, 1170 × 1635 px (5:7).`
 }
 
 /** Where a portrait's face goes on the card (fractions of its height, as
