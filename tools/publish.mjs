@@ -158,3 +158,31 @@ write(join(root, 'manifest.json'), {
 	updatedAt: new Date().toISOString(),
 	packs: [...packs.values()].sort((a, b) => a.pack.localeCompare(b.pack)),
 })
+
+// One page per deck, <pack>/index.html: index.html with the deck's own title
+// and link-preview tags. Link previews (iMessage, Slack, …) never see the part
+// of a URL after "#", so a #/<pack> link always previewed the home page.
+const site = readFileSync(join(root, 'index.html'), 'utf8')
+const attr = (s) => plain(s).replace(/&rsquo;/g, '’').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+const baseUrl = 'https://rwolffgang.github.io/captains-chair-fan-decks/'
+for (const p of packs.values()) {
+	const title = `${p.crew ?? p.pack} · Captain's Chair Fan Decks`
+	const image = p.showcase?.hero ?? p.showcase?.social
+	const tags = [
+		`<base href="../" />`,
+		`<meta name="deck" content="${p.pack}" />`,
+		`<meta property="og:type" content="website" />`,
+		`<meta property="og:url" content="${baseUrl}${p.pack}/" />`,
+		`<meta property="og:title" content="${attr(`${p.crew ?? p.pack}: ${p.subtitle ?? ''}`)}" />`,
+		`<meta property="og:description" content="${attr(p.pitch)}" />`,
+		...(image ? [`<meta property="og:image" content="${baseUrl}${image}" />`] : []),
+		`<meta name="twitter:card" content="summary_large_image" />`,
+	].join('\n\t\t')
+	const html = site
+		.replace(/<title>[^<]*<\/title>/, `<title>${attr(title)}</title>`)
+		.replace(/\s*<meta (property="og:|name="twitter:)[^>]*\/>/g, '')
+		.replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/>/, `<meta name="description" content="${attr(p.pitch)}" />`)
+		.replace(/(<meta name="viewport"[^>]*\/>)/, `$1\n\t\t${tags}`)
+	mkdirSync(join(root, p.pack), { recursive: true })
+	writeFileSync(join(root, p.pack, 'index.html'), html)
+}

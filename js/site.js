@@ -1,5 +1,5 @@
 // The showcase site: reads manifest.json and each <pack>.json (the same files
-// the CDN serves) and renders a home page and one page per deck (#/<pack>).
+// the CDN serves) and renders a home page and one page per deck (<pack>/).
 
 const app = document.getElementById('app')
 const nav = document.getElementById('nav')
@@ -48,10 +48,10 @@ function setAccent(p) {
 
 function renderNav(current) {
 	nav.innerHTML = [
-		`<a href="#/" ${!current ? 'aria-current="page"' : ''}>All decks</a>`,
+		`<a href="./" ${!current ? 'aria-current="page"' : ''}>All decks</a>`,
 		...manifest.packs.map(
 			(p) =>
-				`<a href="#/${p.pack}" style="--nav-accent:${p.accent}" ${current === p.pack ? 'aria-current="page"' : ''}>${esc(p.crew ?? p.pack)}</a>`,
+				`<a href="${p.pack}/" style="--nav-accent:${p.accent}" ${current === p.pack ? 'aria-current="page"' : ''}>${esc(p.crew ?? p.pack)}</a>`,
 		),
 	].join('')
 }
@@ -65,7 +65,7 @@ function renderHome() {
 	const tiles = manifest.packs
 		.map(
 			(p) => `
-		<a class="deck-tile" href="#/${p.pack}" style="--tile-accent:${p.accent}">
+		<a class="deck-tile" href="${p.pack}/" style="--tile-accent:${p.accent}">
 			${p.showcase.hero ? `<img src="${p.showcase.hero}" alt="" loading="lazy" />` : ''}
 			<div class="body">
 				<p class="eyebrow">${esc(p.universe ?? '')}</p>
@@ -275,8 +275,18 @@ document.addEventListener('keydown', (e) => {
 
 // ---------- routing ----------
 
+// Each deck has its own page, <pack>/index.html (tools/publish.mjs), so a
+// shared link previews that deck; it names its deck in <meta name="deck">.
+// An old #/<pack> link moves to that page.
+const deckPage = document.querySelector('meta[name="deck"]')?.content
+
 async function route() {
-	const name = location.hash.replace(/^#\/?/, '')
+	const hashed = location.hash.replace(/^#\/?/, '')
+	if (hashed && manifest.packs.some((p) => p.pack === hashed)) {
+		location.replace(new URL(`${hashed}/`, document.baseURI))
+		return
+	}
+	const name = deckPage
 	if (lightbox.open) lightbox.close()
 	try {
 		if (name && manifest.packs.some((p) => p.pack === name)) await renderDeck(name)
