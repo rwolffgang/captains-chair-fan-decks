@@ -10,10 +10,15 @@
 		"heightSlack": 0.025
 	},
 	"suitLooks": {
-		"$comment": "From the publisher's previews of CARGO cards (2026-12-28; work/voyager/reference/cargo-*.{png,jpg}: Transphasic Torpedoes, Agimus, Borg Temporal Transmitter, Drednok, Holodeck): CARGO cards are technical line drawings, not paintings.",
+		"$comment": "From the publisher's previews of CARGO cards (2026-12-28; work/voyager/reference/cargo-*.{png,jpg}: Transphasic Torpedoes, Agimus, Borg Temporal Transmitter, Drednok, Holodeck): CARGO cards are technical line drawings, not paintings. INCIDENT cards imitate the printed Incident style (2026-12-29): reference/incident-style.jpg, cropped from the Borg preview.",
 		"Cargo": {
 			"look": "a crisp technical line drawing, not a painting: the object drawn in thin, clean, even pale ice-blue vector outlines (a faint glow at most), with fine inner detail lines, panel seams and dashed lines for hidden edges, in a slight three-quarter or isometric view; no shading or gradients, at most a few flat pale-blue filled panels; set on a near-black navy background of rectangular wall panels laid in staggered brick-like rows, separated by thin dark-grey seams, a few panels a slightly lighter slate grey; the object large and centred in the upper 60 % of the image, it may run off one edge",
 			"palette": "near-black navy panels, dark-grey seams, a few slate-grey panels, pale ice-blue lines and flat pale-blue fills only"
+		},
+		"Incident": {
+			"look": "a red hologram made from a film still, not a painting: the subject is the still turned into a high-contrast red monochrome, its edges traced in glowing white outlines, its light areas a pale pink-white with a grainy, stippled, threshold-like texture and its dark areas dropped out to the red behind, translucent like a projection; the background is the same on every INCIDENT card: a wall of angular dark-red and crimson panels, bars and chevrons with a faint hexagon grid pattern, glowing brighter red toward the middle and dark maroon at the edges",
+			"palette": "reds only: deep maroon, crimson, bright red, and pale pink-white for the outlines and highlights",
+			"styleRef": "reference/incident-style.jpg"
 		}
 	},
 	"portraitBackground": "a deep blue starfield with a soft violet-magenta nebula glow behind the head and shoulders, a few bright white stars with small four-point sparkles, darker toward the edges; no interior, no furniture, no props",
@@ -78,7 +83,7 @@
 			"notes": "faces the viewer, well lit with an even key light and in sharp focus"
 		},
 		"warp-ten": {
-			"subject": "crossing the transwarp threshold: a small sleek Starfleet shuttle dissolving into an overwhelming tunnel of brilliant white and blue light, the hull glowing and distorting, streaks of light everywhere, a sense of impossible speed, no people",
+			"subject": "crossing the transwarp threshold: the shuttlecraft Cochrane, a small sleek Starfleet shuttle, streaking through a tunnel of light at warp 10, its hull starting to distort, streaks of light around it, no people",
 			"likeness": false,
 			"notes": "as in the Star Trek: Voyager series"
 		},
@@ -106,8 +111,8 @@
 			"notes": "the aliens and buildings are original designs; as in the Star Trek: Voyager series in mood"
 		},
 		"far-from-port": {
-			"subject": "a lone starship far from home: the Intrepid-class starship U.S.S. Voyager (the sleek arrowhead saucer, slim blue-glowing nacelles on swing-up pylons, red Bussard collectors), tiny in the lower third against an immense empty black void dotted with sparse distant stars, a feeling of vast isolation",
-			"notes": "Voyager as in the series, brightly lit, hull detail clearly visible; other ships and aliens are original designs",
+			"subject": "a lone starship far from home: the Intrepid-class starship U.S.S. Voyager (the sleek arrowhead saucer, slim nacelles on swing-up pylons), small in the middle of the image with a lot of empty space around it and a few sparse distant stars, a feeling of vast isolation",
+			"notes": "Voyager as in the series, its hull detail clearly visible in the hologram treatment",
 			"refs": [
 				"override:voyager",
 				"art/voyager.jpg"
