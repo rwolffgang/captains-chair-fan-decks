@@ -58,7 +58,7 @@ interface BoardDef {
 		specialty: string
 		multipliers: { step: number; value: number }[]
 	}[]
-	missions: { index: number; cardId: string; vp: number }[]
+	missions: { index: number; cardId: string; vp: number; traits?: string[] }[]
 	/** a crew with one Collective track instead of the three (BQN) */
 	collective?: {
 		start: number
@@ -240,6 +240,7 @@ async function main(): Promise<void> {
 				return {
 					title: card.name,
 					vp: m.vp,
+					traits: m.traits ?? [],
 					goal: card.text.goal ?? '',
 					reward: rewardOn(board.side, card.text.reward ?? ''),
 				}

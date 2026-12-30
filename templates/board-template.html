@@ -118,6 +118,12 @@
 				color: #fbfaf3;
 				text-shadow: 0 0 5px rgba(0, 0, 0, 0.55);
 			}
+			.mission .trait {
+				flex: none;
+				width: 36px;
+				height: 36px;
+				margin: 0 0 0 auto;
+			}
 			.mission .vp {
 				flex: none;
 				position: relative;
@@ -488,7 +494,7 @@
 					? `<span class="vp"><svg viewBox="0 0 26.084 26.042">${vpArt(m.vp).replace(/^<svg[^>]*>|<\/svg>$/g, '')}<text x="13.2" y="21.4" text-anchor="middle" font-family="Antonio" font-weight="700" font-size="20" fill="#000">${esc(m.vp)}</text></svg></span>`
 					: ''
 				return `<div class="mission" style="left:${left}px;top:${top}px;width:${width}px">
-					<div class="head"><h2>${esc(m.title)}</h2>${vp}</div>
+					<div class="head"><h2>${esc(m.title)}</h2>${(m.traits ?? []).map((t) => image(traitIcon('trait', t.replace(/_/g, ' ')), 'trait')).join('')}${vp}</div>
 					<div class="box">${labelled(m.goal, 'Goal')}</div>
 					<div class="box">${labelled(m.reward, 'Reward')}</div>
 				</div>`

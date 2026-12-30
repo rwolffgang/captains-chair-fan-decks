@@ -433,6 +433,13 @@ Basic side plays without a Journey.
 | Tracks | three bands of 225 from 452 down; step 0 at 130 across, a step every 82.5 |
 | Slots | 85.5 to 1415.5 across, notched every 83; the Basic side mirrors the Advanced one, because one cut goes through both |
 
+Trait icons come from the STCC set. One we drew ourselves goes in
+`templates/icons/trait/<name>.svg` (with the white ring) and
+`templates/icons/traitChip/<name>.svg` (without it, for chips in the text), and
+its name in `OWN_TRAITS` in `templates/tokens.js`. Voyager's compass for JOURNEY
+is one. A trait on a board mission (`traits` in `board.json`) shows as its icon
+beside the VP.
+
 The inline icons, chips and glyphs of the rules text are the same on cards and
 boards: `templates/tokens.js` and `templates/tokens.css`.
 

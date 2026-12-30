@@ -1,0 +1,12 @@
+<!-- JOURNEY for the chips in the text: trait/journey.svg without its ring -->
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="-43.5 -43.5 87 87">
+	<path d="M0 -43.5 L43.5 0 L0 43.5 L-43.5 0Z" fill="#0f6b5c"/>
+	<g transform="scale(1.13)" stroke="#fff" fill="none">
+		<circle r="20.5" stroke-width="3.6"/>
+		<path d="M0 -22 V-28.5 M0 22 V28.5 M-22 0 H-28.5 M22 0 H28.5" stroke-width="4"/>
+	</g>
+	<g transform="scale(1.13) rotate(35)">
+		<path d="M0 -16 L5.6 0 H-5.6Z" fill="#ffd24a"/>
+		<path d="M0 16 L5.6 0 H-5.6Z" fill="#fff"/>
+	</g>
+</svg>

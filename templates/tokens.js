@@ -67,8 +67,18 @@ const RES = {
 	collective: 'token/borg-collective.svg',
 }
 
-const icon = (src, cls) =>
-	`<img class="${cls ?? 'ic'}" src="${ICONS}/${src}" alt="">`
+/** Trait icons we drew ourselves (templates/icons/): the game's set has none. */
+const OWN_ICONS = new URL('icons', document.currentScript.src).href
+const OWN_TRAITS = ['journey']
+/** The file of a trait's icon; `group`: trait (with its white ring) | traitChip. */
+const traitIcon = (group, name) => {
+	const file = traitFile(name.toLowerCase())
+	return OWN_TRAITS.includes(file)
+		? `${OWN_ICONS}/${group}/${file}.svg`
+		: `${ICONS}/${group}/${file}.png`
+}
+const image = (url, cls) => `<img class="${cls ?? ''}" src="${url}" alt="">`
+const icon = (src, cls) => image(`${ICONS}/${src}`, cls ?? 'ic')
 const esc = (s) =>
 	String(s)
 		.replace(/&/g, '&amp;')
@@ -155,7 +165,7 @@ function token(raw) {
 	m = /^col(\d+)$/.exec(name)
 	if (m) return reqTag('collective', m[1])
 	const group = traitGroup(name)
-	return `<span class="chip${group === 'variable' ? ' dark' : ''}" style="background:${TRAIT_COLOR[group]}">${icon(`traitChip/${traitFile(name)}.png`, '')}${esc(name)}</span>`
+	return `<span class="chip${group === 'variable' ? ' dark' : ''}" style="background:${TRAIT_COLOR[group]}">${image(traitIcon('traitChip', name))}${esc(name)}</span>`
 }
 
 /** Card text → HTML. The print sets "may" and "Requires" in italics and OR

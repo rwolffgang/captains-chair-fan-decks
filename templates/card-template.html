@@ -502,7 +502,7 @@
 			const GROUP_RANK = { other: 0, variable: 0, regular: 1, species: 2 }
 			/** The outline of a trait's icon: octagons are species, diamonds the
 			 *  utility traits of the third wave. */
-			const DIAMONDS = ['cube', 'sync', 'irrelevant']
+			const DIAMONDS = ['cube', 'sync', 'irrelevant', 'journey']
 			const traitShape = (k) =>
 				DIAMONDS.includes(k)
 					? 'diamond'
@@ -798,7 +798,7 @@
 					const vt = el(
 						'div',
 						'vt',
-						`<div class="ti ${traitShape(k)}"><span>${icon(`trait/${traitFile(k)}.png`, '')}</span></div><span class="tag ${traitGroup(k)}">${esc(t)}</span>`,
+						`<div class="ti ${traitShape(k)}"><span>${image(traitIcon('trait', k))}</span></div><span class="tag ${traitGroup(k)}">${esc(t)}</span>`,
 					)
 					// the octagonal species icons lie on top of their neighbours
 					vt.style.zIndex = String(
