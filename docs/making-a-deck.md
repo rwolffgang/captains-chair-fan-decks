@@ -418,6 +418,10 @@ its token on its space. Such a crew has only a Basic side. For printing:
 `work/<pack>/print/board-<side>.pdf` at 11 in wide (fits US Letter;
 `--width=10.6in` for A4). Print at 100 %.
 
+Both sides share a mission's record in `pack.json`. A reward sentence that
+starts "With the Journey," is printed on the Advanced side only, because the
+Basic side plays without a Journey.
+
 `templates/board-template.html` follows the published boards at 1500 × 1167:
 
 | Part | Size (px) |

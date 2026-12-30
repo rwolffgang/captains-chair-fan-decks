@@ -235,6 +235,10 @@
 						{
 							"k": "DRAW",
 							"count": 2
+						},
+						{
+							"k": "ACCEPT_MISSION",
+							"mission": "1JAN26-28"
 						}
 					]
 				},

@@ -96,6 +96,12 @@ interface BoardsSpec {
 
 const traitKey = (id: string): string => id.toLowerCase().replace(/_/g, ' ')
 
+/** A mission's reward as one side prints it. Both sides share the pack's record,
+ *  but the Basic side plays without a Journey: it leaves out the sentence that
+ *  starts "With the Journey,". */
+const rewardOn = (side: Side, reward: string): string =>
+	side === 'BASIC' ? reward.replace(/\s*With the Journey,[^.]*\./, '') : reward
+
 async function artFor(side: Side): Promise<string | null> {
 	const key = side.toLowerCase()
 	const override = join(PACK_DIR, 'override')
@@ -235,7 +241,7 @@ async function main(): Promise<void> {
 					title: card.name,
 					vp: m.vp,
 					goal: card.text.goal ?? '',
-					reward: card.text.reward ?? '',
+					reward: rewardOn(board.side, card.text.reward ?? ''),
 				}
 			})
 		const data = {

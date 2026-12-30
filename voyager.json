@@ -95,7 +95,7 @@
 		"source": "Janeway",
 		"game_box": "Star Trek: Voyager (fan-made)",
 		"card_number": "1JAN04/28",
-		"glory": 1,
+		"glory": null,
 		"position_indicator": "Development",
 		"species_traits": [],
 		"regular_traits": [],
@@ -753,7 +753,7 @@
 		"text": {
 			"cost": "",
 			"hand": "",
-			"table": "Special: At the start of the game, accept the first mission of the Journey. Cleanup: If you have completed 5 [[mission]] with JOURNEY, accept its last mission and destroy this card. Passive: Ignore face-up [[starfleet]] cards in the Market and the Junk when you gain cards. This includes scans.",
+			"table": "Cleanup: If you have completed 5 [[mission]] with JOURNEY, accept its last mission and destroy this card. Passive: Ignore face-up [[starfleet]] cards in the Market and the Junk when you gain cards. This includes scans.",
 			"goal": "",
 			"reward": ""
 		},
@@ -846,7 +846,7 @@
 		"vp": 3,
 		"text": {
 			"goal": "Goal: 2+ deployed [[ship]], and [[res5]].",
-			"reward": "Reward: Gain 2 [[dilithium]]. Draw 2 cards."
+			"reward": "Reward: Gain 2 [[dilithium]]. Draw 2 cards. With the Journey, accept its first mission."
 		},
 		"filename": null
 	},
