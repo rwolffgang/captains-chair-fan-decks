@@ -205,13 +205,7 @@ async function renderDeck(name) {
 		)
 		.join('')
 
-	const assets = [
-		[`${name}.json`, 'Card records (JSON)'],
-		...Object.entries(p.boards).map(([side, src]) => [src, `Crew board, ${side}`]),
-		...Object.entries(p.showcase).map(([kind, src]) => [src, `Showcase: ${kind}`]),
-	]
-		.map(([href, label]) => `<a class="asset" href="${href}"><b>${label}</b><code>${esc(manifest.baseUrl + href)}</code></a>`)
-		.join('')
+	const printPdf = { a4: `print/${name}-a4.pdf`, letter: `print/${name}-letter.pdf` }
 
 	app.innerHTML = `
 		<section class="deck-hero">
@@ -225,7 +219,7 @@ async function renderDeck(name) {
 					<div class="actions">
 						<button class="btn primary" data-scroll="cards">See all ${cards.length} cards</button>
 						${Object.keys(p.boards).length ? '<button class="btn" data-scroll="boards">Crew board</button>' : ''}
-						<button class="btn" data-scroll="assets">Downloads</button>
+						<button class="btn" data-scroll="assets">Print &amp; play</button>
 					</div>
 				</div>
 				<div class="fan" aria-hidden="false">${fanHtml}</div>
@@ -254,8 +248,9 @@ async function renderDeck(name) {
 
 		<section class="section" id="assets">
 			<div class="wrap">
-				<h2>Downloads</h2>
-				<div class="assets">${assets}</div>
+				<h2>Print &amp; play</h2>
+				<p class="lede" style="margin-bottom:18px">All ${cards.length} card faces imposed for a print service: true poker size (63.5 × 88.9 mm), packed nine to a sheet with crop marks, ready to print and cut.</p>
+				<div class="assets"><a class="asset" href="${printPdf.a4}" download><b>Print this deck — A4 (PDF)</b><code>210 × 297 mm</code></a><a class="asset" href="${printPdf.letter}" download><b>Print this deck — US Letter (PDF)</b><code>8.5 × 11 in</code></a></div>
 			</div>
 		</section>`
 

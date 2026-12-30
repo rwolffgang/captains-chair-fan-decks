@@ -79,12 +79,22 @@ npm run kit -- <pack>           # ChatGPT prompt kit → work/<pack>/prompt-kit/
 PACK=<pack> npm run art -- 01 02 03   # paint those cards with Codex → packs/<pack>/override/
 npm run boards -- <pack>        # crew boards (+ print PDFs)
 npm run showcase -- <pack>      # hero, crew and social images
+npm run print [-- <pack> ...]   # print-shop PDFs of the faces → print/<pack>-a4.pdf
 npm run publish                 # build/ → img/, <pack>.json, manifest.json
 npm run serve                   # the site on http://localhost:8092
 ```
 
 The renderers need Node 20+, Chrome or Chromium (`CHROME_PATH` to override) and,
 for `publish`, macOS `sips`.
+
+`npm run print` imposes the published faces for a print service: one PDF per
+deck, the cards packed as many to a sheet as fit at true card size (A4 portrait
+holds a 3 × 3 grid of poker-size cards), abutting on a shared cut grid with crop
+marks in the margins, so a guillotine cuts straight down the lines. `--paper=letter`
+and `--trim=63x88mm` change the sheet and card size. There is no bleed: the faces
+fill their frame and cards abut, so each inner cut is one line shared by both
+neighbours. The faces' corners are rounded and transparent, so a straight cut
+leaves tiny white corners — round them with a corner punch.
 
 ## Repository layout
 

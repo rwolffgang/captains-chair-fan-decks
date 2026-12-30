@@ -10,6 +10,7 @@
 		"kit": "tsx tools/build-prompt-kit.ts",
 		"art": "tools/codex-art.sh",
 		"showcase": "tsx tools/showcase.ts",
+		"print": "tsx tools/render-print.ts",
 		"publish": "node tools/publish.mjs",
 		"typecheck": "tsc --noEmit",
 		"serve": "python3 -m http.server 8092",
